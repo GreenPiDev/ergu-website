@@ -125,6 +125,8 @@
   --certificate-card-padding: clamp(0.75rem, 0.5rem + 0.8vw, 1.5rem);
   --certificate-info-width: clamp(13rem, 9rem + 9vw, 22rem);
   --certificate-card-stacked-width: 26rem;
+  /* Telefon listesinde alttaki ilerleme şeridinin yüksekliği: yazı boyutu, harf kuyrukları kesilmeyecek payla. */
+  --certificate-list-bar-height: calc(var(--text-certificate-number) * 1.3);
   /* Dik ekranda kartın üstündeki belge görselinin yüksekliği. */
   --certificate-stacked-image-height: min(44svh, 30rem);
   --admin-sidebar-width: 17rem;

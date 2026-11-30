@@ -3,7 +3,7 @@ import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 're
 import { useTranslation } from 'react-i18next';
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../../animations/gsap';
 import { getPageIntroDelay } from '../../animations/pageIntro';
-import { useHasFinePointer, usePrefersReducedMotion } from '../../hooks/useDevice';
+import { useHasFinePointer, useIsMobile, usePrefersReducedMotion } from '../../hooks/useDevice';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import { Lightbox } from '../ui/Lightbox/Lightbox';
 import { RollArrow, RollText } from '../ui/RollText/RollText';
@@ -16,6 +16,20 @@ const MAX_INFO_WIDTH_RATIO = 0.45;
 // Dik düzende görsel bundan küçük olmaz; ekran bu kadar bile yer bırakmıyorsa bölüm uzar.
 const MIN_STACKED_IMAGE_HEIGHT = 160;
 
+// Telefondaki şeritte başlığın tamamı yerine yazılan kısaltma, öncelik sırasıyla: ISO kodu, numaralı başka bir
+// standart, bilinen bir belge işareti. Yıl (":2015") alınmaz.
+const ISO_PATTERN = /(?<![\p{L}\d])[Iıİi][Ss][Oo]((?:\s*\/\s*[A-Z]+)?)[\s-]*(\d+(?:-\d+)?)/u;
+const STANDARD_PATTERN = /(?<![\p{L}\d])(?:OHSAS|TS(?:\s+EN)?|EN|SA)\s*\d+(?:-\d+)?/u;
+const MARK_PATTERN = /(?<![\p{L}\d])(?:CE|TSE|HACCP|GMP|ATEX)(?![\p{L}\d])/u;
+
+// Hiçbiri yoksa başlığın ilk iki kelimesi yazılır.
+function shortName(name: string): string {
+  const iso = ISO_PATTERN.exec(name);
+  if (iso) return `ISO${iso[1].replace(/\s/g, '')} ${iso[2]}`;
+  const code = STANDARD_PATTERN.exec(name) ?? MARK_PATTERN.exec(name);
+  return code ? code[0] : name.trim().split(/\s+/).slice(0, 2).join(' ');
+}
+
 type CertificateTrackProps = {
   certificates: Certificate[];
   /** Sabitlenecek kapsayıcı: hero ve bu bölüm birlikte. Kaydırırken hero da yerinde kalır. */
@@ -23,8 +37,11 @@ type CertificateTrackProps = {
 };
 
 /**
- * Belgeler yatay bir şeritte yan yana kartlar olarak dizilir. Bölüm hero'nun altındaki ekranı doldurur, sayfa dikey
- * kaymaz. Kartlar hero ile ilerleme satırı arasındaki alanı doldurur, metin kartın içinde kaymaz:
+ * Telefonda belgeler alt alta satırlardır (solda belge, sağda bilgileri), sayfa doğal dikey kaydırmayla gezilir.
+ * Alttaki soldan dolan şerit, üstündeki sayaç ve belge kısaltmasıyla nerede olunduğunu gösterir.
+ *
+ * Diğer cihazlarda yatay bir şeritte yan yana kartlar olarak dizilir. Bölüm hero'nun altındaki ekranı doldurur, sayfa
+ * dikey kaymaz. Kartlar hero ile ilerleme satırı arasındaki alanı doldurur, metin kartın içinde kaymaz:
  *
  * - Fareli cihazlarda hero ile birlikte sabitlenir; aşağı kaydırma ve trackpad'in sağa hareketi şeridi sağa, yukarı
  *   ve sola hareket sola götürür (Lenis bu sayfada iki yönü de dikey kaydırmaya çevirir, ScrollTrigger şeridi
@@ -34,16 +51,20 @@ type CertificateTrackProps = {
 export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps) {
   const { t, i18n } = useTranslation('certificates');
   const hasFinePointer = useHasFinePointer();
+  const isMobile = useIsMobile();
   const prefersReducedMotion = usePrefersReducedMotion();
   const lenisRef = useSmoothScroll();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
+  const listFillRef = useRef<HTMLSpanElement>(null);
+  const listFillLabelRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const isPinned = hasFinePointer;
+  const isPinned = hasFinePointer && !isMobile;
+  const mode = isMobile ? 'list' : isPinned ? 'pinned' : 'native';
 
   const numberFormat = new Intl.NumberFormat(i18n.language, { minimumIntegerDigits: 2 });
   const items = certificates.map((certificate, index) => {
@@ -61,6 +82,22 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
   const showProgress = (progress: number) => {
     gsap.set(progressRef.current, { scaleX: progress });
     setCurrentIndex(Math.round(progress * lastIndex));
+  };
+
+  // Listede dolgu soldan kayarak gelir; üstündeki beyaz yazı ters yöne aynı miktarda kayıp yerinde kalır.
+  // Bakılan belge, ilk satırın ortasından son satırın ortasına kaydırmayla birlikte inen çizgideki satırdır: ekranın
+  // orta kısmındadır, sayfanın başında ilk, sonunda son belgeyi gösterir.
+  const showListProgress = (progress: number) => {
+    gsap.set(listFillRef.current, { x: 0, xPercent: (progress - 1) * 100 });
+    gsap.set(listFillLabelRef.current, { x: 0, xPercent: (1 - progress) * 100 });
+
+    const cards = Array.from(trackRef.current?.querySelectorAll<HTMLElement>('[data-card]') ?? []);
+    const center = (card: HTMLElement) => card.offsetTop + card.offsetHeight / 2;
+    const first = cards[0];
+    const last = cards[cards.length - 1];
+    if (!first || !last) return;
+    const line = center(first) + (center(last) - center(first)) * progress;
+    setCurrentIndex(Math.max(0, cards.findLastIndex((card) => card.offsetTop <= line)));
   };
 
   // Trackpad'in yatay hareketi de sayfayı kaydırsın. Lenis sağlayıcıda bu bileşenden sonra kurulduğu için bir kare
@@ -99,6 +136,14 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return;
+    // Listede ölçü gerekmez; şeritten geçildiyse eski ölçüler silinir.
+    if (isMobile) {
+      track.style.removeProperty('--certificate-info-width');
+      track.style.removeProperty('--certificate-stacked-image-height');
+      track.style.removeProperty('--certificate-card-height');
+      ScrollTrigger.refresh();
+      return;
+    }
 
     const px = (value: string) => Number.parseFloat(value) || 0;
     let lastKey: string | null = null;
@@ -186,7 +231,7 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
       observer.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [items.length, i18n.language]);
+  }, [isMobile, items.length, i18n.language]);
 
   // Sabitlenen bölüm: dikey kaydırma mesafesi şeridin taşan genişliği kadardır.
   useGSAP(
@@ -221,12 +266,48 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
     { scope: sectionRef, dependencies: [isPinned, items.length, i18n.language], revertOnUpdate: true },
   );
 
-  // Kartlar perde kalkarken sağdan sırayla gelir.
+  // Listede ilerleme sayfanın en üstünden listenin sonu ekrana gelene kadar dolar. Liste ekrandan çıkarken veya zaten
+  // ekrana sığıyorsa gösterge gizlenir.
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const footer = footerRef.current;
+      if (!isMobile || !section || !footer) return;
+
+      const hide = (isHidden: boolean) => footer.toggleAttribute('data-hidden', isHidden);
+      showListProgress(0);
+      ScrollTrigger.create({
+        trigger: section,
+        start: 0,
+        end: 'bottom bottom',
+        onUpdate: (self) => showListProgress(self.progress),
+        onRefresh: (self) => {
+          showListProgress(self.progress);
+          footer.toggleAttribute('data-static', self.end <= self.start);
+        },
+      });
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'bottom 60%',
+        end: 'max',
+        onToggle: (self) => hide(self.isActive),
+        onRefresh: (self) => hide(self.isActive),
+      });
+
+      return () => {
+        footer.removeAttribute('data-hidden');
+        footer.removeAttribute('data-static');
+      };
+    },
+    { scope: sectionRef, dependencies: [isMobile, items.length, i18n.language], revertOnUpdate: true },
+  );
+
+  // Kartlar perde kalkarken sırayla gelir: şeritte sağdan, listede alttan.
   useGSAP(
     () => {
       if (prefersReducedMotion) return;
       gsap.from('[data-card]', {
-        x: 120,
+        ...(isMobile ? { y: 40 } : { x: 120 }),
         autoAlpha: 0,
         duration: MOTION.slow,
         ease: MOTION.ease,
@@ -262,13 +343,26 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
   };
 
   const opened = openIndex === null ? null : items[openIndex];
+  const counter = (
+    <span className={styles.counter}>
+      <span className={styles.current}>{items[currentIndex]?.number}</span>
+      <span className={styles.total}>/{numberFormat.format(items.length)}</span>
+    </span>
+  );
+  // Listedeki şeritte aynı içerik iki katmandır: zeminde koyu, dolgunun üstünde beyaz.
+  const listLabel = (
+    <>
+      {counter}
+      <span className={styles.listName}>{shortName(items[currentIndex]?.name ?? '')}</span>
+    </>
+  );
 
   return (
     <section
       ref={sectionRef}
       className={styles.section}
       data-surface="light"
-      data-mode={isPinned ? 'pinned' : 'native'}
+      data-mode={mode}
       aria-label={t('listLabel')}
     >
       <ol ref={trackRef} className={styles.track} onScroll={handleNativeScroll}>
@@ -313,15 +407,23 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
         ))}
       </ol>
 
-      <div ref={footerRef} className={styles.footer} aria-hidden="true">
-        <span className={styles.counter}>
-          <span className={styles.current}>{items[currentIndex]?.number}</span>
-          <span className={styles.total}>/{numberFormat.format(items.length)}</span>
-        </span>
-        <span className={styles.bar}>
-          <span ref={progressRef} className={styles.progress} />
-        </span>
-      </div>
+      {isMobile ? (
+        <div ref={footerRef} className={styles.listBar} aria-hidden="true">
+          <span className={styles.listLabel}>{listLabel}</span>
+          <span ref={listFillRef} className={styles.listFill}>
+            <span ref={listFillLabelRef} className={styles.listLabel}>
+              {listLabel}
+            </span>
+          </span>
+        </div>
+      ) : (
+        <div ref={footerRef} className={styles.footer} aria-hidden="true">
+          {counter}
+          <span className={styles.bar}>
+            <span ref={progressRef} className={styles.progress} />
+          </span>
+        </div>
+      )}
 
       {opened && <Lightbox src={opened.certificate.url} alt={opened.name} onClose={() => setOpenIndex(null)} />}
     </section>

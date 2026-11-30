@@ -253,8 +253,140 @@
 
 }
 
+/*
+ * Telefon (yatay dahil): belgeler alt alta satırlardır, solda belge, sağda bilgileri. Dik ekran kurallarını da
+ * geçersiz kıldığı için onlardan sonra gelir.
+ */
+.section[data-mode='list'] {
+  display: block;
+  min-block-size: calc(100svh - var(--page-hero-block-size));
+  /* Alttaki sabit şerit son satırın üstünü kapatmasın. */
+  padding-block: 0 calc(var(--certificate-list-bar-height) + env(safe-area-inset-bottom));
+}
+
+.section[data-mode='list'] .track {
+  flex-direction: column;
+  gap: 0;
+  inline-size: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+.section[data-mode='list'] .card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-md);
+  inline-size: auto;
+  padding: var(--space-md) 0;
+  background: none;
+  border-block-end: 1px solid var(--surface-line);
+}
+
+.section[data-mode='list'] .media {
+  inline-size: min(32%, 10rem);
+  block-size: auto;
+}
+
+.section[data-mode='list'] .image {
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--color-gallery-placeholder);
+  outline: 1px solid var(--surface-line);
+}
+
+.section[data-mode='list'] .info {
+  flex: 1;
+  gap: 0.5rem;
+  inline-size: auto;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.section[data-mode='list'] .number {
+  display: block;
+  font-size: var(--text-certificate-number);
+  line-height: 1;
+}
+
+.section[data-mode='list'] .description {
+  margin-block-start: 0;
+}
+
+.section[data-mode='list'] .open {
+  align-self: flex-start;
+}
+
+/*
+ * Listede ekranın altında sabit duran şerit: solda sayaç, sağda bakılan belgenin kısaltması. Vurgu rengi sol kenardan
+ * dolar, geçtiği yerde yazılar beyaz olur.
+ */
+.listBar {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: var(--z-section-rail);
+  box-sizing: content-box;
+  block-size: var(--certificate-list-bar-height);
+  padding-block-end: env(safe-area-inset-bottom);
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-certificate-number);
+  font-weight: var(--weight-heavy);
+  line-height: var(--certificate-list-bar-height);
+  background: var(--color-white);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    visibility var(--duration-base);
+}
+
+.listBar[data-hidden],
+.listBar[data-static] {
+  visibility: hidden;
+  transform: translateY(100%);
+}
+
+.listLabel {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  gap: var(--space-md);
+  justify-content: space-between;
+  block-size: var(--certificate-list-bar-height);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  color: var(--color-black);
+  background: var(--surface-line);
+}
+
+.listName {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dolgu ve içindeki beyaz yazı ters yönlere kayar (CertificateTrack), yazı yerinde kalıp soldan açılır. */
+.listFill {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--certificate-list-bar-height);
+  overflow: hidden;
+  transform: translateX(-100%);
+}
+
+.listFill .listLabel {
+  color: var(--color-white);
+  background: var(--color-accent);
+  transform: translateX(100%);
+}
+
+.listFill .total {
+  color: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .line {
+  .line,
+  .listBar {
     transition: none;
   }
 }
