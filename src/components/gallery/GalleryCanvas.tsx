@@ -51,8 +51,12 @@ const PANEL_SEGMENTS = 32;
 const BACK_VISIBILITY = 0.28;
 // Doku inince panel bu sürede (sn) belirir.
 const REVEAL_TIME = 0.5;
-// Silindir bu hızdan (fotoğraf/sn) hızlı dönerken yalnızca varış noktasının çevresindeki dokular istenir.
+// Silindir bu hızdan (fotoğraf/sn) hızlı dönerken yalnızca varış noktasının çevresindeki küçük görseller istenir,
+// büyük görsel istenmez.
 const FAST_SPEED = 6;
+// Büyük görseli indirilen paneller, öndekine uzaklık sırasıyla: öndeki ve iki yanındaki ikişer panel. Diğerleri
+// küçük görselle kalır.
+const FULL_OFFSETS = [0, 1, -1, 2, -2];
 // Perde, öndeki fotoğraflar inmese de en geç bu kadar (sn) bekler.
 const READY_TIMEOUT = 4;
 
@@ -222,6 +226,23 @@ class CylinderScene {
 
     const half = Math.floor(layout.slots / 2);
     const base = Math.round(position);
+    const activeIndex = wrapIndex(controller.activeRawIndex, count);
+    textures.evict(activeIndex);
+
+    // Küçük görseller öndekinden arkaya doğru istenir.
+    for (let distance = 0; distance <= half; distance += 1) {
+      for (const raw of [base + distance, base - distance]) {
+        // Hızlı dönerken önünden geçilen her fotoğraf indirilmez, yalnızca varılacak yerin çevresi.
+        if (speed < FAST_SPEED || Math.abs(raw - target) <= 2) textures.request('thumb', wrapIndex(raw, count));
+      }
+    }
+
+    // Büyük görseller, öndeki panellerin küçükleri geldikten sonra istenir.
+    const nearby = FULL_OFFSETS.map((offset) => wrapIndex(base + offset, count));
+    if (speed < FAST_SPEED && nearby.every((index) => textures.isSettled('thumb', index))) {
+      nearby.forEach((index) => textures.request('full', index));
+    }
+
     for (let offset = -half; offset < layout.slots - half; offset += 1) {
       const raw = base + offset;
       const slot = slots[wrapIndex(raw, layout.slots)];
@@ -236,13 +257,11 @@ class CylinderScene {
         slot.reveal = 0;
       }
 
-      // Hızlı dönerken önünden geçilen her fotoğraf indirilmez, yalnızca varılacak yerin çevresi.
-      if (speed < FAST_SPEED || Math.abs(raw - target) <= 2) textures.request(index);
-
       const texture = textures.get(index);
       if (texture !== slot.texture) {
+        // Küçükten büyüğe geçişte panel yeniden belirmez, doku yerinde değişir.
+        if (!slot.texture || !texture) slot.reveal = 0;
         slot.texture = texture;
-        slot.reveal = 0;
         uniforms.uMap.value = texture ?? emptyTexture;
         uniforms.uFlipY.value = texture && textures.flipY ? 1 : 0;
         if (texture) {
@@ -256,14 +275,12 @@ class CylinderScene {
       uniforms.uReveal.value = slot.reveal;
     }
 
-    const activeIndex = wrapIndex(controller.activeRawIndex, count);
     // Bir sonraki karede çizilecek doku şimdiden yüklenir; her karede bir tane, kare atlamasın diye.
     textures.uploadNext(this.renderer, activeIndex);
-    textures.evict(activeIndex);
 
     if (this.readySent) return false;
     this.elapsed += delta;
-    const frontSettled = [-1, 0, 1].every((step) => textures.isSettled(wrapIndex(activeIndex + step, count)));
+    const frontSettled = [-1, 0, 1].every((step) => textures.isSettled('thumb', wrapIndex(activeIndex + step, count)));
     if (!frontSettled && this.elapsed < READY_TIMEOUT) return false;
     this.readySent = true;
     return true;

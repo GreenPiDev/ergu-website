@@ -8,8 +8,8 @@ import { z } from 'zod';
  *   "images": [
  *     {
  *       "id": "a1b2",
- *       "url": "https://…/w=1600",      // silindir ve tam ekran görünüm (uzun kenar ~1600–2000 px)
- *       "thumbUrl": "https://…/w=240",  // alttaki şerit (uzun kenar ~240 px)
+ *       "url": "https://…/w=1600",      // silindirin ön panelleri ve tam ekran görünüm (uzun kenar ~1600–2000 px)
+ *       "thumbUrl": "https://…/w=240",  // alttaki şerit ve silindirin ilk yüklemesi (uzun kenar ~480 px)
  *       "width": 4000, "height": 2667,  // orijinal oran için piksel ölçüleri
  *       "alt": { "tr": "…", "en": "…" } // isteğe bağlı, ekran okuyucular için
  *     }
