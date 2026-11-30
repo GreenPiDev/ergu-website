@@ -81,6 +81,10 @@
   --text-certificate-number: min(clamp(1.25rem, 1.05rem + 0.8vw, 2rem), 4.4svh);
   --text-certificate-counter: min(clamp(2.25rem, 1.5rem + 2.2vw, 4.5rem), 8svh);
   --text-certificate-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  /* Footer'daki imza ve ajans yazısı: Saira'nın dar kesimi, büyük harf. */
+  --text-footer: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
+  /* Telefonda imza ve ajans yan yana sığsın diye bir tık küçük. */
+  --text-footer-compact: 0.875rem;
   --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
   /* iOS odaklanınca sayfayı büyütmesin diye form alanları en az 16 px'tir. */
   --text-field: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
@@ -97,6 +101,7 @@
   --tracking-eyebrow: 0.12em;
   --tracking-facility: 0.01em;
   --tracking-nav: -0.005em;
+  --tracking-footer: 0.06em;
   --tracking-display: -0.035em;
 
   /* Boşluk ve düzen */
@@ -130,6 +135,14 @@
   /* Dik ekranda kartın üstündeki belge görselinin yüksekliği. */
   --certificate-stacked-image-height: min(44svh, 30rem);
   --admin-sidebar-width: 17rem;
+  /* Footer'ın üst kenarındaki canlı hat: dalganın çizildiği bandın yüksekliği ve firma ikonunun boyu. */
+  --footer-line-height: clamp(2.25rem, 1.9rem + 1vw, 3rem);
+  --footer-icon-size: 1.375rem;
+  /* Footer'daki iletişim terminalleri: halkanın çapı (dokunma alanı) ve içindeki ikon. */
+  --footer-terminal-size: 2.75rem;
+  --footer-terminal-icon-size: 1.125rem;
+  /* Hattın dinlenirken rengi. Enerjilendiği yerde vurgu rengine döner. */
+  --footer-line-color: rgb(255 255 255 / 0.42);
   --radius-sm: 0.375rem;
 
   /* Hareket */

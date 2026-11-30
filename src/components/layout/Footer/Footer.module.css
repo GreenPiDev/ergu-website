@@ -1,0 +1,318 @@
+.root {
+  position: relative;
+  padding-block-end: max(var(--space-sm), env(safe-area-inset-bottom));
+  color: var(--surface-fg);
+  background: var(--surface-bg);
+  --roll-hover-color: var(--color-accent);
+}
+
+/* Footer'ın dalgalı üst kenarı. Çizgi rengi `color`, enerjilenen yerlerin rengi `caret-color` ile canvas'a okunur;
+   dalganın altı footer'ın, üstü bir önceki bölümün zemin rengiyle boyanır. */
+.line {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--footer-line-height);
+  color: var(--footer-line-color);
+  caret-color: var(--color-accent);
+}
+
+/*
+ * Telefon: üstte ortada iletişim terminalleri, altta ince bir çizgiyle ayrılmış satırda solda imza, sağda ajans.
+ * Satırın çizgisi `.row::after` ile ikinci satırın üstüne çekilir.
+ */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'links links'
+    'brand credit';
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--space-sm);
+  row-gap: var(--space-sm);
+  padding-inline: var(--gutter);
+}
+
+.row::after {
+  position: absolute;
+  inset-block-start: calc(var(--footer-terminal-size) + var(--space-sm) / 2);
+  inset-inline: var(--gutter);
+  block-size: 1px;
+  background: var(--surface-line);
+  content: '';
+}
+
+/* Soldaki imza, sağdaki ajans yazısı ve terminal değerleri: sayfa başlıklarıyla aynı dar Saira. */
+.brand,
+.credit,
+.terminalValue {
+  font-family: var(--font-transition);
+  font-size: var(--text-footer-compact);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-footer);
+}
+
+.brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-inline-size: 0;
+  min-block-size: var(--touch-target);
+  color: var(--surface-muted);
+}
+
+.iconWrap {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.icon {
+  display: block;
+  inline-size: auto;
+  block-size: var(--footer-icon-size);
+}
+
+/* İkonun turuncu kopyası: ikonun kendisi maske olur. Darbe geçerken belirir. */
+.iconCharge {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  mask: url('/ergu-icon.png') center / contain no-repeat;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+[data-charged] .iconCharge {
+  opacity: 1;
+}
+
+.links {
+  grid-area: links;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* İletişim terminali: hattın renginde ince halka, ortasında ikon. Halka dokunma alanının kendisidir. */
+.terminal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--footer-terminal-size);
+  block-size: var(--footer-terminal-size);
+  font-size: var(--footer-terminal-icon-size);
+  color: var(--surface-fg);
+  border: 1px solid var(--footer-line-color);
+  border-radius: 50%;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.terminal > * {
+  grid-area: 1 / 1;
+}
+
+/* Hover'da merkezden büyüyen vurgu renkli dolgu. */
+.terminalFill {
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--color-accent);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Darbe geçerken halka ve ikon turuncuya döner: turuncu halka ve ikon kopyası belirir. */
+.terminalCharge {
+  /* Halkanın kenarlığının tam üstüne oturur. */
+  inline-size: calc(100% + 2px);
+  block-size: calc(100% + 2px);
+  margin: -1px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.terminalIcon,
+.terminalIconActive,
+.terminalIconCharged {
+  position: relative;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.terminalIconCharged {
+  color: var(--color-accent);
+  opacity: 0;
+}
+
+[data-charged] .terminalCharge,
+[data-charged] .terminalIconCharged {
+  opacity: 1;
+}
+
+[data-charged] .terminalIcon {
+  opacity: 0;
+}
+
+/* Dolgunun üstünde okunan koyu ikon. */
+.terminalIconActive {
+  color: var(--color-black);
+  opacity: 0;
+}
+
+.terminal:focus-visible .terminalFill {
+  transform: none;
+}
+
+.terminal:focus-visible .terminalIcon {
+  opacity: 0;
+}
+
+.terminal:focus-visible .terminalIconActive {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .terminal:hover .terminalFill {
+    transform: none;
+  }
+
+  .terminal:hover .terminalIcon {
+    opacity: 0;
+  }
+
+  .terminal:hover .terminalIconActive {
+    opacity: 1;
+  }
+}
+
+/* Darbe geçerken yerinde turuncuya dönen yazı: turuncu kopya asıl yazının tam üstündedir. */
+.charge {
+  position: relative;
+  display: inline-grid;
+}
+
+.chargeBase,
+.chargeCopy {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.chargeCopy {
+  color: var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-charged] .chargeBase {
+  opacity: 0;
+}
+
+[data-charged] .chargeCopy {
+  opacity: 1;
+}
+
+/* Terminalin yanında beliren değer. Sönen komşu terminallerin üstüne biner, bağlantının parçasıdır. */
+.terminalValue {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  /* Terminalle değer arasındaki boşluk da değerin kutusundadır; fare oradan geçerken hover kopmaz. */
+  display: flex;
+  align-items: center;
+  block-size: var(--footer-terminal-size);
+  padding-inline-start: var(--space-sm);
+  color: var(--surface-fg);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-0.5rem, -50%);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+/* Bir terminal hover veya klavye odağındayken diğerleri söner, onun değeri belirir. */
+.links li:has(.terminal:is(:hover, :focus-visible)) {
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links:has(.terminal:hover) .terminal:not(:hover) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .terminal:hover .terminalValue {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%);
+  }
+}
+
+.links:has(.terminal:focus-visible) .terminal:not(:focus-visible) {
+  opacity: 0;
+}
+
+.terminal:focus-visible .terminalValue {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+/* Ajans imzası: ad ve ok, soluk başlar, hover'da turuncuya kayar. */
+.credit {
+  grid-area: credit;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-block-size: var(--touch-target);
+  color: var(--surface-muted);
+  white-space: nowrap;
+}
+
+/* Tablet ve geniş ekran: tek ince satır; imza solda, terminaller tam ortada, ajans imzası sağda. */
+@media (min-width: 48rem) {
+  .row {
+    grid-template-areas: 'brand links credit';
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: var(--nav-gap);
+  }
+
+  .row::after {
+    content: none;
+  }
+
+  .brand,
+  .credit,
+  .terminalValue {
+    font-size: var(--text-footer);
+  }
+
+  .links {
+    gap: var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal,
+  .terminalValue,
+  .chargeBase,
+  .chargeCopy,
+  .iconCharge,
+  .terminalCharge,
+  .terminalIconCharged,
+  .terminalFill,
+  .terminalIcon,
+  .terminalIconActive {
+    transition: none;
+  }
+}

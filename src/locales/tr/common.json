@@ -70,6 +70,12 @@
     "closeMenu": "Menüyü kapat",
     "close": "Kapat"
   },
+  "footer": {
+    "copyright": "{{name}} © {{year}}",
+    "linkLabel": "{{label}}: {{value}}",
+    "contactLabel": "İletişim",
+    "creditTitle": "Tasarım ve geliştirme: {{name}}"
+  },
   "scrollCue": "Kaydır",
   "sectionRail": {
     "label": "Bölümler arasında gezinme"

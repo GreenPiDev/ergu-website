@@ -70,6 +70,12 @@
     "closeMenu": "Close menu",
     "close": "Close"
   },
+  "footer": {
+    "copyright": "{{name}} © {{year}}",
+    "linkLabel": "{{label}}: {{value}}",
+    "contactLabel": "Contact",
+    "creditTitle": "Design and development: {{name}}"
+  },
   "scrollCue": "Scroll",
   "sectionRail": {
     "label": "Navigate between sections"
