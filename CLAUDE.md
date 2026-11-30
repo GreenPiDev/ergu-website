@@ -9,6 +9,10 @@
 
 ## Çalışma Şekli
 
+- **Onay yalnızca konuşmanın ilk değişiklik isteğinde alınır.** Her yeni konuşmada ilk değişiklik isteği için önce plan söylenir, açık onay beklenir, implementasyona ancak onaydan sonra geçilir. Küçük değişiklikler de buna dahildir. Sonraki isteklerde onay beklenmez, doğrudan uygulanır.
+  - İlk istekte plan için kod okumak ve araştırma yapmak serbesttir; onaya kadar hiçbir dosya değiştirilmez.
+  - Soru sormak değişiklik isteği sayılmaz: soru yanıtlanır, değişiklik gerekiyorsa plan olarak önerilir. Konuşma soruyla başlarsa onay, ilk değişiklik isteğinde alınır.
+  - İlk istekte onay yalnızca sunulan planı kapsar. O iş bitmeden kapsam veya yaklaşım değişirse yeniden onay alınır.
 - **Kullanıcıya sormadan tarayıcı testi yapılmaz.** Tarayıcı açma, otomasyon (Chrome eklentisi, Playwright vb.) ve ekran görüntüsü alma buna dahildir.
 - **Kullanıcıya sormadan sunucu ayağa kaldırılmaz.** `npm run dev`, `npm run preview` ve benzeri tüm sunucular buna dahildir.
 - Kullanıcı istemedikçe commit veya push yapma.
