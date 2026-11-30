@@ -1,0 +1,43 @@
+/* Sayfalar okuyucunun orta satırında alt alta akar; kaydırma bu kapsayıcının kendisindedir. */
+.feed {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  min-block-size: 0;
+  padding-block: var(--space-sm) calc(var(--space-md) + env(safe-area-inset-bottom));
+  padding-inline: var(--space-sm);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Okuyucuda scrollbar gösterilmez; kaydırma parmakla ve sayaçla takip edilir. */
+  scrollbar-width: none;
+}
+
+.feed::-webkit-scrollbar {
+  display: none;
+}
+
+.page {
+  position: relative;
+  background: var(--color-white);
+  box-shadow: var(--catalog-shadow);
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  cursor: zoom-in;
+}
+
+.number {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  padding: 0.15em 0.5em;
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-heavy);
+  color: var(--color-white);
+  background: rgb(11 12 13 / 0.72);
+}

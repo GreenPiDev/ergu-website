@@ -1,0 +1,545 @@
+/* Üstte başlık çubuğu, ortada kitap, altta içindekiler ve sayfa şeridi. */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  color: var(--surface-fg);
+}
+
+.root > :not(.curtain, .zoom, .srOnly) {
+  position: relative;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-bg);
+  transform-origin: 50% 100%;
+}
+
+.bar {
+  display: flex;
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+  padding-block-start: calc(var(--space-sm) + env(safe-area-inset-top));
+  padding-inline: var(--gutter);
+}
+
+.title {
+  display: flex;
+  flex: 1;
+  gap: 0.6em;
+  align-items: center;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: var(--text-kb-body);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Ad sığmazsa "…" ile kısalır; düğmeleri ekranın dışına itmez. */
+.titleText {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edition {
+  flex: none;
+  padding: 0.1em 0.55em;
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-catalog-small);
+  font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-black);
+  background: var(--color-accent);
+  border-radius: 999px;
+}
+
+.counter {
+  display: flex;
+  flex: none;
+  gap: 0.35em;
+  align-items: baseline;
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.current {
+  font-size: var(--text-catalog-counter);
+}
+
+.total {
+  font-size: var(--text-catalog-small);
+  color: var(--surface-muted);
+}
+
+/* Telefonda üst çubuk sade: solda sayaç, sağda kapat. Ad, büyüteç ve indirme gizlidir (sayfaya dokunmak büyütür,
+   indirme katalog kartındadır). */
+.root[data-feed] .bar {
+  justify-content: space-between;
+}
+
+.root[data-feed] .title,
+.root[data-feed] .tool {
+  display: none;
+}
+
+.root[data-feed] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.barActions {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.tool {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  font-size: var(--text-catalog-small);
+  color: var(--surface-fg);
+  border-radius: 999px;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.downloadIcon {
+  flex: none;
+  font-size: 1.375rem;
+}
+
+.downloadLabel {
+  display: none;
+}
+
+.tool:focus-visible,
+.close:focus-visible,
+.chapter:focus-visible,
+.thumb:focus-visible,
+.zoomClose:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Telefonda turuncu kare içinde çarpı, daha geniş ekranlarda yazı (galeri ile aynı dil). */
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-scroll-cue);
+  font-weight: var(--weight-heavy);
+  color: var(--color-accent);
+  background: var(--color-accent);
+  --roll-hover-color: var(--color-white);
+}
+
+.closeMark {
+  position: relative;
+  display: block;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.closeMark::before,
+.closeMark::after {
+  position: absolute;
+  inset-block-start: calc(50% - 1px);
+  inset-inline: 0;
+  block-size: 2px;
+  content: '';
+  background: var(--color-black);
+}
+
+.closeMark::before {
+  transform: rotate(45deg);
+}
+
+.closeMark::after {
+  transform: rotate(-45deg);
+}
+
+.closeLabel {
+  display: none;
+}
+
+/* Kitabın durduğu alan. Yatay kaydırma sayfa çevirir, iki parmak tarayıcının kendi yakınlaştırmasıdır. */
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 0;
+  padding-block: var(--space-md) calc(var(--gallery-arrow-size) + var(--space-md) * 2);
+  padding-inline: var(--gutter);
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+
+/* Sayfa yuvasının ölçüleri okuyucudan gelir. Kapak tek açıkken kitap `--shift` kadar kayıp sayfayı ortalar. */
+.book {
+  position: relative;
+  display: flex;
+  flex: none;
+  inline-size: var(--slot-width);
+  block-size: var(--slot-height);
+  perspective: var(--catalog-perspective);
+  translate: calc(var(--shift) * var(--slot-width)) 0;
+}
+
+.book[data-spread] {
+  inline-size: calc(var(--slot-width) * 2);
+}
+
+.book[data-animated] {
+  transition: translate var(--duration-slow) var(--ease-out);
+}
+
+.face {
+  position: relative;
+  flex: none;
+  inline-size: var(--slot-width);
+  block-size: var(--slot-height);
+  overflow: hidden;
+  background: var(--color-white);
+  box-shadow: var(--catalog-shadow);
+}
+
+.empty {
+  background: none;
+  box-shadow: none;
+}
+
+.pageImage {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+/* Kitabın ortasındaki omurga gölgesi. */
+.book[data-spread] .left::after,
+.book[data-spread] .right::after {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 12%;
+  pointer-events: none;
+  content: '';
+}
+
+.book[data-spread] .left::after {
+  inset-inline-end: 0;
+  background: linear-gradient(to left, rgb(11 12 13 / 0.18), transparent);
+}
+
+.book[data-spread] .right::after {
+  inset-inline-start: 0;
+  background: linear-gradient(to right, rgb(11 12 13 / 0.18), transparent);
+}
+
+.book[data-spread] .empty::after {
+  content: none;
+}
+
+/* Dönen yaprak: ön yüzü eski, arka yüzü yeni sayfa. Yalnızca transform ve opaklık oynar. */
+.leaf {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: var(--slot-width);
+  block-size: var(--slot-height);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.leaf[data-side='right'] {
+  inset-inline-start: var(--slot-width);
+  transform-origin: 0% 50%;
+}
+
+.leaf[data-side='left'] {
+  inset-inline-start: 0;
+  transform-origin: 100% 50%;
+}
+
+.leaf[data-side='single'] {
+  inset-inline-start: 0;
+  transform-origin: 0% 50%;
+}
+
+.leafFront,
+.leafBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.leafBack {
+  transform: rotateY(180deg);
+}
+
+/* Tek sayfa düzeninde yaprağın arkası boş kâğıttır. */
+.leaf .empty {
+  background: var(--color-paper);
+  box-shadow: var(--catalog-shadow);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--color-black);
+  opacity: 0;
+}
+
+/* Telefonda oklar sahnenin altında, geniş ekranlarda kitabın iki yanında. */
+.arrow {
+  position: absolute;
+  inset-block-end: var(--space-md);
+}
+
+.previous {
+  inset-inline-start: var(--gutter);
+}
+
+.next {
+  inset-inline-end: var(--gutter);
+}
+
+.dock {
+  display: grid;
+  gap: var(--space-sm);
+  min-inline-size: 0;
+  padding-block-end: calc(var(--space-sm) + env(safe-area-inset-bottom));
+}
+
+.chapters,
+.thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 4px;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.chapters::-webkit-scrollbar,
+.thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  padding-inline: 0.9em;
+  font-size: var(--text-catalog-small);
+  white-space: nowrap;
+  color: var(--surface-muted);
+  border: 1px solid var(--surface-line);
+  border-radius: 999px;
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.chapter[aria-current] {
+  color: var(--color-black);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.chapterPage {
+  margin-inline-end: 0.5em;
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-heavy);
+  opacity: 0.7;
+}
+
+.thumbs {
+  block-size: calc(var(--catalog-thumb-height) + 8px);
+}
+
+.thumbs > li {
+  flex: none;
+  block-size: 100%;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  block-size: 100%;
+  overflow: hidden;
+  background: var(--color-white);
+  opacity: 0.45;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.thumb[aria-current] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.thumbImage {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.thumbNumber {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  padding: 0.1em 0.4em;
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: 0.75rem;
+  font-weight: var(--weight-heavy);
+  color: var(--color-white);
+  background: rgb(11 12 13 / 0.72);
+}
+
+/*
+ * Büyütülmüş sayfa: görsel kendi boyunda açılır ama ekran genişliğinin 2,4 katını geçmez (telefonda kaynak boyu
+ * ekranın beş katına çıkardı); en az ekran genişliğindedir. Kaydırarak ve iki parmakla gezilir.
+ */
+.zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--surface-bg);
+}
+
+.zoomScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+  scrollbar-width: none;
+}
+
+.zoomScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.zoomImage {
+  display: block;
+  inline-size: min(var(--zoom-width), max(100%, 240vw));
+  max-inline-size: none;
+  block-size: auto;
+  margin-inline: auto;
+  background: var(--color-white);
+  cursor: zoom-out;
+}
+
+.zoomClose {
+  position: absolute;
+  inset-block-start: calc(var(--space-sm) + env(safe-area-inset-top));
+  inset-inline-end: var(--gutter);
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  padding-inline: 1em;
+  font-size: var(--text-catalog-small);
+  font-weight: var(--weight-medium);
+  color: var(--color-black);
+  background: var(--color-accent);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tool:hover {
+    color: var(--color-accent);
+  }
+
+  .chapter:hover {
+    color: var(--surface-fg);
+    border-color: var(--surface-muted);
+  }
+
+  .thumb:hover {
+    opacity: 0.85;
+  }
+}
+
+@media (min-width: 37.5rem) {
+  .downloadLabel {
+    display: inline;
+  }
+
+  .download {
+    padding-inline: 0.75em;
+  }
+
+  .close {
+    padding-inline: var(--space-sm);
+    background: none;
+  }
+
+  .closeMark {
+    display: none;
+  }
+
+  .closeLabel {
+    display: block;
+  }
+}
+
+@media (min-width: 64rem) {
+  .stage {
+    padding-block-end: var(--space-md);
+    padding-inline: calc(var(--gutter) * 2 + var(--gallery-arrow-size));
+  }
+
+  .arrow {
+    inset-block: 0;
+    block-size: fit-content;
+    margin-block: auto;
+  }
+}
+
+/* Kısa ekranlarda (yatay telefon, küçük dizüstü) sayfa şeridi kalkar, kitaba yer kalır. */
+@media (max-height: 40rem) {
+  .thumbsNav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book[data-animated],
+  .tool,
+  .chapter,
+  .thumb {
+    transition: none;
+  }
+}

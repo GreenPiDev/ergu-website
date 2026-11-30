@@ -1,0 +1,62 @@
+{
+  "catalogs": {
+    "corporate": {
+      "title": "Kurumsal Katalog",
+      "description": "Transformatörlerden kablo başlıklarına, orta ve alçak gerilim ürün ve hizmetlerimiz."
+    },
+    "evCharger": {
+      "title": "Elektrikli Araç Şarj Çözümleri",
+      "description": "AC ve DC şarj cihazları, teknik özellikler, model seçimi ve mobil uygulama."
+    }
+  },
+  "meta": {
+    "pages": "{{count}} sayfa",
+    "file": "PDF · {{size}} MB"
+  },
+  "language": {
+    "turkishOnly": "Yalnızca Türkçe"
+  },
+  "read": "Oku",
+  "readLabel": "{{title}}: sayfaları çevirerek oku",
+  "download": "İndir",
+  "downloadLabel": "{{title}}: PDF indir, {{size}} MB",
+  "reader": {
+    "label": "{{title}} okuyucu",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "announce": "Sayfa {{range}}, toplam {{total}}",
+    "chapters": "İçindekiler",
+    "pages": "Sayfalar",
+    "goToPage": "{{page}}. sayfaya git",
+    "pageAlt": "{{title}}, sayfa {{page}}",
+    "zoomIn": "Sayfayı büyüt",
+    "zoomOut": "Küçült",
+    "download": "PDF indir"
+  },
+  "chapters": {
+    "corporate": {
+      "about": "Hakkımızda",
+      "quality": "Kalite Politikası",
+      "transformers": "Transformatörler",
+      "airInsulated": "Hava Yalıtımlı Hücreler",
+      "metalClad": "Metal Clad Hücreler",
+      "gasInsulated": "Gaz İzoleli Hücreler",
+      "transformerCenters": "Transformatör Merkezleri",
+      "lowVoltage": "Alçak Gerilim Panoları",
+      "neutralGrounding": "Nötr Topraklama",
+      "generators": "Jeneratörler",
+      "upsRectifiers": "Redresör ve UPS",
+      "instrumentTransformers": "Akım Gerilim Trafoları",
+      "lighting": "Aydınlatma Direkleri",
+      "mvSwitches": "OG Ayırıcılar",
+      "cableTerminations": "Kablo Başlıkları"
+    },
+    "evCharger": {
+      "about": "Monokon EV",
+      "acChargers": "AC Şarj Cihazları",
+      "portableCharger": "Taşınabilir Şarj",
+      "mobileApp": "Mobil Uygulama",
+      "dcStations": "DC Şarj İstasyonları"
+    }
+  }
+}

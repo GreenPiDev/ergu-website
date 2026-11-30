@@ -1,0 +1,62 @@
+{
+  "catalogs": {
+    "corporate": {
+      "title": "Corporate Catalog",
+      "description": "From transformers to cable terminations, our medium and low voltage products and services."
+    },
+    "evCharger": {
+      "title": "EV Charging Solutions",
+      "description": "AC and DC chargers, technical specifications, model selection and the mobile app."
+    }
+  },
+  "meta": {
+    "pages": "{{count}} pages",
+    "file": "PDF · {{size}} MB"
+  },
+  "language": {
+    "turkishOnly": "Turkish only"
+  },
+  "read": "Read",
+  "readLabel": "{{title}}: flip through the pages",
+  "download": "Download",
+  "downloadLabel": "{{title}}: download PDF, {{size}} MB",
+  "reader": {
+    "label": "{{title}} reader",
+    "previous": "Previous page",
+    "next": "Next page",
+    "announce": "Page {{range}} of {{total}}",
+    "chapters": "Contents",
+    "pages": "Pages",
+    "goToPage": "Go to page {{page}}",
+    "pageAlt": "{{title}}, page {{page}}",
+    "zoomIn": "Zoom in on page",
+    "zoomOut": "Zoom out",
+    "download": "Download PDF"
+  },
+  "chapters": {
+    "corporate": {
+      "about": "About Us",
+      "quality": "Quality Policy",
+      "transformers": "Transformers",
+      "airInsulated": "Air Insulated Cells",
+      "metalClad": "Metal Clad Cells",
+      "gasInsulated": "Gas Insulated Cells",
+      "transformerCenters": "Transformer Centers",
+      "lowVoltage": "Low Voltage Panels",
+      "neutralGrounding": "Neutral Grounding",
+      "generators": "Generators",
+      "upsRectifiers": "Rectifiers and UPS",
+      "instrumentTransformers": "Current and Voltage Transformers",
+      "lighting": "Lighting Poles",
+      "mvSwitches": "MV Disconnectors",
+      "cableTerminations": "Cable Terminations"
+    },
+    "evCharger": {
+      "about": "Monokon EV",
+      "acChargers": "AC Chargers",
+      "portableCharger": "Portable Charger",
+      "mobileApp": "Mobile App",
+      "dcStations": "DC Charging Stations"
+    }
+  }
+}

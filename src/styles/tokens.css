@@ -81,6 +81,12 @@
   --text-certificate-number: min(clamp(1.25rem, 1.05rem + 0.8vw, 2rem), 4.4svh);
   --text-certificate-counter: min(clamp(2.25rem, 1.5rem + 2.2vw, 4.5rem), 8svh);
   --text-certificate-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  /* E-katalog: kartın sıra numarası (Saira), katalog adı, okuma düğmesi ve okuyucunun sayacı. */
+  --text-catalog-number: clamp(1.5rem, 1.1rem + 1.6vw, 3rem);
+  --text-catalog-title: clamp(2rem, 1.3rem + 2.8vw, 4.25rem);
+  --text-catalog-action: clamp(1.375rem, 1.1rem + 1vw, 2.25rem);
+  --text-catalog-counter: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+  --text-catalog-small: clamp(0.875rem, 0.84rem + 0.15vw, 1rem);
   /* Footer'daki imza ve ajans yazısı: Saira'nın dar kesimi, büyük harf. */
   --text-footer: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
   /* Telefonda imza ve ajans yan yana sığsın diye bir tık küçük. */
@@ -135,6 +141,10 @@
   /* Dik ekranda kartın üstündeki belge görselinin yüksekliği. */
   --certificate-stacked-image-height: min(44svh, 30rem);
   --admin-sidebar-width: 17rem;
+  /* E-katalog: masadaki kataloğun gölgesi, okuyucudaki küçük sayfa şeridinin yüksekliği ve sayfa çevirme derinliği. */
+  --catalog-shadow: 0 1.75rem 3rem -1.25rem rgb(11 12 13 / 0.45), 0 0.25rem 0.75rem rgb(11 12 13 / 0.12);
+  --catalog-thumb-height: clamp(3.5rem, 2.8rem + 2.4vw, 5.5rem);
+  --catalog-perspective: 2600px;
   /* Footer'ın üst kenarındaki canlı hat: dalganın çizildiği bandın yüksekliği ve firma ikonunun boyu. */
   --footer-line-height: clamp(2.25rem, 1.9rem + 1vw, 3rem);
   --footer-icon-size: 1.375rem;

@@ -7,13 +7,20 @@ interface GalleryArrowProps {
   label: string;
   onClick: () => void;
   className?: string;
+  disabled?: boolean;
 }
 
 /** Galerinin önceki/sonraki düğmesi: ince çerçeveli daire, farede vurgu rengiyle dolar. */
-export function GalleryArrow({ direction, label, onClick, className = '' }: GalleryArrowProps) {
+export function GalleryArrow({ direction, label, onClick, className = '', disabled = false }: GalleryArrowProps) {
   const Icon = direction === 1 ? ArrowRightIcon : ArrowLeftIcon;
   return (
-    <button className={`${styles.root} ${className}`} type="button" aria-label={label} onClick={onClick}>
+    <button
+      className={`${styles.root} ${className}`}
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      disabled={disabled}
+    >
       <Icon className={styles.icon} aria-hidden="true" />
     </button>
   );

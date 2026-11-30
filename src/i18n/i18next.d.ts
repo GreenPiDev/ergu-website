@@ -1,5 +1,6 @@
 import 'i18next';
 import type admin from '../locales/tr/admin.json';
+import type catalog from '../locales/tr/catalog.json';
 import type certificates from '../locales/tr/certificates.json';
 import type common from '../locales/tr/common.json';
 import type contact from '../locales/tr/contact.json';
@@ -11,6 +12,7 @@ declare module 'i18next' {
     defaultNS: 'common';
     resources: {
       admin: typeof admin;
+      catalog: typeof catalog;
       certificates: typeof certificates;
       common: typeof common;
       contact: typeof contact;

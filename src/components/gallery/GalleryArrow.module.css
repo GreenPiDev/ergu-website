@@ -38,6 +38,15 @@
   }
 }
 
+.root:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.root:disabled::before {
+  transform: scale(0);
+}
+
 .root:active::before {
   transform: scale(0.92);
 }

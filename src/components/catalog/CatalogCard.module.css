@@ -1,0 +1,256 @@
+/*
+ * Dar ekranda solda kapak, sağda bilgiler, altta tam genişlikte düğmeler; geniş ekranda sütun (kapak, bilgiler,
+ * düğmeler).
+ */
+.card {
+  display: grid;
+  grid-template-areas:
+    'stage info'
+    'actions actions';
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+  min-block-size: 0;
+  color: var(--surface-fg);
+}
+
+/* Kapağın sığacağı kutu. Kapak bu kutunun genişliğine ve yüksekliğine oranını koruyarak sığar. */
+.stage {
+  grid-area: stage;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  min-block-size: 0;
+  container-type: size;
+}
+
+/*
+ * Kapak ve altındaki iç sayfalar. Yelpaze sağa doğru açıldığı için genişliğin bir kısmı ona bırakılır (dikey katalog
+ * daha geniş açılır). Sayfalar kapağın arkasında hafif kaymış durur, dokunmatik ekranda da deste okunur.
+ */
+.stack {
+  --fan-room: 0.92;
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: min(calc(100cqi * var(--fan-room)), calc(92cqb * var(--ratio-value)));
+  aspect-ratio: var(--ratio);
+  cursor: pointer;
+}
+
+.card[data-orientation='portrait'] .stack {
+  --fan-room: 0.8;
+}
+
+.sheet,
+.cover {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  background: var(--color-white);
+  box-shadow: var(--catalog-shadow);
+  transform-origin: 0% 100%;
+  user-select: none;
+}
+
+/* Sabit ofset ayrı `translate`/`rotate` özellikleriyle verilir, GSAP'in `transform`'u bunların üstüne eklenir. */
+.sheet[data-sheet='1'] {
+  translate: 1.2% -0.8%;
+  rotate: 0.6deg;
+}
+
+.sheet[data-sheet='2'] {
+  translate: 2.4% -1.6%;
+  rotate: 1.2deg;
+}
+
+.sheet[data-sheet='3'] {
+  translate: 3.6% -2.4%;
+  rotate: 1.8deg;
+}
+
+.info {
+  grid-area: info;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.number {
+  font-family: var(--font-transition);
+  font-size: var(--text-catalog-number);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-heavy);
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+/* Kısa ekranlarda da sığsın diye ad ekran yüksekliğine göre de küçülür. */
+.title {
+  max-inline-size: 16ch;
+  font-family: var(--font-display);
+  font-size: min(var(--text-catalog-title), 4.5svh);
+  font-weight: var(--weight-display);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.description {
+  display: -webkit-box;
+  max-inline-size: 42ch;
+  overflow: hidden;
+  font-size: var(--text-kb-body);
+  color: var(--surface-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: center;
+  font-size: var(--text-catalog-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--surface-muted);
+}
+
+.badge {
+  padding: 0.15em 0.6em;
+  color: var(--surface-fg);
+  border: 1px solid var(--surface-line);
+  border-radius: 999px;
+}
+
+.read:focus-visible,
+.download:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Dar ekranda iki eşit düğme, satırı kenardan kenara doldurur. */
+.actions {
+  grid-area: actions;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+/* Vurgu rengi üzerinde siyah yazı ~6,5:1 kontrastlıdır. */
+.read {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-target);
+  padding: 0.35em 0.9em;
+  font-family: var(--font-transition);
+  font-size: min(var(--text-catalog-action), 4.5svh);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-heavy);
+  line-height: 1;
+  color: var(--color-black);
+  background: var(--color-accent);
+  --roll-hover-color: var(--color-white);
+}
+
+/* Dar ekranda "Oku" ile aynı boyda çerçeveli düğme, geniş ekranda altı çizili bağlantı. */
+.download {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-target);
+  font-size: var(--text-kb-body);
+  font-weight: var(--weight-medium);
+  color: var(--surface-fg);
+  border: 1px solid var(--surface-line);
+  --roll-hover-color: var(--color-accent);
+}
+
+.downloadIcon {
+  flex: none;
+  font-size: 1.25em;
+}
+
+/* Telefonda bilgi sütunu dar: açıklama kalkar, numara ve ad küçülür. */
+@media (max-width: 37.49rem) {
+  .description {
+    display: none;
+  }
+
+  .number {
+    font-size: 1.25rem;
+  }
+
+  .title {
+    font-size: min(1.5rem, 4svh);
+  }
+
+}
+
+/*
+ * Geniş ekranda iki eşit sütun: kapaklar aynı yükseklikte ve aynı alt çizgide, her blok sütununda ortalı. Sütunlar
+ * eşit olduğu için kapak kutularının ölçüsü de eşittir; yükseklik en yatay kapağın genişliğe sığmasına göre seçilir.
+ */
+@media (min-width: 64rem) {
+  .card {
+    grid-template-areas:
+      'stage'
+      'info'
+      'actions';
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-columns: none;
+    row-gap: var(--space-sm);
+    align-items: stretch;
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .download {
+    border: none;
+    text-decoration: underline;
+    text-decoration-color: var(--surface-line);
+    text-underline-offset: 0.3em;
+  }
+
+  .stage {
+    align-items: flex-end;
+  }
+
+  .stack,
+  .card[data-orientation='portrait'] .stack {
+    inline-size: calc(min(92cqb, 88cqi / var(--max-cover-ratio)) * var(--ratio-value));
+  }
+
+  .info {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .title {
+    max-inline-size: 18ch;
+  }
+
+  .meta {
+    justify-content: center;
+  }
+}
+
+/* Çok kısa ekranda bölüm uzar; kapak kutusu sabit yükseklik alır. */
+@media (max-height: 30rem) {
+  .stage {
+    block-size: 70svh;
+  }
+}

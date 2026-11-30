@@ -1,7 +1,15 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { RootLayout } from './components/layout/RootLayout';
 import { ADMIN_BASE_PATH, ADMIN_CERTIFICATES_PATH, ADMIN_GALLERY_PATH } from './content/adminNavigation';
-import { CERTIFICATES_PATH, CONTACT_PATH, GALLERY_PATH, HOME_PATH, NAV_PAGES, SAMPLE_PAGES } from './content/navigation';
+import {
+  CATALOG_PATH,
+  CERTIFICATES_PATH,
+  CONTACT_PATH,
+  GALLERY_PATH,
+  HOME_PATH,
+  NAV_PAGES,
+  SAMPLE_PAGES,
+} from './content/navigation';
 import { localizePath } from './i18n/locale';
 import { HomePage } from './pages/HomePage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -51,6 +59,11 @@ async function loadGalleryPage() {
   return { Component: GalleryPage };
 }
 
+async function loadCatalogPage() {
+  const { CatalogPage } = await import('./pages/CatalogPage');
+  return { Component: CatalogPage };
+}
+
 async function loadCertificatesPage() {
   const { CertificatesPage } = await import('./pages/CertificatesPage');
   return { Component: CertificatesPage };
@@ -64,6 +77,7 @@ const pageRoutes: RouteObject[] = NAV_PAGES.map(({ path, labelKey }) => {
   if (path === CONTACT_PATH) return { path: routePath, lazy: loadContactPage };
   if (path === GALLERY_PATH) return { path: routePath, lazy: loadGalleryPage };
   if (path === CERTIFICATES_PATH) return { path: routePath, lazy: loadCertificatesPage };
+  if (path === CATALOG_PATH) return { path: routePath, lazy: loadCatalogPage };
   const sample = SAMPLE_PAGES.find((page) => page.path === path);
   if (sample?.key === 'knowledgeCenter') return { path: routePath, lazy: loadKnowledgePage };
   if (sample) return { path: routePath, element: <SectionPage navKey={sample.key} /> };

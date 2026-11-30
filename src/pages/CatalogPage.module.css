@@ -1,0 +1,43 @@
+/*
+ * Masa: hero'nun altındaki ekranı tam doldurur, aşağı kaydırma yalnızca footer'ı gösterir. Kapaklar kalan alana
+ * sığacak kadar küçülür (CatalogCard). Kâğıt zemin, kataloglar alt kenarda aynı çizgiye oturur.
+ */
+.shelf {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-md);
+  block-size: calc(100svh - var(--page-hero-block-size));
+  padding-block: var(--space-md) var(--space-lg);
+  padding-inline: var(--gutter);
+  overflow: hidden;
+  color: var(--surface-fg);
+  background: var(--surface-bg);
+}
+
+/* Dar ekranda kataloglar alt alta, her biri bir satır: solda kapak, sağda bilgiler. */
+.desk {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  min-block-size: 0;
+}
+
+/* Geniş ekranda yan yana, iki eşit sütun; bilgiler kapağın altında. */
+@media (min-width: 64rem) {
+  .desk {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 7rem);
+  }
+}
+
+/* Yatay telefon gibi çok kısa ekranlarda içerik sığmaz; bölüm uzar, kapaklar sabit yükseklik alır. */
+@media (max-height: 30rem) {
+  .shelf {
+    block-size: auto;
+  }
+
+  .desk {
+    grid-template-rows: none;
+  }
+}

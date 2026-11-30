@@ -26,6 +26,7 @@ export const HOME_PATH = '/home';
 export const CONTACT_PATH = '/contact';
 export const GALLERY_PATH = '/gallery';
 export const CERTIFICATES_PATH = '/certificates';
+export const CATALOG_PATH = '/e-catalog';
 
 /** Header'daki asıl menü. */
 export const MAIN_NAV: NavNode[] = [
@@ -64,7 +65,7 @@ export const MAIN_NAV: NavNode[] = [
     link('upsRectifiers', '/products/ups-and-rectifiers'),
   ]),
   link('projects', '/projects'),
-  link('eCatalog', '/e-catalog'),
+  link('eCatalog', CATALOG_PATH),
   link('contact', CONTACT_PATH),
 ];
 
