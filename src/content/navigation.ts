@@ -87,15 +87,21 @@ export const SAMPLE_NAV: NavGroupNode = {
   children: SAMPLE_PAGES.map(({ key, path }) => ({ kind: 'link', id: key, labelKey: `nav.items.${key}`, path })),
 };
 
-/** Header ve mobil menüde sırasıyla gösterilenler. */
-export const HEADER_NAV: NavNode[] = [...MAIN_NAV, SAMPLE_NAV];
+/** Asıl menü ve örnek sayfalar; sayfa listesi örnekler menüde gizliyken de bundan üretilir. */
+const ALL_NAV: NavNode[] = [...MAIN_NAV, SAMPLE_NAV];
+
+/**
+ * Header ve mobil menüde sırasıyla gösterilenler. "Tüm Butonlar" yalnızca geliştirme sunucusunda görünür,
+ * yayındaki build'de (müşteriye verilen adres) yer almaz.
+ */
+export const HEADER_NAV: NavNode[] = import.meta.env.DEV ? ALL_NAV : MAIN_NAV;
 
 function collectLinks(nodes: NavNode[]): NavLinkNode[] {
   return nodes.flatMap((node) => (node.kind === 'link' ? [node] : collectLinks(node.children)));
 }
 
-/** Menüdeki bütün sayfalar, her yol bir kez. İlk geçen etiket kullanılır (ör. Ana Sayfa asıl menüden). */
-export const NAV_PAGES: NavLinkNode[] = collectLinks(HEADER_NAV).filter(
+/** Sitedeki bütün menü sayfaları, her yol bir kez. İlk geçen etiket kullanılır (ör. Ana Sayfa asıl menüden). */
+export const NAV_PAGES: NavLinkNode[] = collectLinks(ALL_NAV).filter(
   (page, index, list) => list.findIndex((other) => other.path === page.path) === index,
 );
 
