@@ -1,7 +1,7 @@
 /*
- * Hero'nun altındaki ekranın tamamı: ortada kart şeridi, altta ilerleme satırı. Kartların yüksekliği en uzun
- * açıklamadan gelir (`--certificate-card-height`, CertificateTrack ölçer), genişliği belgenin oranından. Kartlar
- * ekrandan uzun olursa bölüm de uzar.
+ * Hero'nun altındaki ekranın tamamı: ortada kart şeridi, altta ilerleme satırı. Kartlar aradaki yüksekliği doldurur
+ * (`--certificate-card-height`, CertificateTrack ölçer), genişlikleri belgenin oranından gelir. En uzun açıklama
+ * sığmayacak kadar kısa ekranda kartlar ve bölüm uzar.
  */
 .section {
   display: grid;
@@ -218,8 +218,8 @@
 
 /*
  * Dik ve dar ekranlarda (telefon, dikey tablet) bilgiler belgenin altına iner: yan yana sığmazdı. Kart ekranın
- * çoğunu kaplar, yanında bir sonrakinin kenarı görünür. Görsel sabit yükseklikte, kartlar şeritte en uzun metne
- * göre eşit boya uzar.
+ * çoğunu kaplar, yanında bir sonrakinin kenarı görünür. Görsel en uzun metinden kalan yüksekliği alır
+ * (CertificateTrack ölçer), kartlar şeritte eşit boya uzar.
  */
 @media (max-aspect-ratio: 4 / 5) {
   .card {
@@ -236,7 +236,7 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: contain;
-    object-position: 0 0;
+    object-position: 50% 50%;
     background: none;
     outline: none;
   }

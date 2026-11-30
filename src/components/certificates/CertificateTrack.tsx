@@ -24,7 +24,7 @@ type CertificateTrackProps = {
 
 /**
  * Belgeler yatay bir şeritte yan yana kartlar olarak dizilir. Bölüm hero'nun altındaki ekranı doldurur, sayfa dikey
- * kaymaz. Kartların yüksekliği en uzun açıklamaya göre belirlenir, metin kartın içinde kaymaz:
+ * kaymaz. Kartlar hero ile ilerleme satırı arasındaki alanı doldurur, metin kartın içinde kaymaz:
  *
  * - Fareli cihazlarda hero ile birlikte sabitlenir; aşağı kaydırma ve trackpad'in sağa hareketi şeridi sağa, yukarı
  *   ve sola hareket sola götürür (Lenis bu sayfada iki yönü de dikey kaydırmaya çevirir, ScrollTrigger şeridi
@@ -89,12 +89,12 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
     };
   }, [isPinned, lenisRef]);
 
-  // Kartların yüksekliği en uzun metne göre belirlenir: bilgi sütunlarının doğal yükseklikleri ölçülür, hepsi en
-  // uzununa eşitlenir, belge görseli de bu yüksekliğe uyar. Kart, hero ile alttaki ilerleme satırı arasındaki alana
-  // sığmalıdır:
-  // - Yan yana düzende sığmazsa bilgi sütunu adım adım genişler, metin daha az satıra iner ve kart kısalır.
-  // - Dik düzende (bilgiler görselin altında) görsel kalan yüksekliğe göre küçülür.
-  // Ekran boyutu, font ve dil değişince yeniden ölçülür. Kart genişliği değişebileceği için ScrollTrigger yenilenir.
+  // Kartlar, hero ile alttaki ilerleme satırı arasındaki alanın yüksekliğini alır, belge görseli de buna uyar. En
+  // uzun metin sığmalıdır; bunun için bilgi sütunlarının doğal yükseklikleri ölçülür:
+  // - Yan yana düzende sığmazsa bilgi sütunu adım adım genişler, metin daha az satıra iner. Yine sığmazsa kart (ve
+  //   bölüm) uzar. En geniş belge ekrana sığmayacaksa kart alanı tam doldurmaz.
+  // - Dik düzende (bilgiler görselin altında) görsel, metinden kalan yüksekliği alır.
+  // Ekran boyutu, font ve dil değişince yeniden ölçülür. Kart genişliği değişeceği için ScrollTrigger yenilenir.
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -123,6 +123,7 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
 
       track.style.removeProperty('--certificate-info-width');
       track.style.removeProperty('--certificate-stacked-image-height');
+      track.style.removeProperty('--certificate-card-height');
       const cardStyle = getComputedStyle(cards[0]);
       const padding = px(cardStyle.paddingTop) + px(cardStyle.paddingBottom);
       const isStacked = cardStyle.flexDirection === 'column';
@@ -137,13 +138,10 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
 
       let key: string;
       if (isStacked) {
-        const media = cards[0].querySelector<HTMLElement>('[data-card-media]');
-        const imageHeight = media?.offsetHeight ?? 0;
         const room = available - padding - px(cardStyle.rowGap) - tallestInfo();
-        const fitted = Math.max(MIN_STACKED_IMAGE_HEIGHT, Math.min(imageHeight, Math.floor(room)));
-        if (fitted < imageHeight) track.style.setProperty('--certificate-stacked-image-height', `${fitted}px`);
-        track.style.removeProperty('--certificate-card-height');
-        key = `stacked:${fitted}`;
+        const imageHeight = Math.max(MIN_STACKED_IMAGE_HEIGHT, Math.floor(room));
+        track.style.setProperty('--certificate-stacked-image-height', `${imageHeight}px`);
+        key = `stacked:${imageHeight}:${cards[0].offsetWidth}`;
       } else {
         let width = infos[0].offsetWidth;
         const maxWidth = Math.max(width, section.clientWidth * MAX_INFO_WIDTH_RATIO);
@@ -153,7 +151,22 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
           track.style.setProperty('--certificate-info-width', `${width}px`);
           tallest = tallestInfo();
         }
-        const height = Math.ceil(tallest + padding);
+        // En geniş belgenin kartı, kenar boşlukları dışında kalan genişliği geçmeyecek en büyük yükseklik.
+        const widestRatio = Math.max(
+          ...Array.from(
+            track.querySelectorAll('img'),
+            (image) => Number(image.getAttribute('width')) / Number(image.getAttribute('height')) || 0,
+          ),
+        );
+        const horizontalSpace =
+          section.clientWidth -
+          px(getComputedStyle(track).paddingLeft) * 2 -
+          px(cardStyle.paddingLeft) -
+          px(cardStyle.paddingRight) -
+          px(cardStyle.columnGap) -
+          width;
+        const widthLimit = widestRatio > 0 ? horizontalSpace / widestRatio + padding : available;
+        const height = Math.max(Math.ceil(tallest + padding), Math.floor(Math.min(available, widthLimit)));
         track.style.setProperty('--certificate-card-height', `${height}px`);
         key = `row:${height}:${width}`;
       }
@@ -166,8 +179,13 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(section);
+    // Pencere kısalınca bölümü kartlar yüksek tutar, boyutu değişmez; bu yüzden pencere ayrıca dinlenir.
+    window.addEventListener('resize', measure);
     void document.fonts.ready.then(measure);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, [items.length, i18n.language]);
 
   // Sabitlenen bölüm: dikey kaydırma mesafesi şeridin taşan genişliği kadardır.
