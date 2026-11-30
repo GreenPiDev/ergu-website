@@ -2,9 +2,11 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router';
 import { gsap, MOTION, useGSAP } from '../../../animations/gsap';
+import { COMPANY, toEmailHref, toPhoneHref } from '../../../content/company';
 import { groupContainsPath, HEADER_NAV, type NavGroupNode, type NavNode } from '../../../content/navigation';
 import { REDUCED_MOTION_QUERY } from '../../../hooks/useDevice';
 import { getLocaleFromPathname, localizePath, stripLocale } from '../../../i18n/locale';
+import { ContactCardIcon } from '../../contact/ContactCardIcon';
 import { LanguageSwitch } from './LanguageSwitch';
 import styles from './MobileMenu.module.css';
 
@@ -153,6 +155,24 @@ export function MobileMenu({ id, isOpen, onNavigate, onCoverChange }: MobileMenu
       </nav>
 
       <div className={styles.footer}>
+        <address className={styles.contact}>
+          <div className={styles.item}>
+            <div className={styles.reveal} data-menu-reveal>
+              <a className={styles.contactLink} href={toEmailHref(COMPANY.emails[0])}>
+                <ContactCardIcon kind="email" className={styles.contactIcon} weight="bold" />
+                {COMPANY.emails[0]}
+              </a>
+            </div>
+          </div>
+          <div className={styles.item}>
+            <div className={styles.reveal} data-menu-reveal>
+              <a className={styles.contactLink} href={toPhoneHref(COMPANY.phones[0])}>
+                <ContactCardIcon kind="phone" className={styles.contactIcon} weight="bold" />
+                {COMPANY.phones[0]}
+              </a>
+            </div>
+          </div>
+        </address>
         <div className={styles.item}>
           <div className={styles.reveal} data-menu-reveal>
             <LanguageSwitch />

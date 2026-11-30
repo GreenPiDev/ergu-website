@@ -45,10 +45,6 @@
   letter-spacing: var(--tracking-nav);
 }
 
-.contact[hidden] {
-  display: none;
-}
-
 .contactLink {
   position: relative;
   display: inline-flex;

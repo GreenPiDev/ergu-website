@@ -118,5 +118,34 @@
 }
 
 .footer {
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
+  gap: var(--space-sm);
+}
+
+/* Ana e-posta ve telefon, dil seçicinin üstünde alt alta. */
+.contact {
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-nav);
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-block-size: var(--touch-target);
+}
+
+/* Satır kırpıldığı için odak çerçevesi içeride çizilir. */
+.contactLink:focus-visible {
+  outline-offset: -2px;
+}
+
+.contactIcon {
+  flex-shrink: 0;
+  font-size: 1.15em;
 }

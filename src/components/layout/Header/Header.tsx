@@ -99,17 +99,19 @@ export function Header() {
         )}
       </div>
 
-      {/* Ana e-posta ve telefon, bandın altında sağda. Menü açıkken menünün kendi içeriği öne çıksın diye gizlenir. */}
-      <address className={styles.contact} hidden={isMenuOpen || isMenuCovering}>
-        <a className={styles.contactLink} href={toEmailHref(COMPANY.emails[0])}>
-          <ContactCardIcon kind="email" className={styles.contactIcon} weight="bold" />
-          {COMPANY.emails[0]}
-        </a>
-        <a className={styles.contactLink} href={toPhoneHref(COMPANY.phones[0])}>
-          <ContactCardIcon kind="phone" className={styles.contactIcon} weight="bold" />
-          {COMPANY.phones[0]}
-        </a>
-      </address>
+      {/* Ana e-posta ve telefon, bandın altında sağda. Dar düzende burada değil, hamburger menünün içinde gösterilir. */}
+      {!isNavCollapsed && (
+        <address className={styles.contact}>
+          <a className={styles.contactLink} href={toEmailHref(COMPANY.emails[0])}>
+            <ContactCardIcon kind="email" className={styles.contactIcon} weight="bold" />
+            {COMPANY.emails[0]}
+          </a>
+          <a className={styles.contactLink} href={toPhoneHref(COMPANY.phones[0])}>
+            <ContactCardIcon kind="phone" className={styles.contactIcon} weight="bold" />
+            {COMPANY.phones[0]}
+          </a>
+        </address>
+      )}
 
       {isNavCollapsed && (
         <MobileMenu
