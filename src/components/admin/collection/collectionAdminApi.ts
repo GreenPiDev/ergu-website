@@ -2,16 +2,23 @@ import { AdminApiError, adminRequest, sendAdminJson } from '../adminApi';
 import type { ImageSizes, PreparedImage } from './prepareImage';
 
 /**
- * Panelin görsel koleksiyonu istemcisi (`server/admin/collection.ts`). Galeri ve sertifikalar aynı uçları kullanır,
- * yalnızca yol (`/api/admin/<id>`), metinler (`admin` çevirisinin `<id>.*` anahtarları) ve görsel boyutları değişir.
+ * Panelin koleksiyon istemcisi. Görsel koleksiyonları (galeri, sertifikalar, projeler: `server/admin/collection.ts`)
+ * ve görselsiz koleksiyonlar (referanslar: `server/admin/textCollection.ts`) aynı listeleme, düzenleme ve silme
+ * uçlarını kullanır; yalnızca yol (`/api/admin/<id>`), metinler (`admin` çevirisinin `<id>.*` anahtarları), görsel
+ * boyutları ve metin kuralları değişir. Kurallar sunucudaki koleksiyon tanımıyla aynı tutulur.
  */
-export type AdminCollectionId = 'gallery' | 'certificates';
+export type AdminCollectionId = 'gallery' | 'certificates' | 'projects' | 'references';
 
 export type AdminCollection = {
   id: AdminCollectionId;
-  image: ImageSizes;
+  /** Görsel boyutları. `null`: koleksiyon görselsizdir, kayıtlar yalnızca metinden oluşur. */
+  image: ImageSizes | null;
   /** Listedeki küçük görselin oranı: fotoğraflar yatay, belgeler dikey kırpılır. */
   thumbShape: 'landscape' | 'portrait';
+  /** Kayıtlar ülke taşır (sitede ülkeye göre gruplanır); Türkçe ülke adı zorunludur. */
+  hasCountry?: boolean;
+  /** Türkçe başlık zorunludur. */
+  requireTitle?: boolean;
 };
 
 export const GALLERY_COLLECTION: AdminCollection = {
@@ -28,21 +35,44 @@ export const CERTIFICATES_COLLECTION: AdminCollection = {
   thumbShape: 'portrait',
 };
 
+// Proje görselleri eski sitede en çok ~1300 px'tir; küçük görsel sitedeki önizleme ve dokunmatik listedeki
+// küçük resim içindir, yüksek yoğunluklu ekranda ~360 px genişliğe yeter.
+export const PROJECTS_COLLECTION: AdminCollection = {
+  id: 'projects',
+  image: { fullMaxEdge: 2000, thumbMaxEdge: 720, quality: { full: 0.86, thumb: 0.8 } },
+  thumbShape: 'landscape',
+  hasCountry: true,
+  requireTitle: true,
+};
+
+export const REFERENCES_COLLECTION: AdminCollection = {
+  id: 'references',
+  image: null,
+  thumbShape: 'landscape',
+  hasCountry: true,
+  requireTitle: true,
+};
+
 export type LocalizedText = { tr: string; en: string };
 
-export type ItemText = { title: LocalizedText; description: LocalizedText };
+/** `country` yalnızca ülke alanı olan koleksiyonlarda bulunur. */
+export type ItemText = { title: LocalizedText; description: LocalizedText; country?: LocalizedText };
 
-export type AdminItem = ItemText & {
-  id: string;
+type AdminImageFields = {
   contentType: string;
   width: number;
   height: number;
   size: number;
   url: string;
   thumbUrl: string;
+};
+
+/** Görselsiz koleksiyonların kayıtlarında görsel alanları yoktur. */
+export type AdminItem = ItemText & {
+  id: string;
   createdAt: string;
   updatedAt: string;
-};
+} & Partial<AdminImageFields>;
 
 type UploadTicket = {
   id: string;
@@ -104,6 +134,12 @@ export async function uploadItem(
     height: image.height,
     ...text,
   });
+  return item;
+}
+
+/** Görselsiz koleksiyonda yeni kayıt. */
+export async function createTextItem(collection: AdminCollection, text: ItemText): Promise<AdminItem> {
+  const { item } = await sendAdminJson<{ item: AdminItem }>('POST', `/${collection.id}`, text);
   return item;
 }
 

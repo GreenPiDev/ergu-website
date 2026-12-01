@@ -1,6 +1,7 @@
 import { ArrowClockwiseIcon } from '@phosphor-icons/react/dist/csr/ArrowClockwise';
+import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus';
 import { UploadSimpleIcon } from '@phosphor-icons/react/dist/csr/UploadSimple';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   type AdminCollection,
@@ -8,11 +9,14 @@ import {
   CERTIFICATES_COLLECTION,
   fetchItems,
   GALLERY_COLLECTION,
+  PROJECTS_COLLECTION,
+  REFERENCES_COLLECTION,
 } from '../../components/admin/collection/collectionAdminApi';
 import { type CollectionErrorKey, collectionErrorKey } from '../../components/admin/collection/collectionErrors';
 import { DeleteItemDialog } from '../../components/admin/collection/DeleteItemDialog';
 import { ItemFormDialog, type ItemFormMode } from '../../components/admin/collection/ItemFormDialog';
 import { ItemList } from '../../components/admin/collection/ItemList';
+import { LOCALES, type Locale } from '../../i18n/locale';
 import styles from './AdminPage.module.css';
 
 type ListState =
@@ -20,7 +24,19 @@ type ListState =
   | { status: 'error'; errorKey: CollectionErrorKey }
   | { status: 'ready'; items: AdminItem[] };
 
-/** Görsel koleksiyonu yönetimi: listeleme, yükleme, metin düzenleme ve silme. Metinler `admin` › `<id>.*`. */
+/** Koleksiyondaki ülke adları, her dilde bir kez ve alfabetik. Formda öneri olarak çıkar. */
+function collectCountries(items: AdminItem[]): Record<Locale, string[]> {
+  const entries = LOCALES.map((locale) => {
+    const names = new Set(items.map((item) => item.country?.[locale] ?? '').filter(Boolean));
+    return [locale, [...names].sort((a, b) => a.localeCompare(b, locale))] as const;
+  });
+  return Object.fromEntries(entries) as Record<Locale, string[]>;
+}
+
+/**
+ * Koleksiyon yönetimi: listeleme, ekleme (görsel koleksiyonunda yükleme), metin düzenleme ve silme.
+ * Metinler `admin` › `<id>.*`.
+ */
 function AdminCollectionPage({ collection }: { collection: AdminCollection }) {
   const { t } = useTranslation('admin');
   const { id } = collection;
@@ -28,6 +44,7 @@ function AdminCollectionPage({ collection }: { collection: AdminCollection }) {
   const [form, setForm] = useState<ItemFormMode | null>(null);
   const [deleting, setDeleting] = useState<AdminItem | null>(null);
   const [notice, setNotice] = useState('');
+  const UploadIcon = collection.image ? UploadSimpleIcon : PlusIcon;
 
   // Listeyi çeker; `reloadCount` artınca (Tekrar dene) yeniden çeker. Sayfadan çıkılırsa sonuç yok sayılır.
   const [reloadCount, setReloadCount] = useState(0);
@@ -48,6 +65,11 @@ function AdminCollectionPage({ collection }: { collection: AdminCollection }) {
 
   const updateList = (change: (items: AdminItem[]) => AdminItem[]) =>
     setList((current) => (current.status === 'ready' ? { ...current, items: change(current.items) } : current));
+
+  const countrySuggestions = useMemo(
+    () => (collection.hasCountry && list.status === 'ready' ? collectCountries(list.items) : undefined),
+    [collection, list],
+  );
 
   const handleSaved = (saved: AdminItem) => {
     const isEdit = form?.kind === 'edit';
@@ -74,7 +96,7 @@ function AdminCollectionPage({ collection }: { collection: AdminCollection }) {
             onClick={() => setForm({ kind: 'create' })}
             disabled={list.status !== 'ready'}
           >
-            <UploadSimpleIcon aria-hidden="true" />
+            <UploadIcon aria-hidden="true" />
             {t(`${id}.upload`)}
           </button>
         </div>
@@ -115,7 +137,13 @@ function AdminCollectionPage({ collection }: { collection: AdminCollection }) {
       </section>
 
       {form && (
-        <ItemFormDialog collection={collection} mode={form} onClose={() => setForm(null)} onSaved={handleSaved} />
+        <ItemFormDialog
+          collection={collection}
+          mode={form}
+          onClose={() => setForm(null)}
+          onSaved={handleSaved}
+          countrySuggestions={countrySuggestions}
+        />
       )}
       {deleting && (
         <DeleteItemDialog
@@ -137,4 +165,14 @@ export function AdminGalleryPage() {
 /** Sertifika yönetimi (`/admin-panel/certificates`). */
 export function AdminCertificatesPage() {
   return <AdminCollectionPage collection={CERTIFICATES_COLLECTION} />;
+}
+
+/** Proje yönetimi (`/admin-panel/projects`). */
+export function AdminProjectsPage() {
+  return <AdminCollectionPage collection={PROJECTS_COLLECTION} />;
+}
+
+/** Referans yönetimi (`/admin-panel/references`). Görselsizdir. */
+export function AdminReferencesPage() {
+  return <AdminCollectionPage collection={REFERENCES_COLLECTION} />;
 }

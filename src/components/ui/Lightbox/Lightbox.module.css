@@ -31,6 +31,27 @@
   object-fit: contain;
 }
 
+/* Alt yazılı görsel: görsel kalan yüksekliğe sığar, alt yazı altında ortalı durur. */
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  margin: 0;
+}
+
+.figure .image {
+  flex: 0 1 auto;
+  min-block-size: 0;
+}
+
+.caption {
+  max-inline-size: 48rem;
+  text-align: center;
+}
+
 /* Taşan içerik ortalanırsa üst ve sol kenarı erişilemez olur, ortalama margin ile yapılır. */
 .documentStage {
   align-items: flex-start;

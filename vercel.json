@@ -8,6 +8,7 @@
     { "source": "/api/admin/:path*", "destination": "/api/admin" },
     { "source": "/api/gallery/:path*", "destination": "/api/gallery" },
     { "source": "/api/certificates/:path*", "destination": "/api/certificates" },
+    { "source": "/api/projects/:path*", "destination": "/api/projects" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [

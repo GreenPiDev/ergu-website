@@ -1,0 +1,137 @@
+/*
+ * Projeler ve referanslar dizini. Kart ızgarası yoktur: kısa giriş, altında ülke grupları ve ince çizgili satırlar.
+ * Geniş ekranda ülke adı solda grup boyunca yapışık kalır.
+ */
+.section {
+  padding-block: var(--space-lg) calc(var(--space-lg) * 1.5);
+  padding-inline: var(--gutter);
+  color: var(--surface-fg);
+  background: var(--surface-bg);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block-end: var(--space-lg);
+}
+
+.lead {
+  max-inline-size: 24ch;
+  font-size: var(--text-index-lead);
+  font-weight: var(--weight-medium);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-lg);
+  margin: 0;
+}
+
+/* Etiket rakamın üstünde, rakam dar Saira ile büyük. */
+.stat {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.statLabel {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: var(--text-index-stat-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--surface-muted);
+}
+
+.statLabel::before {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  content: '';
+  background: var(--color-accent);
+}
+
+.statValue {
+  margin: 0;
+  font-family: var(--font-transition);
+  font-size: var(--text-index-stat);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+}
+
+.groups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--surface-fg);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-sm);
+  padding-block: var(--space-md) var(--space-lg);
+  border-block-end: 1px solid var(--surface-line);
+}
+
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-md);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.country {
+  font-family: var(--font-transition);
+  font-size: var(--text-index-country);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-display);
+  line-height: 0.95;
+  overflow-wrap: break-word;
+}
+
+.groupCount {
+  font-size: var(--text-index-scope);
+  color: var(--surface-muted);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  border-block-start: 1px solid var(--surface-line);
+}
+
+@media (min-width: 64rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  /* Ülke solda, satırlar sağda. Ülke adı grup boyunca header'ın altında yapışık kalır. */
+  .group {
+    grid-template-columns: minmax(14rem, 30%) minmax(0, 1fr);
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+  }
+
+  .groupHead {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-md));
+    flex-direction: column;
+    align-self: start;
+    justify-content: flex-start;
+  }
+
+  .row:first-child {
+    border-block-start: none;
+  }
+}

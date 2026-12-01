@@ -1,25 +1,54 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ImageSquareIcon } from '@phosphor-icons/react/dist/csr/ImageSquare';
 import { WarningCircleIcon } from '@phosphor-icons/react/dist/csr/WarningCircle';
-import { type ChangeEvent, type DragEvent, useEffect, useId, useRef, useState } from 'react';
-import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
+import { type ChangeEvent, type DragEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type FieldError, type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import type { Locale } from '../../../i18n/locale';
 import { AdminDialog } from '../AdminDialog';
 import { LocaleTabs } from '../LocaleTabs';
-import { type AdminCollection, type AdminItem, updateItem, uploadItem } from './collectionAdminApi';
+import {
+  type AdminCollection,
+  type AdminItem,
+  createTextItem,
+  type ItemText,
+  type LocalizedText,
+  updateItem,
+  uploadItem,
+} from './collectionAdminApi';
 import { collectionErrorKey } from './collectionErrors';
 import styles from './ItemFormDialog.module.css';
 import { MAX_SOURCE_BYTES, prepareImage } from './prepareImage';
 
-// Sınırlar `server/imageCollection.ts` ile aynıdır.
+// Sınırlar ve kurallar `server/collectionText.ts` ile aynıdır.
 const TITLE_MAX = 120;
 const DESCRIPTION_MAX = 1000;
+const COUNTRY_MAX = 80;
+// Boş zorunlu alanın hata mesajı; ekrandaki metin çeviriden gelir.
+const REQUIRED = 'required';
 
-const localized = (max: number) => z.object({ tr: z.string().trim().max(max), en: z.string().trim().max(max) });
-const itemTextSchema = z.object({ title: localized(TITLE_MAX), description: localized(DESCRIPTION_MAX) });
-type ItemTextInput = z.infer<typeof itemTextSchema>;
+type TextFieldName = 'country' | 'title' | 'description';
+const FIELD_MAX: Record<TextFieldName, number> = { country: COUNTRY_MAX, title: TITLE_MAX, description: DESCRIPTION_MAX };
+
+/** Formda ülke her zaman bulunur, ülke alanı olmayan koleksiyonda boş kalır ve gönderilmez. */
+type ItemTextInput = { title: LocalizedText; description: LocalizedText; country: LocalizedText };
+
+/** Zorunluluk yalnızca Türkçe içindir: İngilizce boşsa İngilizce sitede Türkçe metin görünür. */
+function createItemTextSchema(collection: AdminCollection) {
+  const text = (max: number, required = false) => {
+    const base = z.string().trim().max(max);
+    return required ? base.min(1, REQUIRED) : base;
+  };
+  const localized = (max: number, requiredTr = false) => z.object({ tr: text(max, requiredTr), en: text(max) });
+  return z.object({
+    title: localized(TITLE_MAX, Boolean(collection.requireTitle)),
+    description: localized(DESCRIPTION_MAX),
+    country: localized(COUNTRY_MAX, Boolean(collection.hasCountry)),
+  });
+}
+
+const emptyText = (): LocalizedText => ({ tr: '', en: '' });
 
 export type ItemFormMode = { kind: 'create' } | { kind: 'edit'; item: AdminItem };
 
@@ -30,13 +59,15 @@ type ItemFormDialogProps = {
   mode: ItemFormMode;
   onClose: () => void;
   onSaved: (item: AdminItem) => void;
+  /** Ülke alanında önerilen, koleksiyonda zaten kullanılan ülke adları. Aynı ülke tek grupta toplansın diye. */
+  countrySuggestions?: Record<Locale, string[]>;
 };
 
 function hasLocaleError(errors: FieldErrors<ItemTextInput>, locale: Locale) {
-  return Boolean(errors.title?.[locale] || errors.description?.[locale]);
+  return Boolean(errors.title?.[locale] || errors.description?.[locale] || errors.country?.[locale]);
 }
 
-export function ItemFormDialog({ collection, mode, onClose, onSaved }: ItemFormDialogProps) {
+export function ItemFormDialog({ collection, mode, onClose, onSaved, countrySuggestions }: ItemFormDialogProps) {
   const { t } = useTranslation('admin');
   const { id } = collection;
   const formId = useId();
@@ -58,10 +89,14 @@ export function ItemFormDialog({ collection, mode, onClose, onSaved }: ItemFormD
     control,
     formState: { errors },
   } = useForm<ItemTextInput>({
-    resolver: zodResolver(itemTextSchema),
+    resolver: zodResolver(useMemo(() => createItemTextSchema(collection), [collection])),
     defaultValues: isEdit
-      ? { title: { ...mode.item.title }, description: { ...mode.item.description } }
-      : { title: { tr: '', en: '' }, description: { tr: '', en: '' } },
+      ? {
+          title: { ...mode.item.title },
+          description: { ...mode.item.description },
+          country: { ...(mode.item.country ?? emptyText()) },
+        }
+      : { title: emptyText(), description: emptyText(), country: emptyText() },
   });
   const values = useWatch({ control });
 
@@ -99,12 +134,18 @@ export function ItemFormDialog({ collection, mode, onClose, onSaved }: ItemFormD
   };
 
   const onSubmit = handleSubmit(
-    async (text) => {
+    async ({ title, description, country }) => {
       setSubmitError(null);
+      const text: ItemText = collection.hasCountry ? { title, description, country } : { title, description };
       try {
         if (isEdit) {
           setPhase('saving');
           onSaved(await updateItem(collection, mode.item.id, text));
+          return;
+        }
+        if (!collection.image) {
+          setPhase('saving');
+          onSaved(await createTextItem(collection, text));
           return;
         }
         if (!file) {
@@ -131,9 +172,66 @@ export function ItemFormDialog({ collection, mode, onClose, onSaved }: ItemFormD
         const other = activeLocale === 'tr' ? 'en' : 'tr';
         if (hasLocaleError(fieldErrors, other)) setActiveLocale(other);
       }
-      if (!isEdit && !file) setFileError(t(`${id}.form.fileRequired`));
+      if (!isEdit && collection.image && !file) setFileError(t(`${id}.form.fileRequired`));
     },
   );
+
+  const fieldErrorText = (error: FieldError, max: number) =>
+    error.message === REQUIRED ? t(`${id}.form.required`) : t(`${id}.form.tooLong`, { max });
+
+  const isRequired = (name: TextFieldName, locale: Locale) =>
+    locale === 'tr' && ((name === 'title' && collection.requireTitle) || (name === 'country' && collection.hasCountry));
+
+  /** Bir dildeki tek metin alanı: etiket, karakter sayacı, hata. Ülke alanı kullanılan ülkeleri önerir. */
+  const renderTextField = (name: TextFieldName, locale: Locale) => {
+    const fieldId = `${formId}-${name}-${locale}`;
+    const max = FIELD_MAX[name];
+    const error = errors[name]?.[locale];
+    const length = values[name]?.[locale]?.length ?? 0;
+    const suggestions = name === 'country' ? (countrySuggestions?.[locale] ?? []) : [];
+    const listId = suggestions.length > 0 ? `${fieldId}-suggestions` : undefined;
+    const inputProps = {
+      id: fieldId,
+      className: name === 'description' ? `${styles.input} ${styles.textarea}` : styles.input,
+      lang: locale,
+      maxLength: max,
+      disabled: isBusy,
+      'aria-invalid': error ? true : undefined,
+      'aria-required': isRequired(name, locale) || undefined,
+      'aria-describedby': error ? `${fieldId}-error` : undefined,
+      ...register(`${name}.${locale}`),
+    };
+    return (
+      <div className={styles.field}>
+        <div className={styles.labelRow}>
+          <label className={styles.label} htmlFor={fieldId}>
+            {t(`${id}.form.${name}Label`)}{' '}
+            {!isRequired(name, locale) && <span className={styles.optional}>({t(`${id}.form.optional`)})</span>}
+          </label>
+          <span className={styles.counter} aria-hidden="true">
+            {length} / {max}
+          </span>
+        </div>
+        {name === 'description' ? (
+          <textarea {...inputProps} rows={4} />
+        ) : (
+          <input {...inputProps} type="text" list={listId} autoComplete="off" />
+        )}
+        {listId && (
+          <datalist id={listId}>
+            {suggestions.map((suggestion) => (
+              <option key={suggestion} value={suggestion} />
+            ))}
+          </datalist>
+        )}
+        {error && (
+          <p id={`${fieldId}-error`} className={styles.fieldError}>
+            {fieldErrorText(error, max)}
+          </p>
+        )}
+      </div>
+    );
+  };
 
   const busyLabel = {
     idle: '',
@@ -158,9 +256,10 @@ export function ItemFormDialog({ collection, mode, onClose, onSaved }: ItemFormD
       onClose={onClose}
     >
       <form className={styles.form} onSubmit={onSubmit} noValidate aria-busy={isBusy}>
-        {isEdit ? (
+        {collection.image && isEdit && mode.item.thumbUrl && (
           <img className={styles.currentImage} src={mode.item.thumbUrl} alt="" />
-        ) : (
+        )}
+        {collection.image && !isEdit && (
           <div className={styles.fileField}>
             <span className={styles.label} id={`${formId}-file-label`}>
               {t(`${id}.form.file`)}
@@ -220,71 +319,13 @@ export function ItemFormDialog({ collection, mode, onClose, onSaved }: ItemFormD
           tabLabel={(locale) => t(`${id}.form.tabs.${locale}`)}
           hasError={(locale) => hasLocaleError(errors, locale)}
           errorHint={t(`${id}.form.tabHasError`)}
-          renderPanel={(locale) => {
-            const titleId = `${formId}-title-${locale}`;
-            const descriptionId = `${formId}-description-${locale}`;
-            const titleLength = values.title?.[locale]?.length ?? 0;
-            const descriptionLength = values.description?.[locale]?.length ?? 0;
-            return (
-              <>
-                <div className={styles.field}>
-                  <div className={styles.labelRow}>
-                    <label className={styles.label} htmlFor={titleId}>
-                      {t(`${id}.form.titleLabel`)}{' '}
-                      <span className={styles.optional}>({t(`${id}.form.optional`)})</span>
-                    </label>
-                    <span className={styles.counter} aria-hidden="true">
-                      {titleLength} / {TITLE_MAX}
-                    </span>
-                  </div>
-                  <input
-                    id={titleId}
-                    className={styles.input}
-                    type="text"
-                    lang={locale}
-                    maxLength={TITLE_MAX}
-                    disabled={isBusy}
-                    aria-invalid={errors.title?.[locale] ? true : undefined}
-                    aria-describedby={errors.title?.[locale] ? `${titleId}-error` : undefined}
-                    {...register(`title.${locale}`)}
-                  />
-                  {errors.title?.[locale] && (
-                    <p id={`${titleId}-error`} className={styles.fieldError}>
-                      {t(`${id}.form.tooLong`, { max: TITLE_MAX })}
-                    </p>
-                  )}
-                </div>
-
-                <div className={styles.field}>
-                  <div className={styles.labelRow}>
-                    <label className={styles.label} htmlFor={descriptionId}>
-                      {t(`${id}.form.descriptionLabel`)}{' '}
-                      <span className={styles.optional}>({t(`${id}.form.optional`)})</span>
-                    </label>
-                    <span className={styles.counter} aria-hidden="true">
-                      {descriptionLength} / {DESCRIPTION_MAX}
-                    </span>
-                  </div>
-                  <textarea
-                    id={descriptionId}
-                    className={`${styles.input} ${styles.textarea}`}
-                    lang={locale}
-                    rows={4}
-                    maxLength={DESCRIPTION_MAX}
-                    disabled={isBusy}
-                    aria-invalid={errors.description?.[locale] ? true : undefined}
-                    aria-describedby={errors.description?.[locale] ? `${descriptionId}-error` : undefined}
-                    {...register(`description.${locale}`)}
-                  />
-                  {errors.description?.[locale] && (
-                    <p id={`${descriptionId}-error`} className={styles.fieldError}>
-                      {t(`${id}.form.tooLong`, { max: DESCRIPTION_MAX })}
-                    </p>
-                  )}
-                </div>
-              </>
-            );
-          }}
+          renderPanel={(locale) => (
+            <>
+              {collection.hasCountry && renderTextField('country', locale)}
+              {renderTextField('title', locale)}
+              {renderTextField('description', locale)}
+            </>
+          )}
         />
 
         <p className={styles.hint}>{t(`${id}.form.textHint`)}</p>

@@ -87,6 +87,16 @@
   --text-catalog-action: clamp(1.375rem, 1.1rem + 1vw, 2.25rem);
   --text-catalog-counter: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
   --text-catalog-small: clamp(0.875rem, 0.84rem + 0.15vw, 1rem);
+  /* Projeler ve referanslar dizini: girişteki cümle ve özet rakamlar (Saira), ülke adı (Saira, büyük harf), satırdaki
+     ad, kapsam ve sıra numarası. */
+  --text-index-lead: clamp(1.5rem, 1rem + 2.2vw, 3.25rem);
+  --text-index-stat: clamp(3.5rem, 2rem + 6vw, 8rem);
+  --text-index-stat-label: clamp(0.8125rem, 0.78rem + 0.14vw, 0.9375rem);
+  --text-index-country: clamp(1.75rem, 1.2rem + 2vw, 3.5rem);
+  --text-index-name: clamp(1.125rem, 0.95rem + 0.8vw, 1.75rem);
+  --text-index-scope: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --text-index-number: clamp(1rem, 0.9rem + 0.4vw, 1.375rem);
+  --text-index-caption: clamp(1.25rem, 1rem + 1vw, 2rem);
   /* Footer'daki imza ve ajans yazısı: Saira'nın dar kesimi, büyük harf. */
   --text-footer: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
   /* Telefonda imza ve ajans yan yana sığsın diye bir tık küçük. */
@@ -127,6 +137,9 @@
   --logo-height: clamp(2.5rem, 2.2rem + 0.8vw, 3.25rem);
   --nav-gap: clamp(1.25rem, 2.2vw, 3rem);
   --touch-target: 2.75rem;
+  /* Projeler dizini: fareyle satırın üstüne gelince imlecin yanında beliren fotoğraf ve dokunmatik listedeki küçük resim. */
+  --size-index-preview: clamp(15rem, 10rem + 9vw, 24rem);
+  --size-index-thumb: clamp(4.5rem, 3.8rem + 2vw, 6rem);
   --rail-width: 4.5rem;
   /* Galerinin alt şeridindeki küçük görsellerin yüksekliği. */
   --gallery-thumb-height: min(clamp(3.5rem, 2.9rem + 1.6vw, 5rem), max(var(--touch-target), 9svh));
@@ -167,6 +180,8 @@
 
   /* Katmanlar */
   --z-section-rail: 90;
+  /* Projeler dizinindeki fotoğraf önizlemesi: içeriğin üstünde, header'ın altında. */
+  --z-index-preview: 95;
   --z-header: 100;
   --z-lightbox: 900;
   --z-cursor: 1000;

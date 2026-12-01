@@ -1,0 +1,35 @@
+{
+  "projects": {
+    "lead": "Transformer substations, medium-voltage switchgear and transformers: a selection of our projects across several countries.",
+    "stats": {
+      "label": "Summary",
+      "projects": "Projects",
+      "countries": "Countries"
+    },
+    "listLabel": "Projects by country",
+    "groupCount_one": "{{count}} project",
+    "groupCount_other": "{{count}} projects",
+    "photoAlt": "Photo of {{name}}",
+    "status": {
+      "loading": "Loading projects",
+      "empty": "No projects have been added yet.",
+      "error": "Projects could not be loaded right now. Please try again later."
+    }
+  },
+  "references": {
+    "lead": "Facilities whose electrical infrastructure we have been part of: from hospitals to factories, switchyards to housing projects.",
+    "stats": {
+      "label": "Summary",
+      "references": "References",
+      "countries": "Countries"
+    },
+    "listLabel": "References by country",
+    "groupCount_one": "{{count}} reference",
+    "groupCount_other": "{{count}} references",
+    "status": {
+      "loading": "Loading references",
+      "empty": "No references have been added yet.",
+      "error": "References could not be loaded right now. Please try again later."
+    }
+  }
+}

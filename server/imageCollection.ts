@@ -1,12 +1,14 @@
 import { z } from 'zod';
+import { storedTextShape, type TextRules } from './collectionText.js';
 import { apiError, json, methodNotAllowed } from './http.js';
+import { readList, updateList } from './manifest.js';
 import { createStorage, readStorageConfig, StorageConfigError, type Storage } from './storage.js';
 
 /**
- * Yöneticilerin yüklediği görsel koleksiyonları (fotoğraf galerisi, sertifikalar). Her koleksiyon R2'de kendi
- * klasöründe durur, ayrı veritabanı yoktur:
+ * Yöneticilerin yüklediği görsel koleksiyonları (fotoğraf galerisi, sertifikalar, projeler). Her koleksiyon R2'de
+ * kendi klasöründe durur, ayrı veritabanı yoktur:
  *
- * - `<klasör>/index.json`: gösterim sırasıyla kayıt listesi (başlık, açıklama, ölçüler).
+ * - `<klasör>/index.json`: gösterim sırasıyla kayıt listesi (metinler, ölçüler; `manifest.ts`).
  * - `<klasör>/<dosya klasörü>/<id>/full.<uzantı>`: büyük görsel.
  * - `<klasör>/<dosya klasörü>/<id>/thumb.<uzantı>`: küçük görsel.
  *
@@ -15,7 +17,7 @@ import { createStorage, readStorageConfig, StorageConfigError, type Storage } fr
  * konmuş hâlidir (`gallery/photos/…` → `/api/gallery/photos/…`). Aynı alan adı olduğu için WebGL dokuları için
  * CORS da gerekmez.
  */
-export type ImageCollection = {
+export type ImageCollection = TextRules & {
   /** R2 klasörü ve API yolu: `/api/<name>`, `/api/admin/<name>`. */
   name: string;
   /** Görsellerin klasörü, koleksiyon klasörünün altında. */
@@ -26,23 +28,21 @@ export type ImageCollection = {
 
 export const GALLERY: ImageCollection = { name: 'gallery', filesFolder: 'photos', listField: 'photos' };
 export const CERTIFICATES: ImageCollection = { name: 'certificates', filesFolder: 'images', listField: 'items' };
-export const COLLECTIONS = [GALLERY, CERTIFICATES] as const;
-
-export const TITLE_MAX = 120;
-export const DESCRIPTION_MAX = 1000;
+// Projeler ülkeye göre gruplanır, adı ve ülkesi olmayan proje kaydedilmez.
+export const PROJECTS: ImageCollection = {
+  name: 'projects',
+  filesFolder: 'images',
+  listField: 'items',
+  hasCountry: true,
+  requireTitle: true,
+};
+export const COLLECTIONS = [GALLERY, CERTIFICATES, PROJECTS] as const;
 
 export const IMAGE_FORMATS = { 'image/webp': 'webp', 'image/jpeg': 'jpg' } as const;
 export type ImageContentType = keyof typeof IMAGE_FORMATS;
 
-const localizedText = (max: number) =>
-  z.object({ tr: z.string().trim().max(max).default(''), en: z.string().trim().max(max).default('') });
-
-export const imageTextSchema = z.object({
-  title: localizedText(TITLE_MAX),
-  description: localizedText(DESCRIPTION_MAX),
-});
-
-const itemSchema = imageTextSchema.extend({
+const itemSchema = z.object({
+  ...storedTextShape,
   id: z.string(),
   contentType: z.enum(['image/webp', 'image/jpeg']),
   width: z.number().int().positive(),
@@ -52,12 +52,10 @@ const itemSchema = imageTextSchema.extend({
   updatedAt: z.string(),
 });
 
-const manifestSchema = z.object({ version: z.literal(1) }).loose();
-
 export type CollectionItem = z.infer<typeof itemSchema>;
 
-export function manifestKey(collection: ImageCollection): string {
-  return `${collection.name}/index.json`;
+function manifestLocation(collection: ImageCollection) {
+  return { key: `${collection.name}/index.json`, listField: collection.listField };
 }
 
 export function imageKeys(collection: ImageCollection, id: string, contentType: ImageContentType) {
@@ -66,35 +64,17 @@ export function imageKeys(collection: ImageCollection, id: string, contentType: 
   return { full: `${folder}/full.${extension}`, thumb: `${folder}/thumb.${extension}` };
 }
 
-export async function readItems(
-  storage: Storage,
-  collection: ImageCollection,
-): Promise<{ items: CollectionItem[]; etag: string | null }> {
-  const stored = await storage.getJson(manifestKey(collection));
-  if (!stored) return { items: [], etag: null };
-  const manifest = manifestSchema.parse(stored.data);
-  return { items: z.array(itemSchema).parse(manifest[collection.listField] ?? []), etag: stored.etag };
+export function readItems(storage: Storage, collection: ImageCollection) {
+  return readList(storage, manifestLocation(collection), itemSchema);
 }
 
-const MAX_WRITE_ATTEMPTS = 4;
-
-/**
- * Listeyi okur, `change` ile değiştirir ve koşullu yazar. Arada başka bir istek listeyi değiştirdiyse baştan okur.
- * `change` `null` dönerse yazmadan çıkar (ör. kayıt bulunamadı).
- */
-export async function updateItems<T>(
+/** Listeyi koşullu günceller (`manifest.ts › updateList`). */
+export function updateItems<T>(
   storage: Storage,
   collection: ImageCollection,
   change: (items: CollectionItem[]) => { items: CollectionItem[]; result: T } | null,
 ): Promise<T | null> {
-  for (let attempt = 0; attempt < MAX_WRITE_ATTEMPTS; attempt += 1) {
-    const { items, etag } = await readItems(storage, collection);
-    const changed = change(structuredClone(items));
-    if (!changed) return null;
-    const manifest = { version: 1, [collection.listField]: changed.items };
-    if ((await storage.putJson(manifestKey(collection), manifest, etag)) === 'ok') return changed.result;
-  }
-  throw new Error(`${collection.name} listesi art arda çakışma nedeniyle yazılamadı.`);
+  return updateList(storage, manifestLocation(collection), itemSchema, change);
 }
 
 /** Ayarlar eksikse `null`: çağıran `storage_not_configured` döner. */
@@ -171,8 +151,9 @@ export async function handleImageFile(
 
 /**
  * Site için herkese açık liste: `GET /api/<name>`. Biçim sitedeki istemcilerin sözleşmesiyle aynıdır
- * (`src/components/gallery/galleryApi.ts`, `src/components/certificates/certificatesApi.ts`). `alt` önce başlıktan,
- * yoksa açıklamadan gelir. Kısa süre CDN önbelleğinde tutulur.
+ * (`src/components/gallery/galleryApi.ts`, `src/components/certificates/certificatesApi.ts`,
+ * `src/components/projects/projectsApi.ts`). `alt` önce başlıktan, yoksa açıklamadan gelir. Ülke alanı olan
+ * koleksiyonda `country` de döner. Kısa süre CDN önbelleğinde tutulur.
  */
 export async function handlePublicList(request: Request, collection: ImageCollection): Promise<Response> {
   if (request.method.toUpperCase() !== 'GET') return methodNotAllowed(['GET']);
@@ -188,6 +169,7 @@ export async function handlePublicList(request: Request, collection: ImageCollec
     alt: { tr: item.title.tr || item.description.tr, en: item.title.en || item.description.en },
     title: item.title,
     description: item.description,
+    ...(collection.hasCountry && { country: item.country ?? { tr: '', en: '' } }),
   }));
   return json({ images }, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=600' });
 }

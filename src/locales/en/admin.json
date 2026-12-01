@@ -27,7 +27,9 @@
     "label": "Panel menu",
     "overview": "Overview",
     "gallery": "Photo Gallery",
-    "certificates": "Certificates"
+    "certificates": "Certificates",
+    "projects": "Projects",
+    "references": "References"
   },
   "account": {
     "viewSite": "Open site",
@@ -91,8 +93,10 @@
       "tabHasError": "(has an invalid field)",
       "titleLabel": "Title",
       "descriptionLabel": "Description",
+      "countryLabel": "Country",
       "optional": "optional",
       "tooLong": "Up to {{max}} characters allowed.",
+      "required": "This field is required.",
       "textHint": "Title and description are optional. If the English text is empty, the Turkish text is shown on the English site.",
       "cancel": "Cancel",
       "submitCreate": "Upload",
@@ -164,8 +168,10 @@
       "tabHasError": "(has an invalid field)",
       "titleLabel": "Title",
       "descriptionLabel": "Description",
+      "countryLabel": "Country",
       "optional": "optional",
       "tooLong": "Up to {{max}} characters allowed.",
+      "required": "This field is required.",
       "textHint": "Title and description are optional (e.g. title: the document's name, description: its scope and issuing body). If the English text is empty, the Turkish text is shown on the English site.",
       "cancel": "Cancel",
       "submitCreate": "Upload",
@@ -189,6 +195,156 @@
       "unreadable": "This file could not be read. Try a JPEG, PNG or WebP image.",
       "uploadIncomplete": "The upload could not be completed. Please try again.",
       "notFound": "Certificate not found; it may have been deleted in another session.",
+      "unknown": "The action could not be completed. Check your connection and try again."
+    }
+  },
+  "projects": {
+    "eyebrow": "Content",
+    "title": "Projects",
+    "lead": "Add, edit and delete the projects shown on the site's Projects page. Projects are grouped by country on the site, the most recently added appears first.",
+    "upload": "Add project",
+    "count_one": "{{count}} project",
+    "count_other": "{{count}} projects",
+    "listLabel": "Added projects",
+    "status": {
+      "loading": "Loading projects…",
+      "empty": "No projects have been added yet. Start by adding the first one.",
+      "retry": "Try again",
+      "uploaded": "Project added.",
+      "updated": "Changes saved.",
+      "deleted": "Project deleted."
+    },
+    "item": {
+      "untitled": "Untitled project",
+      "noDescription": "No scope",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editLabel": "Edit: {{name}}",
+      "deleteLabel": "Delete: {{name}}",
+      "dimensions": "{{width}} × {{height}} px",
+      "thumbAlt": "Thumbnail of {{name}}",
+      "englishMissing": "No English text"
+    },
+    "form": {
+      "createTitle": "Add project",
+      "editTitle": "Edit project",
+      "close": "Close",
+      "file": "Project photo",
+      "choose": "Choose photo",
+      "change": "Choose another photo",
+      "dropHint": "Drag a photo of the project here or choose one. JPEG, PNG, WebP; up to 40 MB. It is resized automatically.",
+      "fileRequired": "Choose a photo.",
+      "previewAlt": "Preview of the selected photo",
+      "languages": "Text language",
+      "tabs": {
+        "tr": "Turkish",
+        "en": "English"
+      },
+      "tabHasError": "(has an invalid field)",
+      "titleLabel": "Project name",
+      "descriptionLabel": "Technical scope",
+      "countryLabel": "Country",
+      "optional": "optional",
+      "tooLong": "Up to {{max}} characters allowed.",
+      "required": "This field is required.",
+      "textHint": "The Turkish project name and country are required (e.g. country: Irak, name: Bağdat Projesi, scope: 3 adet 3200 kVA transformatör). Projects in the same country are grouped together on the site, so write the country name the same way every time; countries already used are suggested. If the English text is empty, the Turkish text is shown on the English site.",
+      "cancel": "Cancel",
+      "submitCreate": "Add",
+      "submitEdit": "Save",
+      "preparing": "Preparing image…",
+      "uploading": "Uploading… {{percent}}%",
+      "uploadingStatus": "Uploading…",
+      "saving": "Saving…"
+    },
+    "delete": {
+      "title": "Delete this project?",
+      "body": "The project and its photo will be permanently removed from the site and the server. This cannot be undone.",
+      "confirm": "Delete",
+      "deleting": "Deleting…",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "storageNotConfigured": "Image storage has not been configured yet. Please contact the site administrator.",
+      "sessionExpired": "Your session has expired. Refresh the page and sign in again.",
+      "tooLarge": "The file is too large. Choose an image up to 40 MB.",
+      "unreadable": "This file could not be read. Try a JPEG, PNG or WebP image.",
+      "uploadIncomplete": "The upload could not be completed. Please try again.",
+      "notFound": "Project not found; it may have been deleted in another session.",
+      "unknown": "The action could not be completed. Check your connection and try again."
+    }
+  },
+  "references": {
+    "eyebrow": "Content",
+    "title": "References",
+    "lead": "Add, edit and delete the references shown on the site's References page. References are grouped by country on the site.",
+    "upload": "Add reference",
+    "count_one": "{{count}} reference",
+    "count_other": "{{count}} references",
+    "listLabel": "Added references",
+    "status": {
+      "loading": "Loading references…",
+      "empty": "No references have been added yet. Start by adding the first one.",
+      "retry": "Try again",
+      "uploaded": "Reference added.",
+      "updated": "Changes saved.",
+      "deleted": "Reference deleted."
+    },
+    "item": {
+      "untitled": "Untitled reference",
+      "noDescription": "No scope",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editLabel": "Edit: {{name}}",
+      "deleteLabel": "Delete: {{name}}",
+      "dimensions": "{{width}} × {{height}} px",
+      "thumbAlt": "Thumbnail of {{name}}",
+      "englishMissing": "No English text"
+    },
+    "form": {
+      "createTitle": "Add reference",
+      "editTitle": "Edit reference",
+      "close": "Close",
+      "file": "Project photo",
+      "choose": "Choose photo",
+      "change": "Choose another photo",
+      "dropHint": "Drag a photo of the project here or choose one. JPEG, PNG, WebP; up to 40 MB. It is resized automatically.",
+      "fileRequired": "Choose a photo.",
+      "previewAlt": "Preview of the selected photo",
+      "languages": "Text language",
+      "tabs": {
+        "tr": "Turkish",
+        "en": "English"
+      },
+      "tabHasError": "(has an invalid field)",
+      "titleLabel": "Reference name",
+      "descriptionLabel": "Technical scope",
+      "countryLabel": "Country",
+      "optional": "optional",
+      "tooLong": "Up to {{max}} characters allowed.",
+      "required": "This field is required.",
+      "textHint": "The Turkish reference name and country are required (e.g. country: Türkmenistan, name: Arkadag Şehir Bank Binası, scope: şalt). References in the same country are grouped together on the site, so write the country name the same way every time; countries already used are suggested. If the English text is empty, the Turkish text is shown on the English site.",
+      "cancel": "Cancel",
+      "submitCreate": "Add",
+      "submitEdit": "Save",
+      "preparing": "Preparing image…",
+      "uploading": "Uploading… {{percent}}%",
+      "uploadingStatus": "Uploading…",
+      "saving": "Saving…"
+    },
+    "delete": {
+      "title": "Delete this reference?",
+      "body": "The reference will be permanently removed from the site and the server. This cannot be undone.",
+      "confirm": "Delete",
+      "deleting": "Deleting…",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "storageNotConfigured": "Image storage has not been configured yet. Please contact the site administrator.",
+      "sessionExpired": "Your session has expired. Refresh the page and sign in again.",
+      "tooLarge": "The file is too large. Choose an image up to 40 MB.",
+      "unreadable": "This file could not be read. Try a JPEG, PNG or WebP image.",
+      "uploadIncomplete": "The upload could not be completed. Please try again.",
+      "notFound": "Reference not found; it may have been deleted in another session.",
       "unknown": "The action could not be completed. Check your connection and try again."
     }
   }

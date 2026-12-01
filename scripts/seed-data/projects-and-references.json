@@ -1,0 +1,718 @@
+{
+  "_note": "Eski siteden (erguenerji.com/projeler) tek seferlik aktarım. Liste sırası sitedeki gösterim sırasıdır. İngilizce teknik metinler yayından önce firma onayından geçer.",
+  "projects": [
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Bulgaristan-Plovdiv-Fabrika-Projesi.jpg",
+      "country": {
+        "tr": "Bulgaristan",
+        "en": "Bulgaria"
+      },
+      "title": {
+        "tr": "Plovdiv Fabrika Projesi",
+        "en": "Plovdiv Factory Project"
+      },
+      "description": {
+        "tr": "2 adet trafo merkezi: 2×1600 kVA transformatör ve orta gerilim panoları",
+        "en": "2 transformer substations: 2 × 1600 kVA transformers and medium-voltage switchgear"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Birlesik-Arap-Emirlikleri-Sharjah.jpg",
+      "country": {
+        "tr": "Birleşik Arap Emirlikleri",
+        "en": "United Arab Emirates"
+      },
+      "title": {
+        "tr": "Sharjah Projesi",
+        "en": "Sharjah Project"
+      },
+      "description": {
+        "tr": "6 adet 36 kV orta gerilim panosu",
+        "en": "6 × 36 kV medium-voltage switchgear panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Nijerya-Gunes-Enerji-Santrali.jpg",
+      "country": {
+        "tr": "Nijerya",
+        "en": "Nigeria"
+      },
+      "title": {
+        "tr": "Güneş Enerji Santrali",
+        "en": "Solar Power Plant"
+      },
+      "description": {
+        "tr": "4 adet 1500 kVA step-up transformatör",
+        "en": "4 × 1500 kVA step-up transformers"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Lubnan-Fabrika-Projesi.jpg",
+      "country": {
+        "tr": "Lübnan",
+        "en": "Lebanon"
+      },
+      "title": {
+        "tr": "Fabrika Projesi",
+        "en": "Factory Project"
+      },
+      "description": {
+        "tr": "8 adet metal clad pano, 2 adet 2500 kVA transformatör",
+        "en": "8 metal-clad switchgear panels, 2 × 2500 kVA transformers"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Moldova-Fabrika-Projesi.jpg",
+      "country": {
+        "tr": "Moldova",
+        "en": "Moldova"
+      },
+      "title": {
+        "tr": "Fabrika Projesi",
+        "en": "Factory Project"
+      },
+      "description": {
+        "tr": "1000 kVA trafo merkezi: 24 kV orta gerilim panoları, transformatör ve 0,4 kV alçak gerilim panoları",
+        "en": "1000 kVA transformer substation: 24 kV medium-voltage switchgear, transformer and 0.4 kV low-voltage panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Ukrayna.jpg",
+      "country": {
+        "tr": "Ukrayna",
+        "en": "Ukraine"
+      },
+      "title": {
+        "tr": "Transformatör Projesi",
+        "en": "Transformer Project"
+      },
+      "description": {
+        "tr": "4 adet 1000 kVA transformatör",
+        "en": "4 × 1000 kVA transformers"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Ukrayna-Gunes-Enerji-Santrali-2.jpg",
+      "country": {
+        "tr": "Ukrayna",
+        "en": "Ukraine"
+      },
+      "title": {
+        "tr": "Güneş Enerji Santrali",
+        "en": "Solar Power Plant"
+      },
+      "description": {
+        "tr": "13 adet 40,5 kV orta gerilim panosu",
+        "en": "13 × 40.5 kV medium-voltage switchgear panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Ukrayna-Gunes-Enerji-Santrali.jpg",
+      "country": {
+        "tr": "Ukrayna",
+        "en": "Ukraine"
+      },
+      "title": {
+        "tr": "Güneş Enerji Santrali",
+        "en": "Solar Power Plant"
+      },
+      "description": {
+        "tr": "36 adet 40,5 kV metal clad pano",
+        "en": "36 × 40.5 kV metal-clad switchgear panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Rusya-Novosibirsk-Fabrika-Projesi.jpg",
+      "country": {
+        "tr": "Rusya",
+        "en": "Russia"
+      },
+      "title": {
+        "tr": "Novosibirsk Fabrika Projesi",
+        "en": "Novosibirsk Factory Project"
+      },
+      "description": {
+        "tr": "6 set 24 kV gaz izoleli orta gerilim panosu",
+        "en": "6 sets of 24 kV gas-insulated medium-voltage switchgear"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Iraq-Musul.jpg",
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Musul Projesi",
+        "en": "Mosul Project"
+      },
+      "description": {
+        "tr": "10 set 36 kV IQI orta gerilim panosu",
+        "en": "10 sets of 36 kV IQI medium-voltage switchgear"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Iraq-Baghdad.jpg",
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Bağdat Projesi",
+        "en": "Baghdad Project"
+      },
+      "description": {
+        "tr": "3 adet 3200 kVA transformatör",
+        "en": "3 × 3200 kVA transformers"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Iraq-Duhok.jpg",
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Duhok Projesi",
+        "en": "Duhok Project"
+      },
+      "description": {
+        "tr": "28 adet 12 kV orta gerilim panosu",
+        "en": "28 × 12 kV medium-voltage switchgear panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Iraq-Su-Idaresi-Mudurlugu.jpg",
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Su İdaresi Müdürlüğü",
+        "en": "Water Administration Directorate"
+      },
+      "description": {
+        "tr": "11 adet 12 kV orta gerilim panosu ve mobil dağıtım binası (substation)",
+        "en": "11 × 12 kV medium-voltage switchgear panels and a mobile distribution building (substation)"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Gurcistan-Tiflis-Fabrika-Projesi-2.jpg",
+      "country": {
+        "tr": "Gürcistan",
+        "en": "Georgia"
+      },
+      "title": {
+        "tr": "Tiflis Fabrika Projesi",
+        "en": "Tbilisi Factory Project"
+      },
+      "description": {
+        "tr": "12 kV trafo merkezi: orta gerilim panoları, transformatörler ve 0,4 kV alçak gerilim panoları",
+        "en": "12 kV transformer substation: medium-voltage switchgear, transformers and 0.4 kV low-voltage panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Gurcistan-Tiflis-Fabrika-Projesi.jpg",
+      "country": {
+        "tr": "Gürcistan",
+        "en": "Georgia"
+      },
+      "title": {
+        "tr": "Tiflis Fabrika Projesi",
+        "en": "Tbilisi Factory Project"
+      },
+      "description": {
+        "tr": "40,5 kV orta gerilim panoları",
+        "en": "40.5 kV medium-voltage switchgear"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Gurcistan-Tiflis-Otel-Projesi.jpg",
+      "country": {
+        "tr": "Gürcistan",
+        "en": "Georgia"
+      },
+      "title": {
+        "tr": "Tiflis Otel Projesi",
+        "en": "Tbilisi Hotel Project"
+      },
+      "description": {
+        "tr": "12 kV orta gerilim panoları ve 2×1000 kVA kuru tip transformatör",
+        "en": "12 kV medium-voltage switchgear and 2 × 1000 kVA dry-type transformers"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Kongo-Matadi-4.jpg",
+      "country": {
+        "tr": "Kongo",
+        "en": "Congo"
+      },
+      "title": {
+        "tr": "Matadi Trafo Merkezi",
+        "en": "Matadi Transformer Substation"
+      },
+      "description": {
+        "tr": "15 kV 400 kVA trafo merkezi: orta gerilim panoları, transformatör ve 0,4 kV alçak gerilim panoları",
+        "en": "15 kV, 400 kVA transformer substation: medium-voltage switchgear, transformer and 0.4 kV low-voltage panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Kongo-Matadi-3.jpg",
+      "country": {
+        "tr": "Kongo",
+        "en": "Congo"
+      },
+      "title": {
+        "tr": "Matadi Trafo Merkezi",
+        "en": "Matadi Transformer Substation"
+      },
+      "description": {
+        "tr": "15 kV 630 kVA trafo merkezi: orta gerilim panoları, transformatör ve 0,4 kV alçak gerilim panoları",
+        "en": "15 kV, 630 kVA transformer substation: medium-voltage switchgear, transformer and 0.4 kV low-voltage panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Kongo-Matadi-2.jpg",
+      "country": {
+        "tr": "Kongo",
+        "en": "Congo"
+      },
+      "title": {
+        "tr": "Matadi Trafo Merkezi",
+        "en": "Matadi Transformer Substation"
+      },
+      "description": {
+        "tr": "15 kV 800 kVA trafo merkezi: orta gerilim panoları, transformatör ve 0,4 kV alçak gerilim panoları",
+        "en": "15 kV, 800 kVA transformer substation: medium-voltage switchgear, transformer and 0.4 kV low-voltage panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Kongo-Matadi.jpg",
+      "country": {
+        "tr": "Kongo",
+        "en": "Congo"
+      },
+      "title": {
+        "tr": "Matadi Trafo Merkezi",
+        "en": "Matadi Transformer Substation"
+      },
+      "description": {
+        "tr": "15 kV 1000 kVA trafo merkezi: orta gerilim hücreleri, transformatör ve 0,4 kV alçak gerilim panoları",
+        "en": "15 kV, 1000 kVA transformer substation: medium-voltage cells, transformer and 0.4 kV low-voltage panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Moritanya-Elektrik-Dagitim-Sirketi.jpg",
+      "country": {
+        "tr": "Moritanya",
+        "en": "Mauritania"
+      },
+      "title": {
+        "tr": "Elektrik Dağıtım Şirketi",
+        "en": "Electricity Distribution Company"
+      },
+      "description": {
+        "tr": "35/11 kV, 3 adet trafo merkezi",
+        "en": "35/11 kV, 3 transformer substations"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Suriye-Telabyad-Hastane-Projesi.jpg",
+      "country": {
+        "tr": "Suriye",
+        "en": "Syria"
+      },
+      "title": {
+        "tr": "Telabyad Hastane Projesi",
+        "en": "Tell Abyad Hospital Project"
+      },
+      "description": {
+        "tr": "10 kV orta gerilim panoları, transformatör setleri, sac trafo merkezleri, 0,4 kV alçak gerilim panoları ve jeneratör sistemleri",
+        "en": "10 kV medium-voltage switchgear, transformer sets, steel-enclosure substations, 0.4 kV low-voltage panels and generator systems"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Suriye-Halep-Hastane-Projesi.jpg",
+      "country": {
+        "tr": "Suriye",
+        "en": "Syria"
+      },
+      "title": {
+        "tr": "Halep Hastane Projesi",
+        "en": "Aleppo Hospital Project"
+      },
+      "description": {
+        "tr": "20 kV orta gerilim panoları, transformatör setleri, sac trafo merkezleri ve 0,4 kV alçak gerilim panoları",
+        "en": "20 kV medium-voltage switchgear, transformer sets, steel-enclosure substations and 0.4 kV low-voltage panels"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Suriye-Elvas-Konteyner-Kent-Projesi.jpg",
+      "country": {
+        "tr": "Suriye",
+        "en": "Syria"
+      },
+      "title": {
+        "tr": "Elvaş Konteyner Kent Projesi",
+        "en": "Elvaş Container City Project"
+      },
+      "description": {
+        "tr": "20 kV orta gerilim panoları, transformatör setleri, beton trafo merkezleri ve 0,4 kV alçak gerilim panoları (8×1600 kVA)",
+        "en": "20 kV medium-voltage switchgear, transformer sets, concrete substations and 0.4 kV low-voltage panels (8 × 1600 kVA)"
+      }
+    },
+    {
+      "image": "https://erguenerji.com/wp-content/uploads/2025/10/Suriye-Akburhan-Konteyner-Kent-Projesi.jpg",
+      "country": {
+        "tr": "Suriye",
+        "en": "Syria"
+      },
+      "title": {
+        "tr": "Akburhan Konteyner Kent Projesi",
+        "en": "Akburhan Container City Project"
+      },
+      "description": {
+        "tr": "20 kV orta gerilim panoları, transformatör setleri, beton trafo merkezleri ve 0,4 kV alçak gerilim panoları (10×1600 kVA)",
+        "en": "20 kV medium-voltage switchgear, transformer sets, concrete substations and 0.4 kV low-voltage panels (10 × 1600 kVA)"
+      }
+    }
+  ],
+  "references": [
+    {
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Erbil Çelik Fabrikası",
+        "en": "Erbil Steel Plant"
+      },
+      "description": {
+        "tr": "Şalt",
+        "en": "Switchgear"
+      }
+    },
+    {
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Bağdat Rafinerisi",
+        "en": "Baghdad Refinery"
+      },
+      "description": {
+        "tr": "Elektrik panoları",
+        "en": "Electrical panels"
+      }
+    },
+    {
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Duhok Sosyal Tesisleri",
+        "en": "Duhok Social Facilities"
+      },
+      "description": {
+        "tr": "Şalt",
+        "en": "Switchgear"
+      }
+    },
+    {
+      "country": {
+        "tr": "Kongo",
+        "en": "Congo"
+      },
+      "title": {
+        "tr": "Trafo Merkezi",
+        "en": "Transformer Substation"
+      },
+      "description": {
+        "tr": "33/0,4 kV 2000 kVA",
+        "en": "33/0.4 kV 2000 kVA"
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Eni Trafo Merkezi",
+        "en": "Eni Transformer Substation"
+      },
+      "description": {
+        "tr": "6,3/0,4 kV 630 kVA",
+        "en": "6.3/0.4 kV 630 kVA"
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Okul Projesi",
+        "en": "School Project"
+      },
+      "description": {
+        "tr": "2×1250 kVA",
+        "en": "2 × 1250 kVA"
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Türkmenabat Şalt Sahası",
+        "en": "Türkmenabat Switchyard"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Magtimguli Şehir Hastanesi",
+        "en": "Magtymguly City Hospital"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Arkagal Şehir Hastanesi",
+        "en": "Arkagal City Hospital"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Bayram Ali Şehir Hastanesi",
+        "en": "Bayramaly City Hospital"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Balkanabat Şehir Hastanesi",
+        "en": "Balkanabat City Hospital"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Mary Sıhhi Epidemiyolojik Merkezi",
+        "en": "Mary Sanitary-Epidemiological Centre"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Arkadag Şehir Bank Binası",
+        "en": "Arkadag City Bank Building"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Arkadag Şehir 7 Katlı Elit Apartmanı",
+        "en": "Arkadag City 7-Storey Elite Apartment Building"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Gürcistan",
+        "en": "Georgia"
+      },
+      "title": {
+        "tr": "City Otel",
+        "en": "City Hotel"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Rusya",
+        "en": "Russia"
+      },
+      "title": {
+        "tr": "Geri Dönüşüm Fabrikası",
+        "en": "Recycling Plant"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Irak",
+        "en": "Iraq"
+      },
+      "title": {
+        "tr": "Alçı Fabrikası",
+        "en": "Gypsum Plant"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkmenistan",
+        "en": "Turkmenistan"
+      },
+      "title": {
+        "tr": "Çelik Fabrikası",
+        "en": "Steel Plant"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Suriye",
+        "en": "Syria"
+      },
+      "title": {
+        "tr": "Orta Gerilim Altyapısı",
+        "en": "Medium-Voltage Infrastructure"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkiye",
+        "en": "Türkiye"
+      },
+      "title": {
+        "tr": "Balıkesir Gören Deri Fabrikası",
+        "en": "Gören Leather Factory, Balıkesir"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkiye",
+        "en": "Türkiye"
+      },
+      "title": {
+        "tr": "Ankara Öniz Evler Konut Projesi",
+        "en": "Öniz Evler Housing Project, Ankara"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkiye",
+        "en": "Türkiye"
+      },
+      "title": {
+        "tr": "Ankara Twin Tower",
+        "en": "Twin Tower, Ankara"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkiye",
+        "en": "Türkiye"
+      },
+      "title": {
+        "tr": "Samsun Arslan Metal Fabrikası",
+        "en": "Arslan Metal Factory, Samsun"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "country": {
+        "tr": "Türkiye",
+        "en": "Türkiye"
+      },
+      "title": {
+        "tr": "Şanlıurfa OSB Fabrikaları",
+        "en": "Şanlıurfa OIZ Factories"
+      },
+      "description": {
+        "tr": "",
+        "en": ""
+      }
+    }
+  ]
+}

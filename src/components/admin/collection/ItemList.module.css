@@ -21,6 +21,11 @@
   border-radius: var(--radius-sm);
 }
 
+/* Görselsiz koleksiyonda (referanslar) satır yalnızca metin ve eylemlerden oluşur. */
+.list[data-shape='none'] .item {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* Belgeler dikeydir, kırpılmadan bütün sayfa görünür. */
 .list[data-shape='portrait'] .thumb {
   aspect-ratio: 3 / 4;
@@ -63,6 +68,11 @@
   align-items: center;
   font-size: var(--text-admin-eyebrow);
   color: var(--surface-muted);
+}
+
+.country {
+  font-weight: var(--weight-medium);
+  color: var(--surface-fg);
 }
 
 .badge {
@@ -111,6 +121,10 @@
 @media (min-width: 48rem) {
   .item {
     grid-template-columns: 8rem minmax(0, 1fr) auto;
+  }
+
+  .list[data-shape='none'] .item {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .actions {

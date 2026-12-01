@@ -27,6 +27,8 @@ export const CONTACT_PATH = '/contact';
 export const GALLERY_PATH = '/gallery';
 export const CERTIFICATES_PATH = '/certificates';
 export const CATALOG_PATH = '/e-catalog';
+export const PROJECTS_PATH = '/projects';
+export const REFERENCES_PATH = '/references';
 
 /** Header'daki asıl menü. */
 export const MAIN_NAV: NavNode[] = [
@@ -64,7 +66,7 @@ export const MAIN_NAV: NavNode[] = [
     link('transformers', '/products/transformers'),
     link('upsRectifiers', '/products/ups-and-rectifiers'),
   ]),
-  link('projects', '/projects'),
+  group('projects', [link('projectList', PROJECTS_PATH), link('references', REFERENCES_PATH)]),
   link('eCatalog', CATALOG_PATH),
   link('contact', CONTACT_PATH),
 ];

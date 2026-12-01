@@ -1,0 +1,80 @@
+/* Fareyle satırın üstüne gelince imlecin yanında beliren fotoğraf. Konumu GSAP verir (transform), tıklamaları geçirir. */
+.preview {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-index-preview);
+  inline-size: var(--size-index-preview);
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-gallery-placeholder);
+  opacity: 0;
+  transform: scale(0.9);
+  transform-origin: 0 50%;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.frame[data-visible] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Bütün fotoğraflar üst üste durur, yalnızca etkin olan görünür: satırlar arasında geçişte boş kare görünmez. */
+.image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.image[data-active] {
+  opacity: 1;
+}
+
+/* Tam ekran görünümdeki alt yazı: ülke, proje adı, kapsam. */
+.captionCountry,
+.captionName,
+.captionScope {
+  display: block;
+}
+
+.captionCountry {
+  font-family: var(--font-transition);
+  font-size: var(--text-index-number);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-footer);
+  opacity: 0.68;
+}
+
+.captionName {
+  margin-block-start: 0.25rem;
+  font-size: var(--text-index-caption);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.captionScope {
+  margin-block-start: 0.5rem;
+  font-size: var(--text-index-scope);
+  line-height: 1.45;
+  opacity: 0.68;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .image {
+    transition: none;
+  }
+}

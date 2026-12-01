@@ -1,0 +1,137 @@
+/* Dizin satırı. `body` satırın kendisidir (referanslarda düz kutu, projelerde düğme). */
+.body {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--space-sm) var(--space-md);
+  align-items: baseline;
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding-block: 1rem;
+  text-align: start;
+  color: inherit;
+}
+
+.body[data-trailing] {
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+}
+
+/* Küçük resimli satırda numara gizlenir, resim ve metin yan yana ortalanır. */
+.body[data-thumb] {
+  grid-template-columns: var(--size-index-thumb) minmax(0, 1fr);
+  align-items: center;
+}
+
+.body[data-thumb] .number {
+  display: none;
+}
+
+.number {
+  font-family: var(--font-transition);
+  font-size: var(--text-index-number);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--surface-muted);
+}
+
+.text {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.name {
+  font-size: var(--text-index-name);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.scope {
+  font-size: var(--text-index-scope);
+  line-height: 1.45;
+  color: var(--surface-muted);
+}
+
+.thumb {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-gallery-placeholder);
+}
+
+.icon {
+  align-self: center;
+  font-size: 1.25rem;
+  color: var(--surface-muted);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/*
+ * Tıklanabilir satır: fareyle üstüne gelince veya klavyeyle odaklanınca vurgu rengi soldan dolar. Zemin satırın
+ * biraz dışına taşar, metin hizası bozulmaz. Vurgu zemininde yazılar siyahtır (~6,5:1).
+ */
+.body[data-interactive]::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -0.75rem;
+  z-index: -1;
+  content: '';
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.body[data-interactive]:focus-visible {
+  outline: none;
+}
+
+.body[data-interactive]:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.body[data-interactive]:focus-visible .number,
+.body[data-interactive]:focus-visible .scope,
+.body[data-interactive]:focus-visible .icon {
+  color: var(--color-black);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .body[data-interactive] {
+    cursor: pointer;
+  }
+
+  .body[data-interactive]:hover::before {
+    transform: scaleX(1);
+  }
+
+  .body[data-interactive]:hover .number,
+  .body[data-interactive]:hover .scope,
+  .body[data-interactive]:hover .icon {
+    color: var(--color-black);
+  }
+
+  .body[data-interactive]:hover .icon {
+    transform: rotate(45deg);
+  }
+}
+
+@media (min-width: 48rem) {
+  .text {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: baseline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body[data-interactive]::before,
+  .icon {
+    transition: none;
+  }
+}

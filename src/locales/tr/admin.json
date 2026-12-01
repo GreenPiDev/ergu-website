@@ -27,7 +27,9 @@
     "label": "Panel menüsü",
     "overview": "Genel bakış",
     "gallery": "Fotoğraf Galerisi",
-    "certificates": "Sertifikalar"
+    "certificates": "Sertifikalar",
+    "projects": "Projeler",
+    "references": "Referanslar"
   },
   "account": {
     "viewSite": "Siteyi aç",
@@ -91,8 +93,10 @@
       "tabHasError": "(hatalı alan var)",
       "titleLabel": "Başlık",
       "descriptionLabel": "Açıklama",
+      "countryLabel": "Ülke",
       "optional": "isteğe bağlı",
       "tooLong": "En fazla {{max}} karakter yazılabilir.",
+      "required": "Bu alan zorunludur.",
       "textHint": "Başlık ve açıklama isteğe bağlıdır. İngilizce boş kalırsa İngilizce sitede Türkçe metin görünür.",
       "cancel": "Vazgeç",
       "submitCreate": "Yükle",
@@ -164,8 +168,10 @@
       "tabHasError": "(hatalı alan var)",
       "titleLabel": "Başlık",
       "descriptionLabel": "Açıklama",
+      "countryLabel": "Ülke",
       "optional": "isteğe bağlı",
       "tooLong": "En fazla {{max}} karakter yazılabilir.",
+      "required": "Bu alan zorunludur.",
       "textHint": "Başlık ve açıklama isteğe bağlıdır (ör. başlık: belgenin adı, açıklama: kapsamı ve veren kuruluş). İngilizce boş kalırsa İngilizce sitede Türkçe metin görünür.",
       "cancel": "Vazgeç",
       "submitCreate": "Yükle",
@@ -189,6 +195,156 @@
       "unreadable": "Bu dosya okunamadı. JPEG, PNG veya WebP bir görsel deneyin.",
       "uploadIncomplete": "Yükleme tamamlanamadı. Lütfen tekrar deneyin.",
       "notFound": "Sertifika bulunamadı, başka bir oturumda silinmiş olabilir.",
+      "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    }
+  },
+  "projects": {
+    "eyebrow": "İçerik",
+    "title": "Projeler",
+    "lead": "Sitedeki Projeler sayfasında görünen projeleri buradan ekleyin, düzenleyin ve silin. Projeler sitede ülkeye göre gruplanır, en son eklenen en üstte görünür.",
+    "upload": "Proje ekle",
+    "count_one": "{{count}} proje",
+    "count_other": "{{count}} proje",
+    "listLabel": "Eklenen projeler",
+    "status": {
+      "loading": "Projeler yükleniyor…",
+      "empty": "Henüz proje eklenmedi. İlk projeyi ekleyerek başlayın.",
+      "retry": "Tekrar dene",
+      "uploaded": "Proje eklendi.",
+      "updated": "Değişiklikler kaydedildi.",
+      "deleted": "Proje silindi."
+    },
+    "item": {
+      "untitled": "Adsız proje",
+      "noDescription": "Kapsam yok",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "editLabel": "Düzenle: {{name}}",
+      "deleteLabel": "Sil: {{name}}",
+      "dimensions": "{{width}} × {{height}} px",
+      "thumbAlt": "{{name}} küçük görseli",
+      "englishMissing": "İngilizce metin yok"
+    },
+    "form": {
+      "createTitle": "Proje ekle",
+      "editTitle": "Projeyi düzenle",
+      "close": "Kapat",
+      "file": "Proje fotoğrafı",
+      "choose": "Fotoğraf seç",
+      "change": "Başka fotoğraf seç",
+      "dropHint": "Projenin fotoğrafını buraya sürükleyin ya da seçin. JPEG, PNG, WebP; en fazla 40 MB. Otomatik küçültülür.",
+      "fileRequired": "Bir fotoğraf seçin.",
+      "previewAlt": "Seçilen fotoğrafın önizlemesi",
+      "languages": "Metin dili",
+      "tabs": {
+        "tr": "Türkçe",
+        "en": "İngilizce"
+      },
+      "tabHasError": "(hatalı alan var)",
+      "titleLabel": "Proje adı",
+      "descriptionLabel": "Teknik kapsam",
+      "countryLabel": "Ülke",
+      "optional": "isteğe bağlı",
+      "tooLong": "En fazla {{max}} karakter yazılabilir.",
+      "required": "Bu alan zorunludur.",
+      "textHint": "Türkçe proje adı ve ülke zorunludur (ör. ülke: Irak, ad: Bağdat Projesi, kapsam: 3 adet 3200 kVA transformatör). Aynı ülkenin projeleri sitede tek grupta toplanır, ülke adını her projede aynı yazın; daha önce yazılan ülkeler öneri olarak çıkar. İngilizce boş kalırsa İngilizce sitede Türkçe metin görünür.",
+      "cancel": "Vazgeç",
+      "submitCreate": "Ekle",
+      "submitEdit": "Kaydet",
+      "preparing": "Görsel hazırlanıyor…",
+      "uploading": "Yükleniyor… %{{percent}}",
+      "uploadingStatus": "Yükleniyor…",
+      "saving": "Kaydediliyor…"
+    },
+    "delete": {
+      "title": "Proje silinsin mi?",
+      "body": "Proje ve fotoğrafı siteden ve sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.",
+      "confirm": "Sil",
+      "deleting": "Siliniyor…",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "storageNotConfigured": "Görsel deposu henüz yapılandırılmadı. Site yöneticisiyle iletişime geçin.",
+      "sessionExpired": "Oturumunuzun süresi doldu. Sayfayı yenileyip yeniden giriş yapın.",
+      "tooLarge": "Dosya çok büyük. En fazla 40 MB'lık bir görsel seçin.",
+      "unreadable": "Bu dosya okunamadı. JPEG, PNG veya WebP bir görsel deneyin.",
+      "uploadIncomplete": "Yükleme tamamlanamadı. Lütfen tekrar deneyin.",
+      "notFound": "Proje bulunamadı, başka bir oturumda silinmiş olabilir.",
+      "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    }
+  },
+  "references": {
+    "eyebrow": "İçerik",
+    "title": "Referanslar",
+    "lead": "Sitedeki Referanslar sayfasında görünen referansları buradan ekleyin, düzenleyin ve silin. Referanslar sitede ülkeye göre gruplanır.",
+    "upload": "Referans ekle",
+    "count_one": "{{count}} referans",
+    "count_other": "{{count}} referans",
+    "listLabel": "Eklenen referanslar",
+    "status": {
+      "loading": "Referanslar yükleniyor…",
+      "empty": "Henüz referans eklenmedi. İlk referansı ekleyerek başlayın.",
+      "retry": "Tekrar dene",
+      "uploaded": "Referans eklendi.",
+      "updated": "Değişiklikler kaydedildi.",
+      "deleted": "Referans silindi."
+    },
+    "item": {
+      "untitled": "Adsız referans",
+      "noDescription": "Kapsam yok",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "editLabel": "Düzenle: {{name}}",
+      "deleteLabel": "Sil: {{name}}",
+      "dimensions": "{{width}} × {{height}} px",
+      "thumbAlt": "{{name}} küçük görseli",
+      "englishMissing": "İngilizce metin yok"
+    },
+    "form": {
+      "createTitle": "Referans ekle",
+      "editTitle": "Referansı düzenle",
+      "close": "Kapat",
+      "file": "Proje fotoğrafı",
+      "choose": "Fotoğraf seç",
+      "change": "Başka fotoğraf seç",
+      "dropHint": "Projenin fotoğrafını buraya sürükleyin ya da seçin. JPEG, PNG, WebP; en fazla 40 MB. Otomatik küçültülür.",
+      "fileRequired": "Bir fotoğraf seçin.",
+      "previewAlt": "Seçilen fotoğrafın önizlemesi",
+      "languages": "Metin dili",
+      "tabs": {
+        "tr": "Türkçe",
+        "en": "İngilizce"
+      },
+      "tabHasError": "(hatalı alan var)",
+      "titleLabel": "Referans adı",
+      "descriptionLabel": "Teknik kapsam",
+      "countryLabel": "Ülke",
+      "optional": "isteğe bağlı",
+      "tooLong": "En fazla {{max}} karakter yazılabilir.",
+      "required": "Bu alan zorunludur.",
+      "textHint": "Türkçe referans adı ve ülke zorunludur (ör. ülke: Türkmenistan, ad: Arkadag Şehir Bank Binası, kapsam: şalt). Aynı ülkenin referansları sitede tek grupta toplanır, ülke adını her referansta aynı yazın; daha önce yazılan ülkeler öneri olarak çıkar. İngilizce boş kalırsa İngilizce sitede Türkçe metin görünür.",
+      "cancel": "Vazgeç",
+      "submitCreate": "Ekle",
+      "submitEdit": "Kaydet",
+      "preparing": "Görsel hazırlanıyor…",
+      "uploading": "Yükleniyor… %{{percent}}",
+      "uploadingStatus": "Yükleniyor…",
+      "saving": "Kaydediliyor…"
+    },
+    "delete": {
+      "title": "Referans silinsin mi?",
+      "body": "Referans siteden ve sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.",
+      "confirm": "Sil",
+      "deleting": "Siliniyor…",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "storageNotConfigured": "Görsel deposu henüz yapılandırılmadı. Site yöneticisiyle iletişime geçin.",
+      "sessionExpired": "Oturumunuzun süresi doldu. Sayfayı yenileyip yeniden giriş yapın.",
+      "tooLarge": "Dosya çok büyük. En fazla 40 MB'lık bir görsel seçin.",
+      "unreadable": "Bu dosya okunamadı. JPEG, PNG veya WebP bir görsel deneyin.",
+      "uploadIncomplete": "Yükleme tamamlanamadı. Lütfen tekrar deneyin.",
+      "notFound": "Referans bulunamadı, başka bir oturumda silinmiş olabilir.",
       "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
     }
   }

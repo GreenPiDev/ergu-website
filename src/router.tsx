@@ -1,6 +1,12 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { RootLayout } from './components/layout/RootLayout';
-import { ADMIN_BASE_PATH, ADMIN_CERTIFICATES_PATH, ADMIN_GALLERY_PATH } from './content/adminNavigation';
+import {
+  ADMIN_BASE_PATH,
+  ADMIN_CERTIFICATES_PATH,
+  ADMIN_GALLERY_PATH,
+  ADMIN_PROJECTS_PATH,
+  ADMIN_REFERENCES_PATH,
+} from './content/adminNavigation';
 import {
   CATALOG_PATH,
   CERTIFICATES_PATH,
@@ -8,6 +14,8 @@ import {
   GALLERY_PATH,
   HOME_PATH,
   NAV_PAGES,
+  PROJECTS_PATH,
+  REFERENCES_PATH,
   SAMPLE_PAGES,
 } from './content/navigation';
 import { localizePath } from './i18n/locale';
@@ -46,11 +54,23 @@ async function loadAdminCertificatesPage() {
   return { Component: AdminCertificatesPage };
 }
 
+async function loadAdminProjectsPage() {
+  const { AdminProjectsPage } = await import('./pages/admin/AdminCollectionPage');
+  return { Component: AdminProjectsPage };
+}
+
+async function loadAdminReferencesPage() {
+  const { AdminReferencesPage } = await import('./pages/admin/AdminCollectionPage');
+  return { Component: AdminReferencesPage };
+}
+
 // Panelin sayfaları (`/admin-panel/...`). Menüsü `src/content/adminNavigation.ts` içindedir.
 const adminRoutes: RouteObject[] = [
   { index: true, lazy: loadAdminOverviewPage },
   { path: ADMIN_GALLERY_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminGalleryPage },
   { path: ADMIN_CERTIFICATES_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminCertificatesPage },
+  { path: ADMIN_PROJECTS_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminProjectsPage },
+  { path: ADMIN_REFERENCES_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminReferencesPage },
   { path: '*', element: <Navigate to={ADMIN_BASE_PATH} replace /> },
 ];
 
@@ -62,6 +82,16 @@ async function loadGalleryPage() {
 async function loadCatalogPage() {
   const { CatalogPage } = await import('./pages/CatalogPage');
   return { Component: CatalogPage };
+}
+
+async function loadProjectsPage() {
+  const { ProjectsPage } = await import('./pages/ProjectsPage');
+  return { Component: ProjectsPage };
+}
+
+async function loadReferencesPage() {
+  const { ReferencesPage } = await import('./pages/ReferencesPage');
+  return { Component: ReferencesPage };
 }
 
 async function loadCertificatesPage() {
@@ -78,6 +108,8 @@ const pageRoutes: RouteObject[] = NAV_PAGES.map(({ path, labelKey }) => {
   if (path === GALLERY_PATH) return { path: routePath, lazy: loadGalleryPage };
   if (path === CERTIFICATES_PATH) return { path: routePath, lazy: loadCertificatesPage };
   if (path === CATALOG_PATH) return { path: routePath, lazy: loadCatalogPage };
+  if (path === PROJECTS_PATH) return { path: routePath, lazy: loadProjectsPage };
+  if (path === REFERENCES_PATH) return { path: routePath, lazy: loadReferencesPage };
   const sample = SAMPLE_PAGES.find((page) => page.path === path);
   if (sample?.key === 'knowledgeCenter') return { path: routePath, lazy: loadKnowledgePage };
   if (sample) return { path: routePath, element: <SectionPage navKey={sample.key} /> };

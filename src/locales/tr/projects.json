@@ -1,0 +1,35 @@
+{
+  "projects": {
+    "lead": "Trafo merkezleri, orta gerilim panoları ve transformatörler: farklı ülkelerdeki projelerimizden bir seçki.",
+    "stats": {
+      "label": "Özet",
+      "projects": "Proje",
+      "countries": "Ülke"
+    },
+    "listLabel": "Projeler, ülkeye göre",
+    "groupCount_one": "{{count}} proje",
+    "groupCount_other": "{{count}} proje",
+    "photoAlt": "{{name}} fotoğrafı",
+    "status": {
+      "loading": "Projeler yükleniyor",
+      "empty": "Henüz proje eklenmedi.",
+      "error": "Projeler şu an yüklenemedi. Lütfen daha sonra yeniden deneyin."
+    }
+  },
+  "references": {
+    "lead": "Elektrik altyapısında yer aldığımız tesisler: hastanelerden fabrikalara, şalt sahalarından konut projelerine.",
+    "stats": {
+      "label": "Özet",
+      "references": "Referans",
+      "countries": "Ülke"
+    },
+    "listLabel": "Referanslar, ülkeye göre",
+    "groupCount_one": "{{count}} referans",
+    "groupCount_other": "{{count}} referans",
+    "status": {
+      "loading": "Referanslar yükleniyor",
+      "empty": "Henüz referans eklenmedi.",
+      "error": "Referanslar şu an yüklenemedi. Lütfen daha sonra yeniden deneyin."
+    }
+  }
+}

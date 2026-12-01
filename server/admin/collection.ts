@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { parseTextInput } from '../collectionText.js';
 import { apiError, json, methodNotAllowed, readJsonBody } from '../http.js';
 import {
   getStorage,
   IMAGE_FORMATS,
   imageKeys,
-  imageTextSchema,
   readItems,
   toAdminItem,
   updateItems,
@@ -16,12 +16,14 @@ import type { Storage } from '../storage.js';
 
 /**
  * Panelin görsel koleksiyonu uçları (oturum `handler.ts` içinde doğrulanır). `<name>` koleksiyonun adıdır
- * (`gallery`, `certificates`):
+ * (`gallery`, `certificates`, `projects`):
  *
  * - `GET    /api/admin/<name>`          → kayıt listesi
  * - `POST   /api/admin/<name>/uploads`  { contentType } → yeni kimlik ve iki imzalı yükleme adresi (büyük, küçük)
- * - `POST   /api/admin/<name>`          { id, contentType, width, height, title, description } → listeye ekler
- * - `PATCH  /api/admin/<name>/:id`      { title, description } → metinleri günceller
+ * - `POST   /api/admin/<name>`          { id, contentType, width, height, title, description, country? } → listeye ekler
+ * - `PATCH  /api/admin/<name>/:id`      { title, description, country? } → metinleri günceller
+ *
+ * Metinlerin kuralları (zorunlu başlık, ülke) koleksiyon tanımından gelir (`collectionText.ts`).
  * - `DELETE /api/admin/<name>/:id`      → listeden ve R2'den siler
  *
  * Yükleme iki adımlıdır: tarayıcı dosyaları imzalı adreslere doğrudan yükler (Vercel'in istek boyutu sınırına
@@ -39,7 +41,7 @@ const idSchema = z.uuid();
 
 const uploadRequestSchema = z.object({ contentType: contentTypeSchema });
 
-const createItemSchema = imageTextSchema.extend({
+const createItemSchema = z.object({
   id: idSchema,
   contentType: contentTypeSchema,
   width: z.number().int().positive().max(MAX_DIMENSION),
@@ -62,10 +64,12 @@ async function createUpload(request: Request, storage: Storage, collection: Imag
 }
 
 async function createItem(request: Request, storage: Storage, collection: ImageCollection): Promise<Response> {
-  const parsed = createItemSchema.safeParse(await readJsonBody(request));
-  if (!parsed.success) return apiError('invalid_request', 400);
+  const body = await readJsonBody(request);
+  const parsed = createItemSchema.safeParse(body);
+  const text = parseTextInput(body, collection);
+  if (!parsed.success || !text) return apiError('invalid_request', 400);
 
-  const { id, contentType, width, height, title, description } = parsed.data;
+  const { id, contentType, width, height } = parsed.data;
   const keys = imageKeys(collection, id, contentType);
   const [full, thumb] = await Promise.all([storage.head(keys.full), storage.head(keys.thumb)]);
 
@@ -89,8 +93,7 @@ async function createItem(request: Request, storage: Storage, collection: ImageC
     width,
     height,
     size: full.size,
-    title,
-    description,
+    ...text,
     createdAt: now,
     updatedAt: now,
   };
@@ -109,13 +112,13 @@ async function updateItem(
   collection: ImageCollection,
   id: string,
 ): Promise<Response> {
-  const parsed = imageTextSchema.safeParse(await readJsonBody(request));
-  if (!parsed.success) return apiError('invalid_request', 400);
+  const text = parseTextInput(await readJsonBody(request), collection);
+  if (!text) return apiError('invalid_request', 400);
 
   const updated = await updateItems(storage, collection, (items) => {
     const index = items.findIndex((item) => item.id === id);
     if (index === -1) return null;
-    const item = { ...items[index], ...parsed.data, updatedAt: new Date().toISOString() };
+    const item = { ...items[index], ...text, updatedAt: new Date().toISOString() };
     items[index] = item;
     return { items, result: item };
   });

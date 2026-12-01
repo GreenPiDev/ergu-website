@@ -244,6 +244,15 @@
 - **Okuyucu (`CatalogReader`):** tam ekran, koyu. Dikey katalog geniş ekranda kitap gibi çift sayfa açılır (kapak sağda tek, kitap tek sayfayı ortalamak için kayar), yatay katalog ve telefon tek sayfa. Sayfa çevirme CSS 3D yaprakla (yalnızca transform/opacity), `prefers-reduced-motion`'da animasyonsuz. **Telefonda** (`useIsMobile`) kitap yerine `CatalogFeed`: sayfalar tam genişlikte alt alta akar, doğal kaydırılır; üstten %30'daki çizgiden geçen sayfa güncel sayılır (en alta gelinince son sayfa), içindekiler ve klavye oraya kaydırır; oklar, küçük resim şeridi ve içindekiler yoktur; üst çubukta yalnızca sayaç ve kapat (ad, büyüteç, indirme gizli). Büyütülen sayfa en çok ekran genişliğinin 2,4 katıdır. Oklar, klavye (←/→, Home/End, Esc), kaydırma; içindekiler çipleri, küçük resim şeridi (kısa ekranda gizlenir), sayfaya dokununca veya büyüteç düğmesiyle tam çözünürlükte büyütme. Durum adreste: `?catalog=corporate&lang=en&page=18` (sayfa değişimi `replace`, okuyucuyu açmak geçmişe eklenir, kapatmak geri gider). Komşu sayfalar önceden indirilir.
 - Tarayıcıda test edilmedi.
 
+### Projeler ve Referanslar (2026-12-01)
+
+- **Menü:** header'daki "Projelerimiz" açılır menü oldu: Projeler (`/projects`) ve Referanslar (`/references`). EN'de grup adı "Our Projects".
+- **İçerik panelden yönetilir:** `/admin-panel/projects` (görsel koleksiyonu, R2 `projects/images/<id>/{full,thumb}.webp`, büyük 2000 px, küçük 720 px) ve `/admin-panel/references` (görselsiz). Kayıtlar: ülke, ad (başlık) ve teknik kapsam (açıklama), TR/EN; Türkçe ad ve ülke zorunlu. Formda daha önce yazılan ülkeler öneri olarak çıkar (aynı ülke tek grupta toplansın diye). Yeni kayıt listenin başına eklenir.
+- **Sunucu:** metin alanları ve kuralları ortak (`server/collectionText.ts`: `hasCountry`, `requireTitle`), liste okuma/koşullu yazma ortak (`server/manifest.ts`). Görselsiz koleksiyonlar `server/textCollection.ts` ve `server/admin/textCollection.ts`. Herkese açık uçlar `GET /api/projects` (galeri biçimi + `country`) ve `GET /api/references` (`{ items }`). Galeri ve sertifikaların verisi ve biçimi değişmedi.
+- **Site:** iki sayfa aynı düzen (`src/components/projects/CountryIndex`): kısa giriş ve veriden sayılan özet rakamlar (proje/referans ve ülke sayısı), altında ülkeye göre gruplanmış ince çizgili dizin; geniş ekranda (64rem+) ülke adı solda yapışık. Projelerde fareli cihazda satırın üstüne gelince vurgu rengi soldan dolar ve fotoğraf imlecin yanında belirip onu izler (portal, `quickTo`); dokunmatikte satırın solunda küçük resim. Satıra tıklayınca fotoğraf `Lightbox` ile açılır, altında ülke, ad ve kapsam (`Lightbox`'a isteğe bağlı `caption` eklendi). Referanslar görselsiz ve etkileşimsiz. Satırlar kaydırdıkça sırayla belirir (`revealBatchOnScroll`). Metinler `locales/{tr,en}/projects.json`.
+- **Mevcut içeriğin aktarımı:** `scripts/seed-projects.mjs` eski sitedeki 25 projeyi (12 ülke) ve 24 referansı `scripts/seed-data/projects-and-references.json`'dan R2'ye yazar; görselleri eski siteden indirip WebP'ye çevirir (`cwebp`). Varsayılan deneme modudur, `--write` ile yazar; depoda liste varsa durur. Deneme çalıştırıldı, **canlı bucket'a yazılmadı**. Metinlerde bariz yazım hataları düzeltildi (Iraq → Irak, Müdürlügü, Traformatör, Balknabat, Epidemyolojik); başlıkta yalnız ülke adı olan proje ("Ukrayna") kapsamından "Transformatör Projesi" adını aldı.
+- Tarayıcıda ve gerçek bucket'ta test edilmedi.
+
 ## Sıradaki Teknik İşler
 
 - Rota bazlı code splitting.
@@ -257,4 +266,5 @@
 - [ ] İletişim formunun gönderileceği servis
 - [ ] Panelde giriş denemesi sınırlaması (kalıcı sayaç deposu gerekir, ör. R2 veya KV).
 - [ ] Yayın ortamı
+- [ ] Projeler ve referanslar: İngilizce teknik metinler ve düzeltilen adlar firma onayından geçmeli (`scripts/seed-data/projects-and-references.json`, sonrasında panelden).
 - [ ] Şehir hero'su dik telefonda ve tablette: tek kadraj 11 tesisi göstermiyor. Mobil için ayrı kadraj, tesisler arasında gezinme veya yalnızca seçili tesisler mi?

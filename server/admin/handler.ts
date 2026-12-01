@@ -1,7 +1,9 @@
 import { apiError as error, json, methodNotAllowed, readJsonBody } from '../http.js';
 import { AdminConfigError, readAdminConfig, type AdminConfig } from './config.js';
 import { COLLECTIONS } from '../imageCollection.js';
+import { TEXT_COLLECTIONS } from '../textCollection.js';
 import { handleAdminCollection } from './collection.js';
+import { handleAdminTextCollection } from './textCollection.js';
 import { verifyPassword } from './password.js';
 import {
   clearedSessionCookie,
@@ -19,7 +21,9 @@ import {
  * - `POST /api/admin/login`   { email, password } → oturum çerezi
  * - `POST /api/admin/logout`  → çerez silinir
  * - `GET  /api/admin/session` → oturum açıksa kullanıcı, değilse 401
- * - `/api/admin/gallery/*`, `/api/admin/certificates/*` → görsel koleksiyonları (`collection.ts`), oturum gerekir
+ * - `/api/admin/gallery/*`, `/api/admin/certificates/*`, `/api/admin/projects/*` → görsel koleksiyonları
+ *   (`collection.ts`), oturum gerekir
+ * - `/api/admin/references/*` → görselsiz koleksiyonlar (`textCollection.ts`), oturum gerekir
  */
 const BASE_PATH = '/api/admin';
 // Hatalı girişte yanıt geciktirilir: deneme yanılma yavaşlar, doğru ve yanlış e-posta aynı sürede döner.
@@ -94,13 +98,22 @@ export async function handleAdminRequest(request: Request): Promise<Response> {
 
   if (UNSAFE_METHODS.has(method) && !isSameOrigin(request)) return error('forbidden', 403);
 
-  const collection = COLLECTIONS.find(({ name }) => {
+  const isUnder = ({ name }: { name: string }) => {
     const path = `${BASE_PATH}/${name}`;
     return route === path || route.startsWith(`${path}/`);
-  });
+  };
+  const subPath = (name: string) => route.slice(`${BASE_PATH}/${name}`.length);
+
+  const collection = COLLECTIONS.find(isUnder);
   if (collection) {
     if (!currentSession(request, config)) return error('unauthorized', 401);
-    return handleAdminCollection(request, collection, method, route.slice(`${BASE_PATH}/${collection.name}`.length));
+    return handleAdminCollection(request, collection, method, subPath(collection.name));
+  }
+
+  const textCollection = TEXT_COLLECTIONS.find(isUnder);
+  if (textCollection) {
+    if (!currentSession(request, config)) return error('unauthorized', 401);
+    return handleAdminTextCollection(request, textCollection, method, subPath(textCollection.name));
   }
 
   switch (route) {
