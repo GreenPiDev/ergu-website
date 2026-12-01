@@ -6,6 +6,7 @@ import { getPageIntroDelay } from '../../animations/pageIntro';
 import { useHasFinePointer, useIsMobile, usePrefersReducedMotion } from '../../hooks/useDevice';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import { Lightbox } from '../ui/Lightbox/Lightbox';
+import { ListProgressBar } from '../ui/ListProgressBar/ListProgressBar';
 import { RollArrow, RollText } from '../ui/RollText/RollText';
 import { type Certificate, localizedText } from './certificatesApi';
 import styles from './CertificateTrack.module.css';
@@ -58,8 +59,6 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
   const trackRef = useRef<HTMLOListElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
-  const listFillRef = useRef<HTMLSpanElement>(null);
-  const listFillLabelRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -82,22 +81,6 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
   const showProgress = (progress: number) => {
     gsap.set(progressRef.current, { scaleX: progress });
     setCurrentIndex(Math.round(progress * lastIndex));
-  };
-
-  // Listede dolgu soldan kayarak gelir; üstündeki beyaz yazı ters yöne aynı miktarda kayıp yerinde kalır.
-  // Bakılan belge, ilk satırın ortasından son satırın ortasına kaydırmayla birlikte inen çizgideki satırdır: ekranın
-  // orta kısmındadır, sayfanın başında ilk, sonunda son belgeyi gösterir.
-  const showListProgress = (progress: number) => {
-    gsap.set(listFillRef.current, { x: 0, xPercent: (progress - 1) * 100 });
-    gsap.set(listFillLabelRef.current, { x: 0, xPercent: (1 - progress) * 100 });
-
-    const cards = Array.from(trackRef.current?.querySelectorAll<HTMLElement>('[data-card]') ?? []);
-    const center = (card: HTMLElement) => card.offsetTop + card.offsetHeight / 2;
-    const first = cards[0];
-    const last = cards[cards.length - 1];
-    if (!first || !last) return;
-    const line = center(first) + (center(last) - center(first)) * progress;
-    setCurrentIndex(Math.max(0, cards.findLastIndex((card) => card.offsetTop <= line)));
   };
 
   // Trackpad'in yatay hareketi de sayfayı kaydırsın. Lenis sağlayıcıda bu bileşenden sonra kurulduğu için bir kare
@@ -266,42 +249,6 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
     { scope: sectionRef, dependencies: [isPinned, items.length, i18n.language], revertOnUpdate: true },
   );
 
-  // Listede ilerleme sayfanın en üstünden listenin sonu ekrana gelene kadar dolar. Liste ekrandan çıkarken veya zaten
-  // ekrana sığıyorsa gösterge gizlenir.
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-      const footer = footerRef.current;
-      if (!isMobile || !section || !footer) return;
-
-      const hide = (isHidden: boolean) => footer.toggleAttribute('data-hidden', isHidden);
-      showListProgress(0);
-      ScrollTrigger.create({
-        trigger: section,
-        start: 0,
-        end: 'bottom bottom',
-        onUpdate: (self) => showListProgress(self.progress),
-        onRefresh: (self) => {
-          showListProgress(self.progress);
-          footer.toggleAttribute('data-static', self.end <= self.start);
-        },
-      });
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'bottom 60%',
-        end: 'max',
-        onToggle: (self) => hide(self.isActive),
-        onRefresh: (self) => hide(self.isActive),
-      });
-
-      return () => {
-        footer.removeAttribute('data-hidden');
-        footer.removeAttribute('data-static');
-      };
-    },
-    { scope: sectionRef, dependencies: [isMobile, items.length, i18n.language], revertOnUpdate: true },
-  );
-
   // Kartlar perde kalkarken sırayla gelir: şeritte sağdan, listede alttan.
   useGSAP(
     () => {
@@ -348,13 +295,6 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
       <span className={styles.current}>{items[currentIndex]?.number}</span>
       <span className={styles.total}>/{numberFormat.format(items.length)}</span>
     </span>
-  );
-  // Listedeki şeritte aynı içerik iki katmandır: zeminde koyu, dolgunun üstünde beyaz.
-  const listLabel = (
-    <>
-      {counter}
-      <span className={styles.listName}>{shortName(items[currentIndex]?.name ?? '')}</span>
-    </>
   );
 
   return (
@@ -408,14 +348,12 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
       </ol>
 
       {isMobile ? (
-        <div ref={footerRef} className={styles.listBar} aria-hidden="true">
-          <span className={styles.listLabel}>{listLabel}</span>
-          <span ref={listFillRef} className={styles.listFill}>
-            <span ref={listFillLabelRef} className={styles.listLabel}>
-              {listLabel}
-            </span>
-          </span>
-        </div>
+        <ListProgressBar
+          itemSelector="[data-card]"
+          items={items.map(({ number, name }) => ({ number, label: shortName(name) }))}
+          total={numberFormat.format(items.length)}
+          refreshKey={i18n.language}
+        />
       ) : (
         <div ref={footerRef} className={styles.footer} aria-hidden="true">
           {counter}

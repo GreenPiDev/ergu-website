@@ -1,0 +1,82 @@
+/* Telefonda listenin altındaki sabit ilerleme şeridi (sertifikalar, projeler, referanslar). */
+.bar {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: var(--z-section-rail);
+  box-sizing: content-box;
+  block-size: var(--list-bar-height);
+  padding-block-end: env(safe-area-inset-bottom);
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-list-bar);
+  font-weight: var(--weight-heavy);
+  line-height: var(--list-bar-height);
+  background: var(--color-white);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    visibility var(--duration-base);
+}
+
+.bar[data-hidden],
+.bar[data-static] {
+  visibility: hidden;
+  transform: translateY(100%);
+}
+
+.label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  gap: var(--space-md);
+  justify-content: space-between;
+  block-size: var(--list-bar-height);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  color: var(--color-black);
+  background: var(--surface-line);
+}
+
+.counter {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  color: var(--surface-muted);
+}
+
+.name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dolgu ve içindeki beyaz yazı ters yönlere kayar, yazı yerinde kalıp soldan açılır. */
+.fill {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--list-bar-height);
+  overflow: hidden;
+  transform: translateX(-100%);
+}
+
+.fill .label {
+  color: var(--color-white);
+  background: var(--color-accent);
+  transform: translateX(100%);
+}
+
+.fill .total {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

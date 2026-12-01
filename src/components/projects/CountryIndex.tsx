@@ -2,7 +2,8 @@ import { type PointerEvent, type ReactNode, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGSAP } from '../../animations/gsap';
 import { revealBatchOnScroll } from '../../animations/reveal';
-import { usePrefersReducedMotion } from '../../hooks/useDevice';
+import { useIsMobile, usePrefersReducedMotion } from '../../hooks/useDevice';
+import { ListProgressBar } from '../ui/ListProgressBar/ListProgressBar';
 import { type CountryGroup, groupByCountry, type LocalizedText, pickText } from './countryList';
 import styles from './CountryIndex.module.css';
 
@@ -42,6 +43,7 @@ export function CountryIndex<T extends IndexItem>({
 }: CountryIndexProps<T>) {
   const { i18n } = useTranslation();
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
   const groups: CountryGroup<T>[] = useMemo(() => groupByCountry(items), [items]);
   const numberFormat = new Intl.NumberFormat(i18n.language);
@@ -60,6 +62,16 @@ export function CountryIndex<T extends IndexItem>({
     () => groups.map((_, index) => groups.slice(0, index).reduce((total, group) => total + group.items.length, 1)),
     [groups],
   );
+
+  // Telefondaki ilerleme şeridi: sağda bakılan satırın ülkesi. Ülke başlığı kaydırınca ekrandan çıktığı için
+  // nerede olunduğunu şerit gösterir. Sıra, sayfadaki satır sırasıdır.
+  const progressItems = groups.flatMap((group, groupIndex) => {
+    const country = pickText(group.country, i18n.language).toLocaleUpperCase(i18n.language);
+    return group.items.map((_, itemIndex) => ({
+      number: padNumber(groupStarts[groupIndex] + itemIndex),
+      label: country,
+    }));
+  });
 
   return (
     <section ref={sectionRef} className={styles.section} data-surface="light">
@@ -93,7 +105,7 @@ export function CountryIndex<T extends IndexItem>({
               </div>
               <ul className={styles.rows}>
                 {group.items.map((item, itemIndex) => (
-                  <li key={item.id} className={styles.row} data-reveal>
+                  <li key={item.id} className={styles.row} data-reveal data-index-row>
                     {renderRow(item, padNumber(groupStarts[groupIndex] + itemIndex))}
                   </li>
                 ))}
@@ -102,6 +114,15 @@ export function CountryIndex<T extends IndexItem>({
           );
         })}
       </ol>
+
+      {isMobile && (
+        <ListProgressBar
+          itemSelector="[data-index-row]"
+          items={progressItems}
+          total={padNumber(items.length)}
+          refreshKey={i18n.language}
+        />
+      )}
     </section>
   );
 }

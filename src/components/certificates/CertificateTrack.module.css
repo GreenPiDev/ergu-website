@@ -261,7 +261,7 @@
   display: block;
   min-block-size: calc(100svh - var(--page-hero-block-size));
   /* Alttaki sabit şerit son satırın üstünü kapatmasın. */
-  padding-block: 0 calc(var(--certificate-list-bar-height) + env(safe-area-inset-bottom));
+  padding-block: 0 calc(var(--list-bar-height) + env(safe-area-inset-bottom));
 }
 
 .section[data-mode='list'] .track {
@@ -315,78 +315,8 @@
   align-self: flex-start;
 }
 
-/*
- * Listede ekranın altında sabit duran şerit: solda sayaç, sağda bakılan belgenin kısaltması. Vurgu rengi sol kenardan
- * dolar, geçtiği yerde yazılar beyaz olur.
- */
-.listBar {
-  position: fixed;
-  inset-block-end: 0;
-  inset-inline: 0;
-  z-index: var(--z-section-rail);
-  box-sizing: content-box;
-  block-size: var(--certificate-list-bar-height);
-  padding-block-end: env(safe-area-inset-bottom);
-  font-family: var(--font-transition);
-  font-stretch: var(--stretch-transition);
-  font-size: var(--text-certificate-number);
-  font-weight: var(--weight-heavy);
-  line-height: var(--certificate-list-bar-height);
-  background: var(--color-white);
-  transition:
-    transform var(--duration-base) var(--ease-out),
-    visibility var(--duration-base);
-}
-
-.listBar[data-hidden],
-.listBar[data-static] {
-  visibility: hidden;
-  transform: translateY(100%);
-}
-
-.listLabel {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  display: flex;
-  gap: var(--space-md);
-  justify-content: space-between;
-  block-size: var(--certificate-list-bar-height);
-  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
-  color: var(--color-black);
-  background: var(--surface-line);
-}
-
-.listName {
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Dolgu ve içindeki beyaz yazı ters yönlere kayar (CertificateTrack), yazı yerinde kalıp soldan açılır. */
-.listFill {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  block-size: var(--certificate-list-bar-height);
-  overflow: hidden;
-  transform: translateX(-100%);
-}
-
-.listFill .listLabel {
-  color: var(--color-white);
-  background: var(--color-accent);
-  transform: translateX(100%);
-}
-
-.listFill .total {
-  color: inherit;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .line,
-  .listBar {
+  .line {
     transition: none;
   }
 }
