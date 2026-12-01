@@ -150,32 +150,34 @@ export function MobileMenu({ id, isOpen, onNavigate, onCoverChange }: MobileMenu
 
   return (
     <div id={id} ref={rootRef} className={styles.menu} data-surface="light" data-tone="white" data-lenis-prevent>
-      <nav aria-label={t('nav.label')}>
-        <NavList nodes={HEADER_NAV} level={0} onNavigate={onNavigate} />
-      </nav>
+      <div className={styles.scroller}>
+        <nav aria-label={t('nav.label')}>
+          <NavList nodes={HEADER_NAV} level={0} onNavigate={onNavigate} />
+        </nav>
 
-      <div className={styles.footer}>
-        <address className={styles.contact}>
+        <div className={styles.footer}>
+          <address className={styles.contact}>
+            <div className={styles.item}>
+              <div className={styles.reveal} data-menu-reveal>
+                <a className={styles.contactLink} href={toEmailHref(COMPANY.emails[0])}>
+                  <ContactCardIcon kind="email" className={styles.contactIcon} weight="bold" />
+                  {COMPANY.emails[0]}
+                </a>
+              </div>
+            </div>
+            <div className={styles.item}>
+              <div className={styles.reveal} data-menu-reveal>
+                <a className={styles.contactLink} href={toPhoneHref(COMPANY.phones[0])}>
+                  <ContactCardIcon kind="phone" className={styles.contactIcon} weight="bold" />
+                  {COMPANY.phones[0]}
+                </a>
+              </div>
+            </div>
+          </address>
           <div className={styles.item}>
             <div className={styles.reveal} data-menu-reveal>
-              <a className={styles.contactLink} href={toEmailHref(COMPANY.emails[0])}>
-                <ContactCardIcon kind="email" className={styles.contactIcon} weight="bold" />
-                {COMPANY.emails[0]}
-              </a>
+              <LanguageSwitch />
             </div>
-          </div>
-          <div className={styles.item}>
-            <div className={styles.reveal} data-menu-reveal>
-              <a className={styles.contactLink} href={toPhoneHref(COMPANY.phones[0])}>
-                <ContactCardIcon kind="phone" className={styles.contactIcon} weight="bold" />
-                {COMPANY.phones[0]}
-              </a>
-            </div>
-          </div>
-        </address>
-        <div className={styles.item}>
-          <div className={styles.reveal} data-menu-reveal>
-            <LanguageSwitch />
           </div>
         </div>
       </div>
