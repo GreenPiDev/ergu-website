@@ -17,15 +17,21 @@ export interface CylinderLayout {
    * görüneceği en küçük açı. Açı büyüdükçe silindirin burnu kalkar ve öndeki panel küçülür.
    */
   minPitch: number;
+  /**
+   * Arkadaki halkanın üst kenarı ile öndeki panelin alt kenarı arasındaki boşluk, arka panel yüksekliği cinsinden.
+   * Eksi değerde halka öndeki panellerin arkasına girer: silindir izleyiciye doğru yatar, arkadaki paneller ekranda
+   * daha az yer kaplar, öndeki panel büyür.
+   */
+  backGap: number;
   /** Dikey görüş açısı (derece). Küçüldükçe perspektif yumuşar. */
   fov: number;
 }
 
 export const LAYOUTS: Record<Device, CylinderLayout> = {
-  desktop: { slots: 22, panelAspect: 3 / 2, frontWidth: 0.38, maxSpan: 0.9, minPitch: 6, fov: 32 },
-  tabletLandscape: { slots: 20, panelAspect: 3 / 2, frontWidth: 0.44, maxSpan: 0.9, minPitch: 6, fov: 32 },
-  tabletPortrait: { slots: 18, panelAspect: 4 / 5, frontWidth: 0.52, maxSpan: 0.9, minPitch: 6, fov: 34 },
-  mobile: { slots: 16, panelAspect: 4 / 5, frontWidth: 0.64, maxSpan: 0.92, minPitch: 6, fov: 36 },
+  desktop: { slots: 22, panelAspect: 3 / 2, frontWidth: 0.38, maxSpan: 0.9, minPitch: 6, backGap: 0.12, fov: 32 },
+  tabletLandscape: { slots: 20, panelAspect: 3 / 2, frontWidth: 0.44, maxSpan: 0.9, minPitch: 6, backGap: 0.12, fov: 32 },
+  tabletPortrait: { slots: 18, panelAspect: 4 / 5, frontWidth: 0.52, maxSpan: 0.9, minPitch: 6, backGap: 0.12, fov: 34 },
+  mobile: { slots: 16, panelAspect: 4 / 5, frontWidth: 0.74, maxSpan: 0.92, minPitch: 6, backGap: -0.4, fov: 36 },
 };
 
 export const RADIUS = 10;
@@ -33,8 +39,6 @@ export const RADIUS = 10;
 const PANEL_FILL = 0.88;
 // Silindir tuvalde ortalanmaz, üste yaslanır: öndeki panelin üst kenarı bu NDC yüksekliğinde durur (1 = tuvalin üstü).
 const TOP_EDGE = 0.97;
-// Arkadaki halkanın üst kenarı ile öndeki panelin alt kenarı arasında, arka panel yüksekliğinin bu kadarı boşluk kalır.
-const BACK_GAP = 0.12;
 // Arkadaki halkayı göstermek için açı en fazla bu kadar (derece) büyür.
 const MAX_PITCH = 40;
 
@@ -134,11 +138,11 @@ export function fitCamera(camera: THREE.PerspectiveCamera, layout: CylinderLayou
   };
 
   let low = THREE.MathUtils.degToRad(layout.minPitch);
-  if (fitAt(low).backClearance >= BACK_GAP) return;
+  if (fitAt(low).backClearance >= layout.backGap) return;
   let high = THREE.MathUtils.degToRad(MAX_PITCH);
   for (let i = 0; i < 16; i += 1) {
     const pitch = (low + high) / 2;
-    if (fitAt(pitch).backClearance >= BACK_GAP) high = pitch;
+    if (fitAt(pitch).backClearance >= layout.backGap) high = pitch;
     else low = pitch;
   }
   fitAt(high);

@@ -62,7 +62,7 @@ const READY_TIMEOUT = 4;
 
 /*
  * Panel, parlak fotoğraf baskısı gibi görünür: ince koyu kenar çizgisi açık zeminden ayırır, kenarlara doğru hafif iç
- * gölge derinlik verir, silindir döndükçe panellerin üzerinden ince bir ışık bandı geçer.
+ * gölge derinlik verir.
  */
 // Kenar çizgisinin kalınlığı (CSS pikseli) ve opaklığı.
 const FRAME_WIDTH = 1;
@@ -70,17 +70,12 @@ const FRAME_OPACITY = 0.55;
 // İç gölge: kenarda rengin bu kadarı kararır, panelin kısa kenarının bu oranı boyunca açılır.
 const VIGNETTE_STRENGTH = 0.14;
 const VIGNETTE_SIZE = 0.16;
-// Işık bandı: silindirin hangi açısında (radyan, eksi = sol) en parlak olduğu, darlığı ve parlaklığı.
-const SHEEN_ANGLE = -0.12;
-const SHEEN_SHARPNESS = 140;
-const SHEEN_STRENGTH = 0.1;
 
 const vertexShader = /* glsl */ `
   uniform float uTheta;
   uniform float uRadius;
   varying vec2 vUv;
   varying float vFacing;
-  varying float vAngle;
 
   void main() {
     // Düz panel silindir yüzeyine sarılır: x yay uzunluğudur.
@@ -88,7 +83,6 @@ const vertexShader = /* glsl */ `
     vec3 curved = vec3(sin(angle) * uRadius, position.y, cos(angle) * uRadius);
     vUv = uv;
     vFacing = cos(angle);
-    vAngle = angle;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(curved, 1.0);
   }
 `;
@@ -107,12 +101,8 @@ const fragmentShader = /* glsl */ `
   uniform float uPanelAspect;
   uniform float uVignetteStrength;
   uniform float uVignetteSize;
-  uniform float uSheenAngle;
-  uniform float uSheenSharpness;
-  uniform float uSheenStrength;
   varying vec2 vUv;
   varying float vFacing;
-  varying float vAngle;
 
   void main() {
     vec2 uv = vUv;
@@ -129,10 +119,6 @@ const fragmentShader = /* glsl */ `
     vec2 edgeShort = vec2(edge.x * max(uPanelAspect, 1.0), edge.y * max(1.0 / uPanelAspect, 1.0));
     vec2 fade = smoothstep(vec2(0.0), vec2(uVignetteSize), edgeShort);
     color *= 1.0 - uVignetteStrength * (1.0 - fade.x * fade.y);
-
-    // Işık bandı, panelin silindirdeki açısına bağlıdır: döndükçe panelin üzerinden kayar.
-    float sheen = pow(max(cos(vAngle - uSheenAngle), 0.0), uSheenSharpness);
-    color += sheen * uSheenStrength * uReveal;
 
     // Kenar çizgisi ekran pikseliyle ölçülür, uzaklık ve kavis ne olursa olsun aynı incelikte kalır.
     vec2 edgePx = edge / max(fwidth(vUv), vec2(1e-6));
@@ -200,9 +186,6 @@ class CylinderScene {
           uPanelAspect: { value: layout.panelAspect },
           uVignetteStrength: { value: VIGNETTE_STRENGTH },
           uVignetteSize: { value: VIGNETTE_SIZE },
-          uSheenAngle: { value: SHEEN_ANGLE },
-          uSheenSharpness: { value: SHEEN_SHARPNESS },
-          uSheenStrength: { value: SHEEN_STRENGTH },
         },
       });
       const mesh = new THREE.Mesh(this.geometry, material);
