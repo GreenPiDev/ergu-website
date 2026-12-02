@@ -14,6 +14,7 @@ const KNOWN_CODES = [
   'not_configured',
   'unauthorized',
   'storage_not_configured',
+  'stats_not_configured',
   'upload_incomplete',
   'not_found',
   'conflict',

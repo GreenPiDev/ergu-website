@@ -6,6 +6,7 @@ import {
   ADMIN_GALLERY_PATH,
   ADMIN_PROJECTS_PATH,
   ADMIN_REFERENCES_PATH,
+  ADMIN_STATS_PATH,
 } from './content/adminNavigation';
 import {
   CATALOG_PATH,
@@ -64,9 +65,15 @@ async function loadAdminReferencesPage() {
   return { Component: AdminReferencesPage };
 }
 
+async function loadAdminStatsPage() {
+  const { AdminStatsPage } = await import('./pages/admin/AdminStatsPage');
+  return { Component: AdminStatsPage };
+}
+
 // Panelin sayfaları (`/admin-panel/...`). Menüsü `src/content/adminNavigation.ts` içindedir.
 const adminRoutes: RouteObject[] = [
   { index: true, lazy: loadAdminOverviewPage },
+  { path: ADMIN_STATS_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminStatsPage },
   { path: ADMIN_GALLERY_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminGalleryPage },
   { path: ADMIN_CERTIFICATES_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminCertificatesPage },
   { path: ADMIN_PROJECTS_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminProjectsPage },

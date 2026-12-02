@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
+import { useSiteStats } from '../../analytics/useSiteStats';
 import { HOME_PATH, MAIN_CONTENT_ID } from '../../content/navigation';
 import { getLocaleFromPathname, stripLocale } from '../../i18n/locale';
 import { SmoothScrollProvider } from '../../providers/SmoothScrollProvider';
@@ -15,6 +16,8 @@ export function RootLayout() {
   const { pathname } = useLocation();
   const locale = getLocaleFromPathname(pathname);
   const isHome = stripLocale(pathname) === HOME_PATH;
+
+  useSiteStats(stripLocale(pathname), locale);
 
   // Dilin tek doğruluk kaynağı URL'dir.
   useLayoutEffect(() => {

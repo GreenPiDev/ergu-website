@@ -1,7 +1,8 @@
 import '../i18n/catalog';
-import { type CSSProperties, useCallback, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
+import { sendStat } from '../analytics/stats';
 import { gsap, MOTION, useGSAP } from '../animations/gsap';
 import { getPageIntroDelay } from '../animations/pageIntro';
 import { usePageRevealHold } from '../animations/pageReveal';
@@ -55,6 +56,12 @@ export function CatalogPage() {
   usePageRevealHold(settledCovers.size >= CATALOGS.length, COVER_HOLD_MS);
 
   const reader = readReaderState(params, i18n.language);
+
+  // Okuyucuda hangi katalog açıldıysa sayılır; dil veya sayfa değişimi yeniden saymaz.
+  const openedSlug = reader?.catalog.slug;
+  useEffect(() => {
+    if (openedSlug) sendStat({ type: 'catalog', id: openedSlug });
+  }, [openedSlug]);
 
   const settleCover = useCallback((id: CatalogId) => {
     setSettledCovers((current) => (current.has(id) ? current : new Set(current).add(id)));

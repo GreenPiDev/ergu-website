@@ -1,3 +1,4 @@
+import { ChartBarIcon } from '@phosphor-icons/react/dist/csr/ChartBar';
 import { ImagesIcon } from '@phosphor-icons/react/dist/csr/Images';
 import { ArrowSquareOutIcon } from '@phosphor-icons/react/dist/csr/ArrowSquareOut';
 import { BuildingsIcon } from '@phosphor-icons/react/dist/csr/Buildings';
@@ -16,6 +17,7 @@ import styles from './AdminShell.module.css';
 
 const NAV_ICONS: Record<AdminNavItem['id'], Icon> = {
   overview: SquaresFourIcon,
+  statistics: ChartBarIcon,
   gallery: ImagesIcon,
   certificates: CertificateIcon,
   projects: BuildingsIcon,

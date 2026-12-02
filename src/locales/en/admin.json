@@ -26,6 +26,7 @@
   "nav": {
     "label": "Panel menu",
     "overview": "Overview",
+    "statistics": "Statistics",
     "gallery": "Photo Gallery",
     "certificates": "Certificates",
     "projects": "Projects",
@@ -346,6 +347,52 @@
       "uploadIncomplete": "The upload could not be completed. Please try again.",
       "notFound": "Reference not found; it may have been deleted in another session.",
       "unknown": "The action could not be completed. Check your connection and try again."
+    }
+  },
+  "stats": {
+    "eyebrow": "Visitors",
+    "title": "Statistics",
+    "lead": "Page views, contact clicks and catalog interest on the site. Only totals are kept; no personal data, IP addresses or cookies are used.",
+    "rangeLabel": "Period",
+    "range": "Last {{days}} days",
+    "loading": "Loading statistics…",
+    "retry": "Try again",
+    "note": "Numbers show an approximate trend: unique visitors are not measured and your own visits are counted too.",
+    "empty": "No records in this period.",
+    "totals": {
+      "views": "Page views",
+      "contacts": "Contact clicks",
+      "downloads": "Catalog downloads"
+    },
+    "daily": "Daily views",
+    "dailyDay": "{{date}}: {{value}}",
+    "table": "Show daily numbers as a table",
+    "date": "Date",
+    "sections": {
+      "pages": "Pages",
+      "locales": "Language",
+      "contacts": "Contact clicks",
+      "catalogs": "Catalogs opened",
+      "downloads": "Catalogs downloaded"
+    },
+    "groups": {
+      "traffic": "Visits",
+      "interest": "Contact and catalogs"
+    },
+    "channels": {
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "languages": {
+      "tr": "Turkish",
+      "en": "English"
+    },
+    "showAll": "Show all ({{total}})",
+    "showLess": "Show less",
+    "errors": {
+      "statsNotConfigured": "The statistics database has not been configured yet. Contact the site administrator.",
+      "sessionExpired": "Your session has expired. Reload the page and sign in again.",
+      "unknown": "Statistics could not be loaded. Check your connection and try again."
     }
   }
 }

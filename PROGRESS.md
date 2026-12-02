@@ -253,6 +253,14 @@
 - **Mevcut içeriğin aktarımı:** `scripts/seed-projects.mjs` eski sitedeki 25 projeyi (12 ülke) ve 24 referansı `scripts/seed-data/projects-and-references.json`'dan R2'ye yazar; görselleri eski siteden indirip WebP'ye çevirir (`cwebp`). Varsayılan deneme modudur, `--write` ile yazar; depoda liste varsa durur. Deneme çalıştırıldı, **canlı bucket'a yazılmadı**. Metinlerde bariz yazım hataları düzeltildi (Iraq → Irak, Müdürlügü, Traformatör, Balknabat, Epidemyolojik); başlıkta yalnız ülke adı olan proje ("Ukrayna") kapsamından "Transformatör Projesi" adını aldı.
 - Tarayıcıda ve gerçek bucket'ta test edilmedi.
 
+### Site istatistikleri (2026-12-02)
+
+- **Ne sayılır:** yalnızca toplam sayılar; kişisel veri, IP veya çerez yoktur. Sayfa görüntülenmesi (dil önekisiz yol + dil), iletişim tıklaması (`tel:` / `mailto:`, kanal bazında), açılan katalog (okuyucu açılınca, `?catalog=` kimliği) ve indirilen PDF (`/catalogs/*.pdf`). Panel (`/admin-panel`) sayılmaz, bot ve otomasyon tarayıcıları sayılmaz. Lightbox ve galeri açılmaları bilerek sayılmaz.
+- **Depolama:** Upstash Redis (REST API, paket yok), gün başına bir hash: `<önek>stats:day:<YYYY-MM-DD>`, 400 gün sonra kendiliğinden silinir. Veritabanı Çapa LPS sitesiyle paylaşılır, veriler `STATS_PREFIX` ile ayrılır: **yayında `ergu`, yerelde `ergu-dev`**. Ayar yoksa site sayaçsız çalışır, panel "veritabanı yapılandırılmadı" der.
+- **Kod:** olay tipleri ve sayfa listesi `shared/stats.ts` (yeni sayfa `STATS_PAGES`'e eklenir; eklenmezse sayılmaz, geliştirmede konsola uyarı yazılır), sunucu `server/stats/` (`collect`, `report`, `store`) ve `api/stats.ts`, tarayıcı `src/analytics/`, panel `src/pages/admin/AdminStatsPage.tsx` (`/admin-panel/statistics`, 7/30/90 gün).
+- Sahte Redis ile sunucu akışı sınandı (kayıt, doğrulama, `Origin` ve bot kuralları, rapor); gerçek Redis'te ve tarayıcıda denenmedi.
+- **Yayın öncesi:** Vercel'e `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `STATS_PREFIX=ergu` ve yerel `.env.local`'e `STATS_PREFIX=ergu-dev` girilmeli. KVKK/aydınlatma metni yapılınca anonim sayaç cümlesi eklenmeli (firma onayı).
+
 ## Sıradaki Teknik İşler
 
 - Rota bazlı code splitting.

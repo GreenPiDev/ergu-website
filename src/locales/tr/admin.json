@@ -26,6 +26,7 @@
   "nav": {
     "label": "Panel menüsü",
     "overview": "Genel bakış",
+    "statistics": "İstatistikler",
     "gallery": "Fotoğraf Galerisi",
     "certificates": "Sertifikalar",
     "projects": "Projeler",
@@ -346,6 +347,52 @@
       "uploadIncomplete": "Yükleme tamamlanamadı. Lütfen tekrar deneyin.",
       "notFound": "Referans bulunamadı, başka bir oturumda silinmiş olabilir.",
       "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    }
+  },
+  "stats": {
+    "eyebrow": "Ziyaretçiler",
+    "title": "İstatistikler",
+    "lead": "Sitenin sayfa görüntülenmesi, iletişim tıklaması ve katalog ilgisi. Yalnızca toplam sayılar tutulur; kişisel veri, IP adresi veya çerez kullanılmaz.",
+    "rangeLabel": "Dönem",
+    "range": "Son {{days}} gün",
+    "loading": "İstatistikler yükleniyor…",
+    "retry": "Tekrar dene",
+    "note": "Sayılar yaklaşık eğilim gösterir: tekil ziyaretçi ölçülmez, kendi ziyaretleriniz de sayılır.",
+    "empty": "Bu dönemde kayıt yok.",
+    "totals": {
+      "views": "Sayfa görüntülenmesi",
+      "contacts": "İletişim tıklaması",
+      "downloads": "Katalog indirme"
+    },
+    "daily": "Günlük görüntülenme",
+    "dailyDay": "{{date}}: {{value}}",
+    "table": "Günlük sayıları tablo olarak göster",
+    "date": "Tarih",
+    "sections": {
+      "pages": "Sayfalar",
+      "locales": "Dil",
+      "contacts": "İletişim tıklamaları",
+      "catalogs": "Açılan kataloglar",
+      "downloads": "İndirilen kataloglar"
+    },
+    "groups": {
+      "traffic": "Ziyaretler",
+      "interest": "İletişim ve katalog"
+    },
+    "channels": {
+      "phone": "Telefon",
+      "email": "E-posta"
+    },
+    "languages": {
+      "tr": "Türkçe",
+      "en": "İngilizce"
+    },
+    "showAll": "Tümünü göster ({{total}})",
+    "showLess": "Daha az göster",
+    "errors": {
+      "statsNotConfigured": "İstatistik veritabanı henüz yapılandırılmadı. Site yöneticisiyle iletişime geçin.",
+      "sessionExpired": "Oturumunuzun süresi doldu. Sayfayı yenileyip yeniden giriş yapın.",
+      "unknown": "İstatistikler alınamadı. Bağlantınızı kontrol edip tekrar deneyin."
     }
   }
 }

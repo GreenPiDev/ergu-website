@@ -20,9 +20,11 @@ export const ADMIN_GALLERY_PATH = `${ADMIN_BASE_PATH}/gallery`;
 export const ADMIN_CERTIFICATES_PATH = `${ADMIN_BASE_PATH}/certificates`;
 export const ADMIN_PROJECTS_PATH = `${ADMIN_BASE_PATH}/projects`;
 export const ADMIN_REFERENCES_PATH = `${ADMIN_BASE_PATH}/references`;
+export const ADMIN_STATS_PATH = `${ADMIN_BASE_PATH}/statistics`;
 
 export const ADMIN_NAV: AdminNavItem[] = [
   { id: 'overview', labelKey: 'nav.overview', path: ADMIN_BASE_PATH },
+  { id: 'statistics', labelKey: 'nav.statistics', path: ADMIN_STATS_PATH },
   { id: 'gallery', labelKey: 'nav.gallery', path: ADMIN_GALLERY_PATH },
   { id: 'certificates', labelKey: 'nav.certificates', path: ADMIN_CERTIFICATES_PATH },
   { id: 'projects', labelKey: 'nav.projects', path: ADMIN_PROJECTS_PATH },

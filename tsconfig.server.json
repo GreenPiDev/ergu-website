@@ -17,6 +17,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["api", "server"],
+  "include": ["api", "server", "shared"],
   "exclude": ["server/vite-api.ts"]
 }

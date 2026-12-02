@@ -1,6 +1,7 @@
 import { handleAdminRequest } from './admin/handler.js';
 import { apiError } from './http.js';
 import { findFileCollection, findListCollection, handleImageFile, handlePublicList } from './imageCollection.js';
+import { handleStatsCollect } from './stats/collect.js';
 import { findTextListCollection, handlePublicTextList } from './textCollection.js';
 
 /**
@@ -13,6 +14,7 @@ export const API_PREFIXES = [
   '/api/certificates',
   '/api/projects',
   '/api/references',
+  '/api/stats',
 ] as const;
 
 export async function handleApiRequest(request: Request): Promise<Response> {
@@ -24,6 +26,7 @@ export async function handleApiRequest(request: Request): Promise<Response> {
     if (textListCollection) return await handlePublicTextList(request, textListCollection);
     const fileCollection = findFileCollection(pathname);
     if (fileCollection) return await handleImageFile(request, fileCollection, pathname);
+    if (pathname === '/api/stats') return await handleStatsCollect(request);
     if (pathname === '/api/admin' || pathname.startsWith('/api/admin/')) return await handleAdminRequest(request);
     return apiError('not_found', 404);
   } catch (cause) {

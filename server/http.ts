@@ -11,6 +11,7 @@ export type ApiErrorCode =
   | 'method_not_allowed'
   | 'not_configured'
   | 'storage_not_configured'
+  | 'stats_not_configured'
   | 'upload_incomplete'
   | 'conflict'
   | 'server_error';
@@ -27,6 +28,21 @@ export function apiError(code: ApiErrorCode, status: number, headers: Record<str
 
 export function methodNotAllowed(allowed: string[]): Response {
   return apiError('method_not_allowed', 405, { Allow: allowed.join(', ') });
+}
+
+/**
+ * Tarayıcı `Origin` başlığını gönderirse isteğin geldiği adresle aynı olmalıdır; başka siteden gelen istekler
+ * reddedilir.
+ */
+export function isSameOrigin(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
 }
 
 /** JSON gövdesini okur. Gövde JSON değilse veya çözülemezse `undefined` döner. */
