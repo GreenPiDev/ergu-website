@@ -103,6 +103,9 @@
       "phone": "Enter a valid phone number or leave the field empty.",
       "message": "Your message must be at least 10 characters.",
       "consent": "Your consent is required to continue."
+    },
+    "prefill": {
+      "product": "I would like to request a quote for {{product}}."
     }
   },
   "map": {

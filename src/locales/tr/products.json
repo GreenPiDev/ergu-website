@@ -7,6 +7,11 @@
   },
   "subProducts": "Çeşitler",
   "nextProduct": "Sonraki Ürün",
+  "contactCta": {
+    "heading": "Bu ürün için teklif alın",
+    "text": "İhtiyacınızı ve projenizin ayrıntılarını paylaşın, ekibimiz size dönsün.",
+    "action": "İletişime geçin"
+  },
   "items": {
     "instrumentTransformers": {
       "intro": [

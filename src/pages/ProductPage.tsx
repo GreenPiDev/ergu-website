@@ -5,9 +5,10 @@ import { Link, Navigate, useLocation } from 'react-router';
 import { gsap, useGSAP } from '../animations/gsap';
 import { revealBatchOnScroll, revealUpOnScroll, revealWordsOnScroll } from '../animations/reveal';
 import { PageHero } from '../components/layout/PageHero/PageHero';
+import { RollArrow, RollText } from '../components/ui/RollText/RollText';
 import { useProductsText } from '../components/products/useProductsText';
 import { usePrefersReducedMotion } from '../hooks/useDevice';
-import { PRODUCTS_PATH } from '../content/navigation';
+import { CONTACT_PATH, PRODUCTS_PATH } from '../content/navigation';
 import { getNextProduct, getProductImage, getProductPage } from '../content/products';
 import { getLocaleFromPathname, localizePath, stripLocale } from '../i18n/locale';
 import styles from './ProductPage.module.css';
@@ -17,7 +18,7 @@ const IMAGE_SIZES = '(max-width: 63.99rem) 100vw, 40vw';
 
 /**
  * Ürün sayfası. Bölümler sırayla: tanıtım ve görsel, varsa çeşitler (Alçak Gerilim Dağıtım Panoları), koyu zeminde
- * öne çıkanlar, sık sorulan sorular ve menüdeki bir sonraki ürüne geçiş. Art arda gelen açık bölümler beyaz ve kâğıt
+ * öne çıkanlar, sık sorulan sorular, koyu zeminde iletişime yönlendirme ve menüdeki bir sonraki ürüne geçiş. Art arda gelen açık bölümler beyaz ve kâğıt
  * tonuyla ayrışır.
  */
 export function ProductPage() {
@@ -45,6 +46,8 @@ export function ProductPage() {
   const { intro, highlights, faq } = products.items[page.id];
   const image = getProductImage(page.id);
   const next = getNextProduct(page.id);
+  // İletişim formu bu parametrelerle konuyu "Teklif talebi" seçili, mesajı ürün adıyla dolu açar.
+  const contactHref = `${localizePath(CONTACT_PATH, locale)}?${new URLSearchParams({ topic: 'quote', product: page.id })}`;
 
   return (
     <>
@@ -141,6 +144,23 @@ export function ProductPage() {
                 </div>
               </details>
             ))}
+          </div>
+        </section>
+
+        <section className={styles.contact} data-surface="dark">
+          <div className={styles.contactText}>
+            <h2 className={styles.sectionHeading} data-reveal-words>
+              {products.contactCta.heading}
+            </h2>
+            <p className={styles.text} data-reveal>
+              {products.contactCta.text}
+            </p>
+          </div>
+          <div data-reveal>
+            <Link className={styles.contactLink} to={contactHref}>
+              <RollText text={products.contactCta.action.toLocaleUpperCase(i18n.language)} />
+              <RollArrow />
+            </Link>
           </div>
         </section>
 

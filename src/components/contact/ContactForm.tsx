@@ -2,7 +2,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { type ReactNode, useState } from 'react';
 import { type DefaultValues, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
 import { z } from 'zod';
+import { getProductLink } from '../../content/products';
 import { GenericCheckbox } from '../ui/GenericCheckbox/GenericCheckbox';
 import { RollArrow, RollText } from '../ui/RollText/RollText';
 import styles from './ContactForm.module.css';
@@ -38,6 +40,10 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured';
 
 // Konu ve onay boş başlar, seçilmeden gönderilemez.
 const DEFAULT_VALUES: DefaultValues<ContactInput> = { name: '', company: '', email: '', phone: '', message: '', website: '' };
+
+function isTopic(value: string | null): value is (typeof TOPICS)[number] {
+  return TOPICS.some((topic) => topic === value);
+}
 
 type FieldProps = {
   id: string;
@@ -80,7 +86,19 @@ function Field({ id, number, label, isOptional = false, error, aside, className 
 
 export function ContactForm() {
   const { t, i18n } = useTranslation('contact');
+  const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<SendStatus>('idle');
+  // Ürün sayfasından gelindiyse (`?topic=quote&product=busbar`) konu seçili, mesaj ürün adıyla dolu açılır.
+  // Geçersiz parametreler yok sayılır. Değerler yalnızca ilk açılışta okunur.
+  const [initialValues] = useState<DefaultValues<ContactInput>>(() => {
+    const topic = searchParams.get('topic');
+    const product = getProductLink(searchParams.get('product') ?? '');
+    return {
+      ...DEFAULT_VALUES,
+      ...(isTopic(topic) && { topic }),
+      ...(product && { message: t('form.prefill.product', { product: t(product.labelKey, { ns: 'common' }) }) }),
+    };
+  });
   const {
     register,
     handleSubmit,
@@ -89,14 +107,14 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<ContactInput, unknown, ContactOutput>({
     resolver: zodResolver(contactSchema),
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: initialValues,
   });
   const messageLength = useWatch({ control, name: 'message' })?.length ?? 0;
 
   const onSubmit = async ({ consent: _consent, website, ...values }: ContactOutput) => {
     // Bot doldurduysa gönderilmiş gibi davranılır, hiçbir yere iletilmez.
     if (website) {
-      reset();
+      reset(DEFAULT_VALUES);
       setStatus('sent');
       return;
     }
@@ -104,7 +122,8 @@ export function ContactForm() {
     setStatus('sending');
     try {
       await submitContact({ ...values, language: i18n.language });
-      reset();
+      // Gönderimden sonra ön doldurma geri gelmesin, form boşalır.
+      reset(DEFAULT_VALUES);
       setStatus('sent');
     } catch (error) {
       setStatus(error instanceof ContactNotConfiguredError ? 'unconfigured' : 'error');

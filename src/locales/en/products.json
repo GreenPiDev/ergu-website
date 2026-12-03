@@ -7,6 +7,11 @@
   },
   "subProducts": "Types",
   "nextProduct": "Next Product",
+  "contactCta": {
+    "heading": "Request a quote for this product",
+    "text": "Share your requirements and project details, and our team will get back to you.",
+    "action": "Get in touch"
+  },
   "items": {
     "instrumentTransformers": {
       "intro": [

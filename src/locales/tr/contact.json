@@ -103,6 +103,9 @@
       "phone": "Geçerli bir telefon numarası yazın ya da alanı boş bırakın.",
       "message": "Mesajınız en az 10 karakter olmalı.",
       "consent": "Devam etmek için onay vermeniz gerekiyor."
+    },
+    "prefill": {
+      "product": "{{product}} hakkında teklif almak istiyorum."
     }
   },
   "map": {

@@ -122,3 +122,8 @@ export function getNextProduct(id: ProductId): ProductLink {
   const index = PRODUCT_SEQUENCE.findIndex((item) => item.id === id);
   return PRODUCT_SEQUENCE[(index + 1) % PRODUCT_SEQUENCE.length];
 }
+
+/** Kimliği verilen ürünün bağlantısı (alt ürünler dahil), yoksa null. İletişim formu ön doldurmada kullanır. */
+export function getProductLink(id: string): ProductLink | null {
+  return PRODUCT_SEQUENCE.find((item) => item.id === id) ?? null;
+}

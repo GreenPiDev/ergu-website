@@ -7,6 +7,7 @@
 .variants,
 .highlights,
 .faq,
+.contact,
 .next {
   --measure: 62ch;
 
@@ -19,7 +20,8 @@
 .overview,
 .variants,
 .highlights,
-.faq {
+.faq,
+.contact {
   --pattern-watermark: none;
 }
 
@@ -323,6 +325,65 @@
   }
 }
 
+/*
+ * İletişime yönlendirme: koyu bant, solda başlık ve kısa açıklama, sağda vurgu renginde düğme. Beyaz yazı ile vurgu
+ * rengi arasındaki kontrast 3:1 olduğu için düğme yazısı her ekranda en az 24 px'tir (--text-submit).
+ */
+.contact {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: calc(var(--space-lg) * 1.5) calc(var(--space-lg) * 2);
+}
+
+.contactText {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.contactText .text {
+  color: var(--surface-muted);
+}
+
+.contactLink {
+  position: relative;
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding: var(--space-md);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--text-submit);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-white);
+  isolation: isolate;
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  outline: none;
+  --roll-hover-color: var(--color-accent);
+}
+
+/* Fareyle üstüne gelince beyaz soldan dolar, yazı vurgu rengine döner. */
+.contactLink::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: var(--color-white);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.contactLink:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
 /* Sonraki ürün: tam genişlik bağlantı bandı. */
 .next {
   position: relative;
@@ -386,6 +447,13 @@
     gap: var(--space-lg) clamp(2rem, 1rem + 3vw, 5rem);
   }
 
+  /* Düğme sağ sütunu doldurur ve metnin son satırına hizalanır. */
+  .contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 1rem + 3vw, 5rem);
+    align-items: end;
+  }
+
   /*
    * Soru listesi uzayınca başlık yanında kalır. Başlığın ilk satırı ilk sorunun satırıyla aynı taban çizgisine
    * oturur. Geist'te taban çizgisi satır kutusunun üstünden yazı boyutunun (satır yüksekliği / 2 + 0.355) katı
@@ -420,6 +488,11 @@
   .summary:hover .toggle {
     border-color: var(--color-accent);
   }
+
+  .contactLink:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -428,6 +501,7 @@
   .arrow::before,
   .toggle::before,
   .toggle::after,
+  .contactLink::before,
   .nextName {
     transition: none;
   }
