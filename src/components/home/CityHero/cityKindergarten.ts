@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { MassBuilder, PropBuilder } from './cityMass';
 import { type TreeSpot, hash2, replantTrees } from './cityTrees';
+import { gate } from './cityGate';
 
 interface Box {
   x0: number;
@@ -57,6 +58,14 @@ const NURSERY = { x: -118, z: 213, halfX: 30, halfZ: 13, radius: 7 };
 // Güneyde sebze bahçesi ve meyve bahçesi.
 const GARDEN: Box = { x0: -152, x1: -112, z0: 351, z1: 376 };
 const ORCHARD: Box = { x0: -104, x1: -68, z0: 349, z1: 379 };
+// Parkur ve küçükler oyun alanının dış kutuları (shader'da bölüm sınırı).
+const loopBox: Box = { x0: LOOP.x - LOOP.halfX, x1: LOOP.x + LOOP.halfX, z0: LOOP.z - LOOP.halfZ, z1: LOOP.z + LOOP.halfZ };
+const nurseryBox: Box = {
+  x0: NURSERY.x - NURSERY.halfX,
+  x1: NURSERY.x + NURSERY.halfX,
+  z0: NURSERY.z - NURSERY.halfZ,
+  z1: NURSERY.z + NURSERY.halfZ,
+};
 
 const f = (value: number) => value.toFixed(2);
 const box = (b: Box) => `vec2(${f((b.x0 + b.x1) / 2)}, ${f((b.z0 + b.z1) / 2)}), vec2(${f((b.x1 - b.x0) / 2)}, ${f((b.z1 - b.z0) / 2)})`;
@@ -86,30 +95,34 @@ export const KINDERGARTEN_FRAGMENT = `#include <color_fragment>
     c *= 1.0 + (step(0.5, fract((p.x * 0.2 + p.y) / 9.0)) - 0.5) * 0.12 * (1.0 - smoothstep(2.0, 5.0, aa));
 
     // Meyve bahçesi: biçilmemiş uzun ot.
-    float orchard = kgIn(kgBox(p, ${box(ORCHARD)}, 3.0), aa);
-    c = mix(c, vec3(0.17, 0.19, 0.07) * (0.8 + 0.4 * n2), orchard);
+    // Bölümler yalnızca katkılarının sıfırdan büyük olabileceği alanda hesaplanır (cityGate.ts).
+    ${gate(ORCHARD, 0, `float orchard = kgIn(kgBox(p, ${box(ORCHARD)}, 3.0), aa);
+    c = mix(c, vec3(0.17, 0.19, 0.07) * (0.8 + 0.4 * n2), orchard);`)}
 
     // Çit boyunca çit bitkisi (otopark ve giriş meydanı tarafı hariç).
     float edge = min(min(p.x - ${f(FENCE.x0)}, ${f(FENCE.x1)} - p.x), min(p.y - ${f(FENCE.z0)}, ${f(FENCE.z1)} - p.y));
-    float front = step(p.x, ${f(FORECOURT.x1)}) * step(${f(FORECOURT.z0)}, p.y) * step(p.y, ${f(FORECOURT.z1)});
-    float hedge = kgIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa) * (1.0 - front);
-    c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    // Kenar dalgası en çok 0.4 m: çitten 2.8 m + aa içeride katkı sıfır.
+    if (edge < 2.8 + aa) {
+      float front = step(p.x, ${f(FORECOURT.x1)}) * step(${f(FORECOURT.z0)}, p.y) * step(p.y, ${f(FORECOURT.z1)});
+      float hedge = kgIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa) * (1.0 - front);
+      c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    }
 
     // Otopark: asfalt ve açık renkli bordür.
-    float pd = kgBox(p, ${box(PARKING)}, 0.5);
+    ${gate(PARKING, 0.3, `float pd = kgBox(p, ${box(PARKING)}, 0.5);
     c = mix(c, vec3(0.2, 0.195, 0.19) * (0.88 + 0.24 * n2), kgIn(pd, aa));
-    c = mix(c, vec3(0.5, 0.48, 0.45), kgIn(abs(pd) - 0.3, aa) * fine);
+    c = mix(c, vec3(0.5, 0.48, 0.45), kgIn(abs(pd) - 0.3, aa) * fine);`)}
 
     // Giriş meydanı: taş döşeme, 1.5 m derzler.
-    vec2 jc = abs(fract(p / 1.5) - 0.5) * 2.0;
+    ${gate(FORECOURT, 0, `vec2 jc = abs(fract(p / 1.5) - 0.5) * 2.0;
     float joint = smoothstep(0.86, 0.94, max(jc.x, jc.y)) * fine;
     float court = kgIn(kgBox(p, ${box(FORECOURT)}, 1.0), aa);
-    c = mix(c, vec3(0.52, 0.49, 0.44) * grain * (1.0 - 0.12 * joint), court);
+    c = mix(c, vec3(0.52, 0.49, 0.44) * grain * (1.0 - 0.12 * joint), court);`)}
 
     // Kanatların ucundaki ahşap teras: z boyunca uzanan tahtalar.
-    float plank = smoothstep(0.8, 0.95, abs(fract(p.y / 0.6) - 0.5) * 2.0) * fine;
+    ${gate(TERRACE, 0, `float plank = smoothstep(0.8, 0.95, abs(fract(p.y / 0.6) - 0.5) * 2.0) * fine;
     float deck = kgIn(kgBox(p, ${box(TERRACE)}, 0.4), aa);
-    c = mix(c, vec3(0.34, 0.25, 0.17) * (0.9 + 0.2 * n2) * (1.0 - 0.18 * plank), deck);
+    c = mix(c, vec3(0.34, 0.25, 0.17) * (0.9 + 0.2 * n2) * (1.0 - 0.18 * plank), deck);`)}
 
     // Terastan parkura giden çakıl yollar.
     float link = 1e4;
@@ -117,51 +130,56 @@ export const KINDERGARTEN_FRAGMENT = `#include <color_fragment>
     c = mix(c, vec3(0.5, 0.46, 0.38) * (0.9 + 0.2 * n2), kgIn(link, aa));
 
     // Bisiklet parkuru: koyu kauçuk asfalt, kenarlarda açık bordür, ortada kesik çizgi.
-    float loopLine = kgBox(p, vec2(${f(LOOP.x)}, ${f(LOOP.z)}), vec2(${f(LOOP.halfX)}, ${f(LOOP.halfZ)}), ${f(LOOP.radius)});
+    // Parkur çizgisi parkur kutusunun kenarında, bordürle en çok yarı genişlik + 0.2 m dışa taşar.
+    ${gate(loopBox, LOOP.width / 2 + 0.2, `float loopLine = kgBox(p, vec2(${f(LOOP.x)}, ${f(LOOP.z)}), vec2(${f(LOOP.halfX)}, ${f(LOOP.halfZ)}), ${f(LOOP.radius)});
     float track = abs(loopLine) - ${f(LOOP.width / 2)};
     c = mix(c, vec3(0.27, 0.26, 0.26) * (0.9 + 0.2 * n2), kgIn(track, aa));
     c = mix(c, vec3(0.55, 0.53, 0.5), kgIn(abs(track) - 0.2, aa) * fine * 0.8);
     float dash = step(0.5, fract((p.x + p.y) / 4.0));
-    c = mix(c, vec3(0.75, 0.72, 0.66), kgIn(abs(loopLine) - 0.15, aa) * dash * fine);
+    c = mix(c, vec3(0.75, 0.72, 0.66), kgIn(abs(loopLine) - 0.15, aa) * dash * fine);`)}
 
     // Ortadaki oyun meydanı: arduvaz mavisi kauçuk, aşı sarısı halka.
     float pr = length(p - vec2(${f(PLAZA.x)}, ${f(PLAZA.z)}));
+    if (pr < ${f(PLAZA.radius + 0.25)} + aa) {
     vec3 rubber = vec3(0.2, 0.27, 0.33) * grain;
     rubber = mix(rubber, vec3(0.48, 0.32, 0.12) * grain, kgIn(abs(pr - 7.5) - 0.9, aa));
     c = mix(c, rubber, kgIn(pr - ${f(PLAZA.radius)}, aa));
     c = mix(c, vec3(0.5, 0.48, 0.45), kgIn(abs(pr - ${f(PLAZA.radius)}) - 0.25, aa) * fine);
+    }
 
     // Kanatlar arasındaki avlular: her biri kendi renginde kauçuk, açık renkli kenar.
-    ${COURTS.map((b, i) => `{ float d = kgBox(p, ${box(b)}, 1.5); c = mix(c, ${COURT_COLORS[i]} * grain, kgIn(d, aa)); c = mix(c, vec3(0.55, 0.53, 0.5), kgIn(abs(d) - 0.25, aa) * fine); }`).join('\n    ')}
+    ${COURTS.map((b, i) => gate(b, 0.25, `float d = kgBox(p, ${box(b)}, 1.5); c = mix(c, ${COURT_COLORS[i]} * grain, kgIn(d, aa)); c = mix(c, vec3(0.55, 0.53, 0.5), kgIn(abs(d) - 0.25, aa) * fine);`)).join('\n    ')}
 
     // Küçükler oyun alanı: kum renkli kauçuk üstünde renkli adacıklar ve kum havuzu.
-    vec2 nc = vec2(${f(NURSERY.x)}, ${f(NURSERY.z)});
+    ${gate(nurseryBox, 0.25, `vec2 nc = vec2(${f(NURSERY.x)}, ${f(NURSERY.z)});
     float nd = kgBox(p, nc, vec2(${f(NURSERY.halfX)}, ${f(NURSERY.halfZ)}), ${f(NURSERY.radius)});
     vec3 soft = vec3(0.42, 0.32, 0.22) * grain;
     soft = mix(soft, vec3(0.22, 0.3, 0.2) * grain, kgIn(length(p - nc - vec2(-14.0, -2.0)) - 6.0, aa));
     soft = mix(soft, vec3(0.2, 0.27, 0.33) * grain, kgIn(length(p - nc - vec2(2.0, 4.0)) - 5.0, aa));
     soft = mix(soft, vec3(0.62, 0.52, 0.36) * grain, kgIn(length(p - nc - vec2(18.0, -1.0)) - 5.0, aa));
     c = mix(c, soft, kgIn(nd, aa));
-    c = mix(c, vec3(0.55, 0.53, 0.5), kgIn(abs(nd) - 0.25, aa) * fine);
+    c = mix(c, vec3(0.55, 0.53, 0.5), kgIn(abs(nd) - 0.25, aa) * fine);`)}
 
     // Kum havuzu: taş kenarlı.
     float sd = length(p - vec2(${f(SANDPIT.x)}, ${f(SANDPIT.z)})) - ${f(SANDPIT.radius)};
-    c = mix(c, vec3(0.62, 0.52, 0.36) * (0.92 + 0.16 * n2), kgIn(sd, aa));
-    c = mix(c, vec3(0.44, 0.42, 0.38), kgIn(abs(sd) - 0.35, aa));
+    if (sd < 0.35 + aa) {
+      c = mix(c, vec3(0.62, 0.52, 0.36) * (0.92 + 0.16 * n2), kgIn(sd, aa));
+      c = mix(c, vec3(0.44, 0.42, 0.38), kgIn(abs(sd) - 0.35, aa));
+    }
 
     // Sebze bahçesi: çakıl kenar, içinde sıra sıra toprak ve ekin. Sıralar seçilemeyecek kadar uzaksa ortalama ton.
-    float gd = kgBox(p, ${box(GARDEN)}, 1.0);
     float row = fract((p.y - ${f(GARDEN.z0)}) / 1.6);
+    float rowAa = max(fwidth(row), 1e-4);
+    ${gate(GARDEN, 0, `float gd = kgBox(p, ${box(GARDEN)}, 1.0);
     float rowId = floor((p.y - ${f(GARDEN.z0)}) / 1.6);
     float rowHash = h12(vec2(rowId, 4.7));
     vec3 crop = rowHash < 0.4 ? vec3(0.13, 0.2, 0.06) : rowHash < 0.75 ? vec3(0.22, 0.29, 0.09) : vec3(0.24, 0.15, 0.12);
     crop *= 0.8 + 0.4 * n2;
     vec3 soil = vec3(0.17, 0.11, 0.07) * (0.9 + 0.2 * n2);
-    float rowAa = max(fwidth(row), 1e-4);
     float cropMask = mix(0.55, smoothstep(0.3 - rowAa, 0.3 + rowAa, row) * (1.0 - smoothstep(0.85 - rowAa, 0.85 + rowAa, row)), fine);
     vec3 bed = mix(soil, crop, cropMask);
     c = mix(c, vec3(0.5, 0.46, 0.38) * (0.9 + 0.2 * n2), kgIn(gd, aa));
-    c = mix(c, bed, kgIn(gd + 1.2, aa));
+    c = mix(c, bed, kgIn(gd + 1.2, aa));`)}
 
     diffuseColor.rgb = c;
   }`;

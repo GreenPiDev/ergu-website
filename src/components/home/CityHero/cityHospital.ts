@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { MASS_VARIANTS, type MassVariant, PropBuilder, type VehicleSpot, parkedVehicles } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { discBox, gate, unionBoxes } from './cityGate';
 
 interface Box {
   x0: number;
@@ -188,12 +189,22 @@ float hpLines(float v, float period, float width, float aa){
   return mix(width / period, line, 1.0 - smoothstep(width * 0.6, width * 1.5, aa));
 }
 // Boya bandı: d = 0 eğrisi boyunca w genişliğinde, piksel altına inince ortalama yoğunluğa söner.
+// Çit bitkisi rengi: pahalı gürültü yalnızca kullanıldığı bölümlerde hesaplanır (cityGate.ts).
+vec3 hpHedge(vec2 p){ return vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)); }
 float hpStroke(float d, float w, float aa){ return (1.0 - smoothstep(w * 0.5 - aa, w * 0.5 + aa, abs(d))) * min(1.0, w / aa); }
 `;
 
 // Bina çevresinde döşeme şeridi (temel kaldırımı).
 const buildingApron = minAll(
   [...BUILDINGS, TOWER, { x0: GARAGE.x0, x1: GARAGE.x1, z0: GARAGE.z0, z1: GARAGE.z1 }].map((b) => `hpBox(p, ${box(b)}, 0.0)`),
+);
+const rehabBox: Box = { x0: REHAB.x - REHAB.hx, x1: REHAB.x + REHAB.hx, z0: REHAB.z - REHAB.hz, z1: REHAB.z + REHAB.hz };
+// Yaya geçitlerinin hepsini kapsayan kutu (aşağıdaki dört geçit).
+const crossingBox = unionBoxes(
+  { x0: LOT_WALK.x0, x1: LOT_WALK.x1, z0: NORTH_LANE.z0, z1: NORTH_LANE.z1 },
+  { x0: WEST_LANE.x0, x1: WEST_LANE.x1, z0: EAST_WALK.z0, z1: EAST_WALK.z1 },
+  { x0: ENTRY_ROAD.x0, x1: ENTRY_ROAD.x1, z0: 282, z1: 288 },
+  { x0: AXIS.x0, x1: AXIS.x1, z0: ER_ROAD.z0, z1: ER_ROAD.z1 },
 );
 const rehabRing = `hpBox(p, ${v2(REHAB.x, REHAB.z)}, ${v2(REHAB.hx, REHAB.hz)}, ${f(REHAB.r)})`;
 
@@ -222,11 +233,11 @@ export const HOSPITAL_FRAGMENT = `#include <color_fragment>
     float slab = max(hpLines(p.x, 5.0, 0.12, aa), hpLines(p.y, 5.0, 0.12, aa));
     vec3 concrete = vec3(0.47, 0.46, 0.43) * grain * (0.92 + 0.16 * n2) * (1.0 - 0.12 * slab);
     vec3 asphalt = vec3(0.2, 0.195, 0.19) * (0.88 + 0.24 * n2);
-    vec3 hedge = vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45));
 
     // Plaka kenarında çit bitkisi (yollar sonra üstüne çizilir).
     float edge = min(min(p.x - ${f(LOT.x0)}, ${f(LOT.x1)} - p.x), min(p.y - ${f(LOT.z0)}, ${f(LOT.z1)} - p.y));
-    c = mix(c, hedge, hpIn(edge - 2.2 + (n2 - 0.5) * 0.6, aa));
+    // Kenar dalgası en çok 0.3 m: kenardan 2.5 m + aa içeride katkı sıfır.
+    if (edge < 2.5 + aa) c = mix(c, hpHedge(p), hpIn(edge - 2.2 + (n2 - 0.5) * 0.6, aa));
 
     // Taş döşemeler: giriş meydanları, avlu, bina çevresi, bahçe yolları, rehabilitasyon halkası.
     float paved = ${minAll([
@@ -243,31 +254,37 @@ export const HOSPITAL_FRAGMENT = `#include <color_fragment>
       `hpBox(p, ${v2(GAZEBO.x, GAZEBO.z)}, ${v2(GAZEBO.half + 2, GAZEBO.half + 2)}, 1.0)`,
       `hpBox(p, ${box(BUS_STOP)}, 0.0) - 1.5`,
       ...ENTRY_WALKS.map((w) => `hpBox(p, ${box(w)}, 0.0)`),
+    ])};
+    // Rehabilitasyon ve bina çevresi parçaları yalnızca kendi alanlarında eklenir. Dışarıda değerleri 0.2 + aa'dan büyüktür:
+    // min değişse de aşağıdaki iki karışımın ağırlığı değişmez (ikisi de 0).
+    ${gate(unionBoxes(rehabBox, ...REHAB_SPURS), 1.7, `paved = ${minAll([
+      'paved',
       ...REHAB_SPURS.map((w) => `hpBox(p, ${box(w)}, 0.0)`),
       `abs(${rehabRing}) - 1.5`,
       `length(p - ${v2(REHAB.x, REHAB.z)}) - ${f(REHAB_PLAZA)}`,
-      `${buildingApron} - 2.4`,
-    ])};
-    c = mix(c, stone, hpIn(paved, aa));
-    c = mix(c, rimColor, hpIn(abs(paved) - 0.2, aa) * fine * 0.6);
+    ])};`)}
+    ${gate(unionBoxes(...BUILDINGS, TOWER, GARAGE), 2.6, `paved = min(paved, ${buildingApron} - 2.4);`)}
+    if (paved < 0.2 + aa) {
+      c = mix(c, stone, hpIn(paved, aa));
+      c = mix(c, rimColor, hpIn(abs(paved) - 0.2, aa) * fine * 0.6);
+    }
     // Meydanlarda tower eksenine hizalı 6 m'lik granit ızgara, eksende granit bant.
-    {
+    ${gate(unionBoxes(SOUTH_PLAZA, FORECOURT, { ...SOUTH_PLAZA, z1: LOT.z1 }), 0, `
       float plazas = min(hpBox(p, ${box(SOUTH_PLAZA)}, 1.0), hpBox(p, ${box(FORECOURT)}, 2.0));
       float grid = max(hpLines(p.x - ${f(ENTRY_X)}, 6.0, 0.3, aa), hpLines(p.y - ${f(SOUTH_PLAZA.z0)}, 6.0, 0.3, aa));
       c = mix(c, granite, grid * hpIn(plazas, aa) * 0.5);
-      c = mix(c, granite, hpIn(abs(p.x - ${f(ENTRY_X)}) - 0.6, aa) * hpIn(hpBox(p, ${box({ ...SOUTH_PLAZA, z1: LOT.z1 })}, 0.0), aa));
-      // Rehabilitasyon meydanında granit halka.
-      c = mix(c, granite, hpIn(abs(length(p - ${v2(REHAB.x, REHAB.z)}) - ${f(REHAB_PLAZA - 1.5)}) - 0.4, aa));
-    }
+      c = mix(c, granite, hpIn(abs(p.x - ${f(ENTRY_X)}) - 0.6, aa) * hpIn(hpBox(p, ${box({ ...SOUTH_PLAZA, z1: LOT.z1 })}, 0.0), aa));`)}
+    // Rehabilitasyon meydanında granit halka.
+    ${gate(discBox(REHAB.x, REHAB.z, REHAB_PLAZA - 1.1), 0, `c = mix(c, granite, hpIn(abs(length(p - ${v2(REHAB.x, REHAB.z)}) - ${f(REHAB_PLAZA - 1.5)}) - 0.4, aa));`)}
 
     // Beton: servis avlusu (yükleme rampası önü, tank çevresinde sarı çizgi).
-    {
+    // Bordür 0.25 m, tank çiti çizgisi 1.15 m dışa taşar; ikisi de avlunun içinde kalır.
+    ${gate(SERVICE_YARD, 1.15, `
       float yard = hpBox(p, ${box(SERVICE_YARD)}, 1.0);
       c = mix(c, concrete, hpIn(yard, aa));
       c = mix(c, rimColor, hpIn(abs(yard) - 0.25, aa) * fine);
       c = mix(c, yellow, hpStroke(hpBox(p, ${box(TANK_FENCE)}, 0.0) - 1.0, 0.3, aa) * fine);
-      c = mix(c, yellow, hpStroke(p.y - ${f(DOCK.z0 - 4)}, 0.3, aa) * step(${f(DOCK.x0)}, p.x) * step(p.x, ${f(DOCK.x1)}) * fine);
-    }
+      c = mix(c, yellow, hpStroke(p.y - ${f(DOCK.z0 - 4)}, 0.3, aa) * step(${f(DOCK.x0)}, p.x) * step(p.x, ${f(DOCK.x1)}) * fine);`)}
 
     // Asfalt: giriş yolu ve yanaşma döngüsü, acil yolu ve cebi, otopark ve yolları, doğu yolu.
     float road = ${minAll([
@@ -283,16 +300,16 @@ export const HOSPITAL_FRAGMENT = `#include <color_fragment>
       `hpBox(p, ${box(EAST_ENTRY)}, 0.0)`,
       `hpBox(p, ${box(GARAGE_IN)}, 0.0)`,
     ])};
-    float roadMask = hpIn(road, aa);
-    c = mix(c, asphalt, roadMask);
-    c = mix(c, rimColor, hpIn(abs(road) - 0.25, aa) * fine * step(${f(LOT.x0 + 0.5)}, p.x) * step(p.x, ${f(LOT.x1 - 0.5)}) * step(${f(LOT.z0 + 0.5)}, p.y) * step(p.y, ${f(LOT.z1 - 0.5)}));
+    if (road < 0.25 + aa) {
+      c = mix(c, asphalt, hpIn(road, aa));
+      c = mix(c, rimColor, hpIn(abs(road) - 0.25, aa) * fine * step(${f(LOT.x0 + 0.5)}, p.x) * step(p.x, ${f(LOT.x1 - 0.5)}) * step(${f(LOT.z0 + 0.5)}, p.y) * step(p.y, ${f(LOT.z1 - 0.5)}));
+    }
 
     // Döngünün ortasında bitki adası (taş bordür).
-    {
+    ${gate(LOOP_ISLAND, 0.4, `
       float island = hpBox(p, ${box(LOOP_ISLAND)}, 5.0);
-      c = mix(c, mix(hedge * 1.4, vec3(0.5, 0.36, 0.38), step(0.62, fbm(p * 0.6)) * 0.6), hpIn(island, aa));
-      c = mix(c, stone, hpIn(abs(island) - 0.4, aa));
-    }
+      c = mix(c, mix(hpHedge(p) * 1.4, vec3(0.5, 0.36, 0.38), step(0.62, fbm(p * 0.6)) * 0.6), hpIn(island, aa));
+      c = mix(c, stone, hpIn(abs(island) - 0.4, aa));`)}
     // Giriş yolunun orta kesik çizgisi, döngüde yön çizgisi, çıkışlarda dur çizgileri.
     c = mix(c, paint, hpStroke(p.x - ${f(ENTRY_X)}, 0.15, aa) * step(0.5, fract(p.y / 6.0)) * step(${f(LOT.z0 + 4)}, p.y) * step(p.y, ${f(LOOP.z0)}) * fine);
     c = mix(c, paint, hpStroke(p.y - ${f(LOT.z0 + 3)}, 0.4, aa) * step(${f(ENTRY_X)}, p.x) * step(p.x, ${f(ENTRY_ROAD.x1)}) * fine);
@@ -300,7 +317,8 @@ export const HOSPITAL_FRAGMENT = `#include <color_fragment>
     c = mix(c, paint, hpStroke(p.y - ${f(LOT.z1 - 3)}, 0.4, aa) * step(${f(ER_EXIT.x0)}, p.x) * step(p.x, ${f(ER_EXIT.x1)}) * fine);
 
     // Acil: ambulans park yerleri, iki yanda kırmızı-beyaz tarama, cebin çevresinde sarı çizgi.
-    {
+    // Çizgiler, tarama ve sarı bordür cebin içinde.
+    ${gate(ER_BAY, 0, `
       float bay = hpBox(p, ${box(ER_BAY)}, 0.0);
       float inBay = hpIn(bay, aa);
       float lines = 0.0;
@@ -310,11 +328,11 @@ export const HOSPITAL_FRAGMENT = `#include <color_fragment>
         hpIn(hpBox(p, ${v2(ER_BAY.x1 - 3, (ER_BAY.z0 + ER_BAY.z1) / 2)}, ${v2(3, (ER_BAY.z1 - ER_BAY.z0) / 2 - 1)}, 0.0), aa));
       float hatch = step(0.5, fract((p.x + p.y) / 2.4));
       c = mix(c, mix(red, paint, hatch), hatchZone * mix(0.5, 1.0, fine));
-      c = mix(c, yellow, hpStroke(bay + 0.6, 0.3, aa) * fine);
-    }
+      c = mix(c, yellow, hpStroke(bay + 0.6, 0.3, aa) * fine);`)}
 
     // Otopark: park çizgileri araçlara hizalı, sıra uçlarında çizgi, ağaç adaları, ortadan yaya yolu.
-    {
+    // Bütün katkılar inPark ile otoparka, yaya yolu da otoparkın içine sınırlı.
+    ${gate(PARK, 0, `
       float inPark = step(${f(PARK.z0)}, p.y) * step(p.y, ${f(PARK.z1)}) * step(${f(BAY_X0)}, p.x) * step(p.x, ${f(BAY_X0 + BAY * BAY_COUNT)});
       float rz = p.y - ${f(ROW_Z0)};
       float rowIndex = clamp(floor(rz / ${f(ROW_STEP)} + 0.5), 0.0, ${f(ROW_COUNT - 1)});
@@ -338,10 +356,9 @@ export const HOSPITAL_FRAGMENT = `#include <color_fragment>
       float walk = hpBox(p, ${box(LOT_WALK)}, 0.0);
       float zebra = step(0.5, fract(p.y / 1.2));
       float aisle = step(${f(ROW_HALF + 0.3)}, rowD);
-      c = mix(c, mix(stone, mix(asphalt, paint, zebra * fine + 0.35 * (1.0 - fine)), aisle), hpIn(walk, aa));
-    }
+      c = mix(c, mix(stone, mix(asphalt, paint, zebra * fine + 0.35 * (1.0 - fine)), aisle), hpIn(walk, aa));`)}
     // Yaya geçitleri: döngünün kuzey kolu, otoparkın kuzey ve batı yolları, doğu girişi.
-    {
+    ${gate(crossingBox, 0, `
       float zx = step(0.5, fract(p.x / 1.2));
       float zz = step(0.5, fract(p.y / 1.2));
       float crossings = max(
@@ -349,21 +366,20 @@ export const HOSPITAL_FRAGMENT = `#include <color_fragment>
         hpIn(hpBox(p, ${box({ x0: WEST_LANE.x0, x1: WEST_LANE.x1, z0: EAST_WALK.z0, z1: EAST_WALK.z1 })}, 0.0), aa) * zx);
       crossings = max(crossings, hpIn(hpBox(p, ${box({ x0: ENTRY_ROAD.x0, x1: ENTRY_ROAD.x1, z0: 282, z1: 288 })}, 0.0), aa) * zx);
       crossings = max(crossings, hpIn(hpBox(p, ${box({ x0: AXIS.x0, x1: AXIS.x1, z0: ER_ROAD.z0, z1: ER_ROAD.z1 })}, 0.0), aa) * zx * step(p.x, ${f(ER_ROAD.x1)}));
-      c = mix(c, paint, crossings * mix(0.35, 1.0, fine));
-    }
+      c = mix(c, paint, crossings * mix(0.35, 1.0, fine));`)}
 
     // Şifa bahçesi: çiçek tarhları (taş bordür), yansıma havuzunun taş bordürü (su yüzeyi Hospital_Pond).
-    {
+    // Tarh bordürü 0.3 m, havuz bordürü 1.2 m dışa taşar.
+    ${gate(unionBoxes(...BEDS, POND), POND_RIM, `
       float beds = ${minAll(BEDS.map((b) => `hpBox(p, ${box(b)}, 3.0)`))};
       float clump = h12(floor(p * 0.9));
       vec3 bloom = clump < 0.3 ? vec3(0.55, 0.3, 0.38) : clump < 0.55 ? vec3(0.62, 0.55, 0.26) : clump < 0.75 ? vec3(0.4, 0.34, 0.52) : vec3(0.68, 0.64, 0.58);
-      vec3 bedColor = mix(hedge * 1.3, bloom * (0.85 + 0.2 * n2), mix(0.55, smoothstep(0.35, 0.6, fbm(p * 0.7)), fine));
+      vec3 bedColor = mix(hpHedge(p) * 1.3, bloom * (0.85 + 0.2 * n2), mix(0.55, smoothstep(0.35, 0.6, fbm(p * 0.7)), fine));
       c = mix(c, bedColor, hpIn(beds, aa));
       c = mix(c, stone, hpIn(abs(beds) - 0.3, aa));
       float pond = hpBox(p, ${box(POND)}, 1.0);
       c = mix(c, vec3(0.62, 0.59, 0.54) * grain, hpIn(abs(pond - ${f(POND_RIM / 2)}) - ${f(POND_RIM / 2)}, aa));
-      c = mix(c, vec3(0.16, 0.24, 0.25), hpIn(pond, aa));
-    }
+      c = mix(c, vec3(0.16, 0.24, 0.25), hpIn(pond, aa));`)}
 
     diffuseColor.rgb = c;
   }`;

@@ -7,9 +7,18 @@ import type * as THREE from 'three';
 const REPORT_INTERVAL = 2000;
 
 type PerfReport = { frame: number; cpu: number; gpu: number; calls: number };
-type PerfHandle = { reports: PerfReport[]; gl?: THREE.WebGLRenderer; scene?: THREE.Scene; camera?: THREE.Camera };
+type PerfHandle = {
+  reports: PerfReport[];
+  gl?: THREE.WebGLRenderer;
+  scene?: THREE.Scene;
+  camera?: THREE.Camera;
+  setFrameloop?: (mode: 'always' | 'demand' | 'never') => void;
+};
 
-/** Konsoldan deney için (`window.__cityPerf`): ölçümler ve renderer, sahne, kamera. Yalnızca geliştirmede kurulur. */
+/**
+ * Konsoldan deney için (`window.__cityPerf`): ölçümler, renderer, sahne, kamera ve kare döngüsü (`setFrameloop('never')`
+ * ile sahne dondurulup aynı karede karşılaştırma yapılır). Yalnızca geliştirmede, `?perf=1` ile kurulur.
+ */
 function perfHandle(): PerfHandle {
   const host = window as unknown as { __cityPerf?: PerfHandle };
   host.__cityPerf ??= { reports: [] };
@@ -122,11 +131,11 @@ class FrameMonitor {
 }
 
 export function CityPerfProbe() {
-  const { gl, scene, camera } = useThree();
+  const { gl, scene, camera, setFrameloop } = useThree();
   const monitor = useRef<FrameMonitor | null>(null);
   useEffect(() => {
-    Object.assign(perfHandle(), { gl, scene, camera });
-  }, [gl, scene, camera]);
+    Object.assign(perfHandle(), { gl, scene, camera, setFrameloop });
+  }, [gl, scene, camera, setFrameloop]);
   useEffect(() => {
     const created = new FrameMonitor(gl);
     monitor.current = created;

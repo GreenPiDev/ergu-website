@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Suspense, useCallback, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -21,6 +21,7 @@ import { setCursorInteractive } from '../../ui/CustomCursor/cursorEvents';
 import { FACILITY_RECTS, facilityPickBoxes, pickFacility } from './cityLayout';
 import { CityPerfProbe } from './CityPerfProbe';
 import { CITY_DEBUG, applyCityDebug } from './cityDebug';
+import { RESOLUTION_SCALES, ResolutionGovernor } from './cityResolution';
 
 const CITY_CONFIG: CityConfig = config;
 const HERO_POSITION = new THREE.Vector3().fromArray(CITY_CONFIG.hero.position);
@@ -59,6 +60,8 @@ interface CitySceneProps {
   onHoverFacility: (facility: FacilityId | null) => void;
   /** Şehre tıklanınca (dokunma dahil) altındaki tesis, boş yere tıklanınca null. */
   onPickFacility: (facility: FacilityId | null) => void;
+  /** Ekran kartı yetişemeyince (veya rahatlayınca) yeni çözünürlük seviyesi (RESOLUTION_SCALES indeksi). */
+  onResolutionLevel: (level: number) => void;
 }
 
 /** Perde rengi tesisin tasarım token'ından okunur (--color-facility-*). */
@@ -77,6 +80,7 @@ function CityScene({
   frameInset,
   onHoverFacility,
   onPickFacility,
+  onResolutionLevel,
 }: CitySceneProps) {
   const { gl, scene, camera, size } = useThree();
   const gltf = useLoader(GLTFLoader, MODEL_URL, (loader) => {
@@ -154,10 +158,11 @@ function CityScene({
   const touches = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef({ active: false, distance: 0 });
   const hovered = useRef<FacilityId | null>(null);
-  const handlers = useRef({ onHoverFacility, onPickFacility });
+  const handlers = useRef({ onHoverFacility, onPickFacility, onResolutionLevel });
   useEffect(() => {
-    handlers.current = { onHoverFacility, onPickFacility };
-  }, [onHoverFacility, onPickFacility]);
+    handlers.current = { onHoverFacility, onPickFacility, onResolutionLevel };
+  }, [onHoverFacility, onPickFacility, onResolutionLevel]);
+  const governor = useMemo(() => new ResolutionGovernor(), []);
 
   const pickAt = useCallback(
     (ndc: THREE.Vector2) => {
@@ -331,6 +336,12 @@ function CityScene({
       lastPickCamera.current.copy(camera.matrixWorld);
       setHovered(pickAt(pointer.current.ndc));
     }
+    // Kare aralığına göre çözünürlük (cityResolution.ts). Seviye nadiren değişir, değişince tuval yeniden boyutlanır.
+    const level = governor.frame(performance.now(), delta * 1000);
+    if (level !== null) {
+      if (import.meta.env.DEV && CITY_DEBUG.perfProbe) console.info(`[perf] çözünürlük x${RESOLUTION_SCALES[level]}`);
+      handlers.current.onResolutionLevel(level);
+    }
     // İlk gerçek kareler ekrandayken poster solar.
     if (++frames.current === 3) onReady();
   });
@@ -346,7 +357,7 @@ function CityScene({
   );
 }
 
-interface CityCanvasProps extends CitySceneProps {
+interface CityCanvasProps extends Omit<CitySceneProps, 'onResolutionLevel'> {
   /** Sekme veya bölüm görünmüyorsa çizim durur. */
   active: boolean;
   ready: boolean;
@@ -370,6 +381,9 @@ export default function CityCanvas({
   onHoverFacility,
   onPickFacility,
 }: CityCanvasProps) {
+  // Çözünürlük üst sınırı, ekran kartı yetişemezse RESOLUTION_SCALES ile küçülür (cityResolution.ts).
+  const [resolutionLevel, setResolutionLevel] = useState(0);
+  const dprCap = (CITY_DEBUG.highDpr ? Math.max(maxDpr, 1.25) : maxDpr) * RESOLUTION_SCALES[resolutionLevel];
   return (
     <Canvas
       className={className}
@@ -377,7 +391,8 @@ export default function CityCanvas({
       frameloop={active ? 'always' : 'never'}
       // Retina'da 1.75 piksel sayısını 2.6 katına çıkarıp kare süresini 30 ms üstüne taşıyordu. 1.25'te de imleç diğer
       // sayfalardaki kadar akıcı değildi, MSAA ile 1 (kullanıcı kararı). Telefonda daha yüksek, bkz. CityHero getMaxDpr.
-      dpr={[1, CITY_DEBUG.highDpr ? Math.max(maxDpr, 1.25) : maxDpr]}
+      // Ekran kartı yetişemezse üst sınır %90'a iner (alt sınır da onunla birlikte, yoksa 1'in altına inilemezdi).
+      dpr={[Math.min(1, dprCap), dprCap]}
       // Telefonda (medium) yumuşak gölge yerine tek örneklemeli PCF: piksel başına örnek sayısı birkaç kat azalır.
       shadows={quality === 'high' ? 'soft' : quality === 'medium' ? 'percentage' : false}
       gl={{
@@ -402,6 +417,7 @@ export default function CityCanvas({
           frameInset={frameInset}
           onHoverFacility={onHoverFacility}
           onPickFacility={onPickFacility}
+          onResolutionLevel={setResolutionLevel}
         />
       </Suspense>
     </Canvas>

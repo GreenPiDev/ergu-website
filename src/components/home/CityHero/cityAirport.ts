@@ -20,6 +20,7 @@
 import * as THREE from 'three';
 import { MASS_VARIANTS, PropBuilder, type VehicleSpot, parkedVehicles } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { gate, unionBoxes } from './cityGate';
 
 interface Box {
   x0: number;
@@ -289,11 +290,15 @@ vec3 apRunway(vec2 p, vec3 c, vec4 rw, vec3 idW, vec3 idE, float aa, float n2, f
     float m = apStroke(az - (hw - 1.5), 0.9, aa);
     float keys = step(6.0, a) * step(a, 36.0) * step(3.0, az) * step(az, hw - 3.5);
     m = max(m, keys * apLines(az - 3.9, 3.6, 1.8, aa));
-    vec2 g = vec2(cc, a);
-    float gd = apGlyph((g - vec2(-4.5, 48.0)) / 4.5, ids.z);
-    gd = min(gd, apGlyph((g - vec2(-11.0, 78.0)) / 4.5, ids.x));
-    gd = min(gd, apGlyph((g - vec2(2.0, 78.0)) / 4.5, ids.y));
-    m = max(m, apStroke(gd * 4.5, 1.8, aa));
+    // Harf ve rakamlar a = 48..96 m kesitinde (hücre 4 birim × 4.5 m): dışında çizgiye uzaklık 0.9 m + aa'dan büyük,
+    // katkı sıfır; hesaplanmaz (cityGate.ts).
+    if (a > 47.0 - aa && a < 97.0 + aa) {
+      vec2 g = vec2(cc, a);
+      float gd = apGlyph((g - vec2(-4.5, 48.0)) / 4.5, ids.z);
+      gd = min(gd, apGlyph((g - vec2(-11.0, 78.0)) / 4.5, ids.x));
+      gd = min(gd, apGlyph((g - vec2(2.0, 78.0)) / 4.5, ids.y));
+      m = max(m, apStroke(gd * 4.5, 1.8, aa));
+    }
     float cl = step(110.0, a) * step(rw.x + 110.0, p.x) * step(p.x, rw.y - 110.0) * step(fract((p.x - rw.x - 110.0) / 50.0), 0.6);
     m = max(m, cl * apStroke(az, 0.9, aa));
     float inner = hw * 0.3;
@@ -307,6 +312,16 @@ vec3 apRunway(vec2 p, vec3 c, vec4 rw, vec3 idW, vec3 idE, float aa, float n2, f
 }
 `;
 
+// Taksi yolu, bağlantılar, pistler ve apronların hepsini kapsayan kutu (dPave'deki kutular).
+const pavedBox = unionBoxes(
+  { x0: TAXIWAY.x0, x1: TAXIWAY.x1, z0: TAXIWAY.z - TAXIWAY.half, z1: TAXIWAY.z + TAXIWAY.half },
+  ...CONNECTORS.map((cx) => ({ x0: cx - CONNECTOR_HALF, x1: cx + CONNECTOR_HALF, z0: RUNWAYS[0].z - 10, z1: TAXIWAY.z })),
+  ...RUNWAYS.map((r) => ({ x0: r.x0, x1: r.x1, z0: r.z - r.half, z1: r.z + r.half })),
+  APRON,
+  GA_APRON,
+  HANGAR_APRON,
+  FIRE_PAD,
+);
 const rw = (r: Runway) => `vec4(${f(r.x0)}, ${f(r.x1)}, ${f(r.z)}, ${f(r.half)})`;
 const ids = (list: [number, number, number]) => `vec3(${list.map(f).join(', ')})`;
 const connectorGlsl = CONNECTORS.map((cx) => {
@@ -350,11 +365,17 @@ export const AIRPORT_FRAGMENT = `#include <color_fragment>
     ${RUNWAYS.map((r) => `c = apStrip(p, c, ${rw(r)}, aa);`).join('\n    ')}
 
     // Taksi yolları (kavşak köşeleri yuvarlatılmış), apronlar ve servis alanları.
-    float dTx = apBox(p, ${v2((TAXIWAY.x0 + TAXIWAY.x1) / 2, TAXIWAY.z)}, ${v2((TAXIWAY.x1 - TAXIWAY.x0) / 2, TAXIWAY.half)}, 0.0);
+    // Taksi sistemi ve apronlar yalnızca çevrelerinde hesaplanır. Yumuşak birleştirmeler (apSmin) mesafeyi kutulara
+    // uzaklığın en fazla 32 m altına çeker: kutuların 34 m + aa dışında dPave ve dAp 2'den büyüktür, aşağıdaki iki blok
+    // zaten çalışmaz (cityGate.ts).
+    float dTx = 1e3;
+    float dAp = 1e3;
+    float dPave = 1e3;
+    ${gate(pavedBox, 34, `dTx = apBox(p, ${v2((TAXIWAY.x0 + TAXIWAY.x1) / 2, TAXIWAY.z)}, ${v2((TAXIWAY.x1 - TAXIWAY.x0) / 2, TAXIWAY.half)}, 0.0);
     ${connectorGlsl}
     ${RUNWAYS.map((r) => `dTx = apSmin(dTx, apBox(p, ${v2((r.x0 + r.x1) / 2, r.z)}, ${v2((r.x1 - r.x0) / 2, r.half)}, 0.0), 14.0);`).join('\n    ')}
-    float dAp = min(min(apBox(p, ${box(APRON)}, 2.0), apBox(p, ${box(GA_APRON)}, 2.0)), min(apBox(p, ${box(HANGAR_APRON)}, 2.0), apBox(p, ${box(FIRE_PAD)}, 2.0)));
-    float dPave = apSmin(dTx, dAp, 10.0);
+    dAp = min(min(apBox(p, ${box(APRON)}, 2.0), apBox(p, ${box(GA_APRON)}, 2.0)), min(apBox(p, ${box(HANGAR_APRON)}, 2.0), apBox(p, ${box(FIRE_PAD)}, 2.0)));
+    dPave = apSmin(dTx, dAp, 10.0);`)}
     if (dPave < 2.0) {
       vec3 taxi = vec3(0.21, 0.21, 0.205) * grain * (0.92 + 0.16 * n2);
       c = mix(c, taxi, apIn(dPave, aa));

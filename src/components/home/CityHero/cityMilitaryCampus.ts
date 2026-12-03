@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import { MASS_VARIANTS, type MassVariant, PropBuilder } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { gate, unionBoxes } from './cityGate';
 
 interface Box {
   x0: number;
@@ -156,9 +157,12 @@ const buildingApron = minAll([...BUILDINGS, ...HANGARS].map((b) => `mcBox(p, ${b
 const helipadMarks = HELIPADS.map(
   (h) => `{
       float r = length(p - ${v2(h.x, h.z)});
-      c = mix(c, paint, mcStroke(r - ${f(h.r)}, 0.8, aa));
-      float hd = min(min(mcBox(p, ${v2(h.x - 2.6, h.z)}, vec2(0.55, 3.6), 0.0), mcBox(p, ${v2(h.x + 2.6, h.z)}, vec2(0.55, 3.6), 0.0)), mcBox(p, ${v2(h.x, h.z)}, vec2(2.6, 0.5), 0.0));
-      c = mix(c, paint, mcIn(hd, aa));
+      // Halka ve H harfi pistin içinde (halka 0.4 m dışa taşar).
+      if (r < ${f(h.r + 0.4)} + aa) {
+        c = mix(c, paint, mcStroke(r - ${f(h.r)}, 0.8, aa));
+        float hd = min(min(mcBox(p, ${v2(h.x - 2.6, h.z)}, vec2(0.55, 3.6), 0.0), mcBox(p, ${v2(h.x + 2.6, h.z)}, vec2(0.55, 3.6), 0.0)), mcBox(p, ${v2(h.x, h.z)}, vec2(2.6, 0.5), 0.0));
+        c = mix(c, paint, mcIn(hd, aa));
+      }
       c = mix(c, yellow, mcStroke(p.x - ${f(h.x)}, 0.3, aa) * step(${f(APRON.z0)}, p.y) * step(p.y, ${f(h.z - h.r - 1)}));
     }`,
 ).join('\n    ');
@@ -191,16 +195,22 @@ export const MILITARY_FRAGMENT = `#include <color_fragment>
 
     // Plaka kenarında çit bitkisi, duvarın iç yüzü boyunca çakıl devriye yolu (yollar sonra üstüne çizilir).
     float edge = min(min(p.x - ${f(LOT.x0)}, ${f(LOT.x1)} - p.x), min(p.y - ${f(LOT.z0)}, ${f(LOT.z1)} - p.y));
-    c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), mcIn(edge - 2.2 + (n2 - 0.5) * 0.6, aa));
-    c = mix(c, gravel, mcIn(abs(edge - 3.9) - 1.1, aa));
+    // Bölümler yalnızca katkılarının sıfırdan büyük olabileceği yerde hesaplanır (cityGate.ts). Çit kenardan 2.5 m,
+    // devriye yolu 5 m (+ aa) içeriye kadar.
+    if (edge < 5.0 + aa) {
+      if (edge < 2.5 + aa) c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), mcIn(edge - 2.2 + (n2 - 0.5) * 0.6, aa));
+      c = mix(c, gravel, mcIn(abs(edge - 3.9) - 1.1, aa));
+    }
 
     // Beton: apronlar ve doğu servis sahası.
     float hard = ${minAll([`mcBox(p, ${box(APRON)}, 1.0)`, `mcBox(p, ${box(NORTH_APRON)}, 0.0)`, `mcBox(p, ${box(EAST_YARD)}, 1.0)`])};
-    c = mix(c, concrete, mcIn(hard, aa));
-    c = mix(c, rimColor, mcIn(abs(hard) - 0.25, aa) * fine);
+    if (hard < 0.25 + aa) {
+      c = mix(c, concrete, mcIn(hard, aa));
+      c = mix(c, rimColor, mcIn(abs(hard) - 0.25, aa) * fine);
+    }
     // Yıkama yerinde ıslak, koyu beton; akaryakıt saçağının altında yağ lekeli beton.
     c = mix(c, concrete * 0.72, mcIn(mcBox(p, ${box(WASH)}, 0.0), aa));
-    c = mix(c, concrete * (0.85 + 0.15 * fbm(p * 0.7)), mcIn(mcBox(p, ${box(FUEL)}, 0.0), aa));
+    ${gate(FUEL, 0, `c = mix(c, concrete * (0.85 + 0.15 * fbm(p * 0.7)), mcIn(mcBox(p, ${box(FUEL)}, 0.0), aa));`)}
 
     // Asfalt: iç yol, otopark ve bağlantısı, kuzey şeridi, araç parkı.
     float road = ${minAll([
@@ -210,16 +220,16 @@ export const MILITARY_FRAGMENT = `#include <color_fragment>
       `mcBox(p, ${box(NORTH_LANE)}, 0.0)`,
       `mcBox(p, ${box(MOTOR_POOL)}, 1.0)`,
     ])};
-    c = mix(c, asphalt, mcIn(road, aa));
-    c = mix(c, rimColor, mcIn(abs(road) - 0.25, aa) * fine * step(${f(LOT.z0 + 0.5)}, p.y) * step(p.y, ${f(LOT.z1 - 0.5)}));
+    if (road < 0.25 + aa) {
+      c = mix(c, asphalt, mcIn(road, aa));
+      c = mix(c, rimColor, mcIn(abs(road) - 0.25, aa) * fine * step(${f(LOT.z0 + 0.5)}, p.y) * step(p.y, ${f(LOT.z1 - 0.5)}));
+    }
     // İç yolun orta kesik çizgisi, kapıda dur çizgisi ve ada.
     c = mix(c, paint, mcStroke(p.x - ${f(ROAD_X)}, 0.15, aa) * step(0.5, fract(p.y / 6.0)) * step(${f(WALL.z0 + 4)}, p.y) * step(p.y, ${f(GATE_ISLAND.z0)}) * fine);
     c = mix(c, paint, mcStroke(p.y - ${f(GATE_ISLAND.z0 - 1)}, 0.4, aa) * step(${f(ROAD.x0)}, p.x) * step(p.x, ${f(ROAD.x1)}) * fine);
-    {
-      float island = mcBox(p, ${box(GATE_ISLAND)}, 0.8);
+    ${gate(GATE_ISLAND, 0.2, `float island = mcBox(p, ${box(GATE_ISLAND)}, 0.8);
       c = mix(c, concrete, mcIn(island, aa));
-      c = mix(c, yellow, mcIn(abs(island) - 0.2, aa) * fine);
-    }
+      c = mix(c, yellow, mcIn(abs(island) - 0.2, aa) * fine);`)}
     float bays = 0.0;
     ${carBays}
     ${truckBays}
@@ -235,24 +245,26 @@ export const MILITARY_FRAGMENT = `#include <color_fragment>
     ${HANGARS.map((h) => `c = mix(c, yellow, mcStroke(p.y - ${f(h.z1 + 1.5)}, 0.3, aa) * step(${f(h.x0)}, p.x) * step(p.x, ${f(h.x1)}) * fine);`).join('\n    ')}
 
     // Taş döşemeler: bina çevresi, karargâh önü, tribün önü, koğuş avlusunun yolları.
-    float paved = ${minAll([
-      `mcBox(p, ${box(FORECOURT)}, 0.0)`,
-      `mcBox(p, ${box(TRIBUNE_COURT)}, 0.0)`,
+    // Koğuş avlusu yolları ve bina çevresi yalnızca kendi alanlarında eklenir: dışarıda değerleri aa'dan büyük,
+    // mcIn(paved, aa) değişmez.
+    float paved = min(mcBox(p, ${box(FORECOURT)}, 0.0), mcBox(p, ${box(TRIBUNE_COURT)}, 0.0));
+    ${gate(BARRACKS_COURT, 0, `paved = ${minAll([
+      'paved',
       `max(abs(p.y - ${f(COURT_Z)}) - 1.6, mcBox(p, ${box(BARRACKS_COURT)}, 0.0))`,
       ...BARRACKS.map((b) => `max(abs(p.x - ${f((b.x0 + b.x1) / 2)}) - 1.6, mcBox(p, ${box(BARRACKS_COURT)}, 0.0))`),
-      `${buildingApron} - 2.4`,
-    ])};
-    c = mix(c, stone, mcIn(paved, aa));
+    ])};`)}
+    ${gate(unionBoxes(...BUILDINGS, ...HANGARS), 2.4, `paved = min(paved, ${buildingApron} - 2.4);`)}
+    if (paved < aa) c = mix(c, stone, mcIn(paved, aa));
 
     // İçtima alanı: açık taş, 6 m'lik granit derzler, kenarda granit bant, karargâhtan tribüne granit aks.
-    {
+    ${gate(PARADE_GROUND, 0, `
       float pg = mcBox(p, ${box(PARADE_GROUND)}, 0.0);
       vec3 floorColor = vec3(0.53, 0.505, 0.455) * grain * (0.95 + 0.1 * n2);
       floorColor = mix(floorColor, granite, max(mcLines(p.x - ${f(HQ_X)}, 6.0, 0.25, aa), mcLines(p.y - ${f(PARADE_GROUND.z0)}, 6.0, 0.25, aa)) * 0.35);
       c = mix(c, floorColor, mcIn(pg, aa));
-      c = mix(c, granite, mcIn(abs(pg + 1.0) - 1.0, aa));
-      c = mix(c, granite, mcIn(abs(p.x - ${f(HQ_X)}) - 1.2, aa) * mcIn(mcBox(p, ${v2(HQ_X, (FORECOURT.z0 + TRIBUNE_COURT.z1) / 2)}, ${v2(10, (TRIBUNE_COURT.z1 - FORECOURT.z0) / 2)}, 0.0), aa));
-    }
+      c = mix(c, granite, mcIn(abs(pg + 1.0) - 1.0, aa));`)}
+    // Karargâhtan tribüne granit aks.
+    ${gate({ x0: HQ_X - 10, x1: HQ_X + 10, z0: FORECOURT.z0, z1: TRIBUNE_COURT.z1 }, 0, `c = mix(c, granite, mcIn(abs(p.x - ${f(HQ_X)}) - 1.2, aa) * mcIn(mcBox(p, ${v2(HQ_X, (FORECOURT.z0 + TRIBUNE_COURT.z1) / 2)}, ${v2(10, (TRIBUNE_COURT.z1 - FORECOURT.z0) / 2)}, 0.0), aa));`)}
 
     diffuseColor.rgb = c;
   }`;

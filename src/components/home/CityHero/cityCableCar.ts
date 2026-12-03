@@ -157,7 +157,9 @@ export const CABLECAR_FRAGMENT = `#include <color_fragment>
 
     // Plaka kenarında çit bitkisi (girişler, yollar ve otobüs cebi aşağıda üstüne çizilir).
     float edge = min(min(p.x - ${f(LOT.x0)}, ${f(LOT.x1)} - p.x), min(p.y - ${f(LOT.z0)}, ${f(LOT.z1)} - p.y));
-    c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), ccIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa));
+    // Bölümler yalnızca katkılarının sıfırdan büyük olabileceği yerde hesaplanır (cityGate.ts). Kenar dalgası en çok
+    // 0.4 m: kenardan 2.8 m + aa içeride katkı sıfır.
+    if (edge < 2.8 + aa) c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), ccIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa));
 
     vec3 gravel = vec3(0.4, 0.34, 0.25) * (0.88 + 0.24 * n2) * grain;
     float joint = max(ccLines(p.x, 1.2, 0.08, aa), ccLines(p.y, 1.2, 0.08, aa));
@@ -166,10 +168,14 @@ export const CABLECAR_FRAGMENT = `#include <color_fragment>
     vec3 asphalt = vec3(0.2, 0.195, 0.19) * (0.88 + 0.24 * n2);
 
     // Hat altı bahçeleri: tepe hattı istasyon ekseninde, doğu hattı z ekseninde.
-    float hill = step(${f(HILL_GARDEN.s0)}, st.x) * ccIn(abs(st.y) - ${f(HILL_GARDEN.half)}, aa);
-    c = mix(c, ccBeds(st.x, st.y, ${f(HILL_GARDEN.half - 1)}, c, gravel, n2, aa), hill);
-    float east = step(${f(EAST_GARDEN.x0)}, p.x) * ccIn(abs(p.y - ${f(EAST_GARDEN.z)}) - ${f(EAST_GARDEN.half)}, aa);
-    c = mix(c, ccBeds(p.x, p.y - ${f(EAST_GARDEN.z)}, ${f(EAST_GARDEN.half - 1)}, c, gravel, n2, aa), east);
+    if (abs(st.y) < ${f(HILL_GARDEN.half)} + aa) {
+      float hill = step(${f(HILL_GARDEN.s0)}, st.x) * ccIn(abs(st.y) - ${f(HILL_GARDEN.half)}, aa);
+      c = mix(c, ccBeds(st.x, st.y, ${f(HILL_GARDEN.half - 1)}, c, gravel, n2, aa), hill);
+    }
+    if (abs(p.y - ${f(EAST_GARDEN.z)}) < ${f(EAST_GARDEN.half)} + aa) {
+      float east = step(${f(EAST_GARDEN.x0)}, p.x) * ccIn(abs(p.y - ${f(EAST_GARDEN.z)}) - ${f(EAST_GARDEN.half)}, aa);
+      c = mix(c, ccBeds(p.x, p.y - ${f(EAST_GARDEN.z)}, ${f(EAST_GARDEN.half - 1)}, c, gravel, n2, aa), east);
+    }
 
     // Batı sokağından meydana çakıl yol.
     c = mix(c, gravel, ccIn(ccSeg(p, vec2(${f(WEST_PATH.ax)}, ${f(WEST_PATH.az)}), vec2(${f(WEST_PATH.bx)}, ${f(WEST_PATH.bz)})) - ${f(WEST_PATH.half)}, aa));
@@ -192,10 +198,12 @@ export const CABLECAR_FRAGMENT = `#include <color_fragment>
 
     // İstasyon meydanı: eksene hizalı traverten, 6 m'de bir granit bant, granit kenar.
     float pd = ccBox(st, vec2(0.0), vec2(${f(PLAZA.halfS)}, ${f(PLAZA.halfT)}), 3.0);
-    vec3 travertine = vec3(0.58, 0.55, 0.49) * grain * (0.94 + 0.12 * n2);
-    travertine = mix(travertine, granite, ccLines(st.x, 6.0, 0.45, aa) * 0.6);
-    c = mix(c, travertine, ccIn(pd, aa));
-    c = mix(c, granite, ccIn(abs(pd + 0.7) - 0.5, aa));
+    if (pd < aa) {
+      vec3 travertine = vec3(0.58, 0.55, 0.49) * grain * (0.94 + 0.12 * n2);
+      travertine = mix(travertine, granite, ccLines(st.x, 6.0, 0.45, aa) * 0.6);
+      c = mix(c, travertine, ccIn(pd, aa));
+      c = mix(c, granite, ccIn(abs(pd + 0.7) - 0.5, aa));
+    }
     // İstasyonun altı: koyu taş (çatının gölgesinde, ışık havuzu ayrıca düşer).
     float under = ccBox(st, ${lbox(STATION_ROOF)}, 1.0);
     c = mix(c, vec3(0.34, 0.33, 0.31) * grain, ccIn(under, aa));

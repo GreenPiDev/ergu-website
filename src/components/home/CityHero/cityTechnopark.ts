@@ -16,6 +16,7 @@
 import * as THREE from 'three';
 import { MASS_VARIANTS, type MassVariant, PropBuilder, type VehicleSpot, parkedVehicles } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { gate, unionBoxes } from './cityGate';
 
 interface Box {
   x0: number;
@@ -184,6 +185,8 @@ float tpLines(float v, float period, float width, float aa){
   return mix(width / period, line, 1.0 - smoothstep(width * 0.6, width * 1.5, aa));
 }
 // Boya bandı: d = 0 eğrisi boyunca w genişliğinde, piksel altına inince ortalama yoğunluğa söner.
+// Çit bitkisi rengi: pahalı gürültü yalnızca kullanıldığı bölümlerde hesaplanır (cityGate.ts).
+vec3 tpHedge(vec2 p){ return vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)); }
 float tpStroke(float d, float w, float aa){ return (1.0 - smoothstep(w * 0.5 - aa, w * 0.5 + aa, abs(d))) * min(1.0, w / aa); }
 // Kutu çerçevesi (çizgi kutunun kenarında).
 float tpFrame(vec2 p, vec2 c, vec2 h, float w, float aa){ return tpStroke(tpBox(p, c, h, 0.0), w, aa); }
@@ -240,6 +243,13 @@ function lotGlsl(lot: Lot) {
     }`;
 }
 
+// Yaya geçitlerinin hepsini kapsayan kutu (aşağıdaki geçitler).
+const crossingBox = unionBoxes(
+  ...AXIS_PATHS.map((w) => ({ x0: w.x0, x1: w.x1, z0: SERVICE_LANE.z0, z1: SERVICE_LANE.z1 })),
+  { x0: WEST_PATH.x0, x1: WEST_PATH.x1, z0: SERVICE_LANE.z0, z1: SERVICE_LANE.z1 },
+  { x0: EAST_LANE.x0, x1: EAST_LANE.x1, z0: SOUTH_WALK.z0, z1: SOUTH_WALK.z1 },
+);
+
 // Bina çevresinde döşeme şeridi.
 const buildingApron = minAll(BUILDINGS.map((b) => `tpBox(p, ${box(b)}, 0.0)`));
 
@@ -267,42 +277,48 @@ export const TECHNOPARK_FRAGMENT = `#include <color_fragment>
     float slab = max(tpLines(p.x, 5.0, 0.12, aa), tpLines(p.y, 5.0, 0.12, aa));
     vec3 concrete = vec3(0.47, 0.46, 0.43) * grain * (0.92 + 0.16 * n2) * (1.0 - 0.12 * slab);
     vec3 asphalt = vec3(0.2, 0.195, 0.19) * (0.88 + 0.24 * n2);
-    vec3 hedge = vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45));
 
     // Plaka kenarında çit bitkisi (yollar sonra üstüne çizilir).
     float edge = min(min(p.x - ${f(LOT.x0)}, ${f(LOT.x1)} - p.x), min(p.y - ${f(LOT.z0)}, ${f(LOT.z1)} - p.y));
-    c = mix(c, hedge, tpIn(edge - 2.2 + (n2 - 0.5) * 0.6, aa));
+    // Kenar dalgası en çok 0.3 m: kenardan 2.5 m + aa içeride katkı sıfır.
+    if (edge < 2.5 + aa) c = mix(c, tpHedge(p), tpIn(edge - 2.2 + (n2 - 0.5) * 0.6, aa));
 
     // Taş döşemeler: meydan, bina çevresi, eksen ve bahçe yolları, havuz çevresi, kafe terası.
     float paved = ${minAll([
       `tpBox(p, ${box(PLAZA)}, 1.0)`,
       ...HUB_WALKS.map((w) => `tpBox(p, ${box(w)}, 0.0)`),
-      ...AXIS_PATHS.map((w) => `tpBox(p, ${box(w)}, 0.0)`),
-      ...CROSS_WALKS.map((w) => `tpBox(p, ${box(w)}, 0.0)`),
       `tpBox(p, ${box(WEST_PATH)}, 0.0)`,
-      `tpBox(p, ${box(POND_WALK)}, 2.0)`,
       `tpBox(p, ${box(CAFE_TERRACE)}, 2.0)`,
       `tpBox(p, ${box(SOUTH_WALK)}, 0.0)`,
       `tpBox(p, ${box(BUS_STOP)}, 0.0) - 1.5`,
-      `${buildingApron} - 2.4`,
     ])};
-    c = mix(c, stone, tpIn(paved, aa));
-    c = mix(c, rimColor, tpIn(abs(paved) - 0.2, aa) * fine * 0.6);
+    // Eksen yolları ve bina çevresi yalnızca kendi alanlarında eklenir. Dışarıda değerleri 0.2 + aa'dan büyüktür: min
+    // değişse de aşağıdaki iki karışımın ağırlığı değişmez (ikisi de 0).
+    ${gate(unionBoxes(...AXIS_PATHS, ...CROSS_WALKS, POND_WALK), 0.2, `paved = ${minAll([
+      'paved',
+      ...AXIS_PATHS.map((w) => `tpBox(p, ${box(w)}, 0.0)`),
+      ...CROSS_WALKS.map((w) => `tpBox(p, ${box(w)}, 0.0)`),
+      `tpBox(p, ${box(POND_WALK)}, 2.0)`,
+    ])};`)}
+    ${gate(unionBoxes(...BUILDINGS), 2.6, `paved = min(paved, ${buildingApron} - 2.4);`)}
+    if (paved < 0.2 + aa) {
+      c = mix(c, stone, tpIn(paved, aa));
+      c = mix(c, rimColor, tpIn(abs(paved) - 0.2, aa) * fine * 0.6);
+    }
     // Meydanda eksene hizalı 6 m'lik granit ızgara, eksende granit bant.
-    {
+    ${gate(PLAZA, 0, `
       float plaza = tpBox(p, ${box(PLAZA)}, 1.0);
       float grid = max(tpLines(p.x - ${f(AXIS_X)}, 6.0, 0.3, aa), tpLines(p.y - ${f(PLAZA.z0)}, 6.0, 0.3, aa));
       c = mix(c, granite, grid * tpIn(plaza, aa) * 0.5);
-      c = mix(c, granite, tpIn(abs(p.x - ${f(AXIS_X)}) - 1.2, aa) * tpIn(plaza, aa));
-    }
+      c = mix(c, granite, tpIn(abs(p.x - ${f(AXIS_X)}) - 1.2, aa) * tpIn(plaza, aa));`)}
 
     // Beton: servis avlusu (yükleme rampalarının önünde sarı çizgi), jeneratör sahanlığı, kort zemini.
-    {
+    // Bordür 0.25 m, jeneratör sahanlığı 1.5 m dışa taşar; rampa çizgileri avlunun içinde (tpIn(yard) çarpanı).
+    ${gate(unionBoxes(SERVICE_YARD, GENERATORS), 1.75, `
       float yard = min(tpBox(p, ${box(SERVICE_YARD)}, 1.0), tpBox(p, ${box(GENERATORS)}, 0.5) - 1.5);
       c = mix(c, concrete, tpIn(yard, aa));
       c = mix(c, rimColor, tpIn(abs(yard) - 0.25, aa) * fine);
-      ${DOCKS.map((d) => `c = mix(c, yellow, tpStroke(abs(p.x - ${f((d.x0 + d.x1) / 2)}) - ${f((d.x1 - d.x0) / 2 + 4)}, 0.3, aa) * step(${f(d.z0)}, p.y) * step(p.y, ${f(d.z1)}) * tpIn(yard, aa) * fine);`).join('\n      ')}
-    }
+      ${DOCKS.map((d) => `c = mix(c, yellow, tpStroke(abs(p.x - ${f((d.x0 + d.x1) / 2)}) - ${f((d.x1 - d.x0) / 2 + 4)}, 0.3, aa) * step(${f(d.z0)}, p.y) * step(p.y, ${f(d.z1)}) * tpIn(yard, aa) * fine);`).join('\n      ')}`)}
 
     // Asfalt: servis yolu, otoparklar, girişler, doğu yolu.
     float road = ${minAll([
@@ -312,29 +328,32 @@ export const TECHNOPARK_FRAGMENT = `#include <color_fragment>
       `tpBox(p, ${box(SOUTH_EXIT)}, 0.0)`,
       `tpBox(p, ${box(EAST_LANE)}, 0.0)`,
     ])};
-    c = mix(c, asphalt, tpIn(road, aa));
-    c = mix(c, rimColor, tpIn(abs(road) - 0.25, aa) * fine * step(${f(LOT.x0 + 0.5)}, p.x) * step(p.x, ${f(LOT.x1 - 0.5)}) * step(${f(LOT.z0 + 0.5)}, p.y) * step(p.y, ${f(LOT.z1 - 0.5)}));
+    if (road < 0.25 + aa) {
+      c = mix(c, asphalt, tpIn(road, aa));
+      c = mix(c, rimColor, tpIn(abs(road) - 0.25, aa) * fine * step(${f(LOT.x0 + 0.5)}, p.x) * step(p.x, ${f(LOT.x1 - 0.5)}) * step(${f(LOT.z0 + 0.5)}, p.y) * step(p.y, ${f(LOT.z1 - 0.5)}));
+    }
     // Servis yolunun orta kesik çizgisi, çıkışlarda dur çizgileri.
     c = mix(c, paint, tpStroke(p.y - ${f((SERVICE_LANE.z0 + SERVICE_LANE.z1) / 2)}, 0.15, aa) * step(0.5, fract(p.x / 6.0)) * step(${f(LOT.x0 + 4)}, p.x) * step(p.x, ${f(SERVICE_LANE.x1 - 2)}) * fine);
     c = mix(c, paint, tpStroke(p.x - ${f(LOT.x0 + 3)}, 0.4, aa) * step(${f(SERVICE_LANE.z0)}, p.y) * step(p.y, ${f(SERVICE_LANE.z1)}) * fine);
     c = mix(c, paint, tpStroke(p.x - ${f(LOT.x0 + 3)}, 0.4, aa) * step(${f(WEST_ENTRY.z0)}, p.y) * step(p.y, ${f(WEST_ENTRY.z1)}) * fine);
     c = mix(c, paint, tpStroke(p.y - ${f(LOT.z1 - 3)}, 0.4, aa) * (step(${f(SOUTH_EXIT.x0)}, p.x) * step(p.x, ${f(SOUTH_EXIT.x1)}) + step(${f(EAST_LANE.x0)}, p.x) * step(p.x, ${f(EAST_LANE.x1)})) * fine);
 
-    ${LOTS.map(lotGlsl).join('\n    ')}
+    // Otopark çizgileri, adalar ve yaya yolu otoparkın içinde (inPark çarpanı).
+    ${LOTS.map((lot) => gate(lot.area, 0, lotGlsl(lot))).join('\n    ')}
 
     // Yaya geçitleri: eksen yolları servis yolunda, güney yolu doğu yolunda.
-    {
+    ${gate(crossingBox, 0, `
       float zx = step(0.5, fract(p.x / 1.2));
       float zz = step(0.5, fract(p.y / 1.2));
       float crossings = 0.0;
       ${AXIS_PATHS.map((w) => `crossings = max(crossings, tpIn(tpBox(p, ${box({ x0: w.x0, x1: w.x1, z0: SERVICE_LANE.z0, z1: SERVICE_LANE.z1 })}, 0.0), aa) * zz);`).join('\n      ')}
       crossings = max(crossings, tpIn(tpBox(p, ${box({ x0: WEST_PATH.x0, x1: WEST_PATH.x1, z0: SERVICE_LANE.z0, z1: SERVICE_LANE.z1 })}, 0.0), aa) * zz);
       crossings = max(crossings, tpIn(tpBox(p, ${box({ x0: EAST_LANE.x0, x1: EAST_LANE.x1, z0: SOUTH_WALK.z0, z1: SOUTH_WALK.z1 })}, 0.0), aa) * zx);
-      c = mix(c, paint, crossings * mix(0.35, 1.0, fine));
-    }
+      c = mix(c, paint, crossings * mix(0.35, 1.0, fine));`)}
 
     // Kortlar: koyu yeşil kenar payı, tenis kortları deniz yeşili, basketbol kiremit, beyaz çizgiler.
-    {
+    // Kortlar ve çizgileri kenar payının içinde, bordür 0.25 m dışa taşar.
+    ${gate(COURT_PAD, 0.25, `
       float pad = tpBox(p, ${box(COURT_PAD)}, 1.0);
       c = mix(c, vec3(0.13, 0.22, 0.18) * grain, tpIn(pad, aa));
       c = mix(c, rimColor, tpIn(abs(pad) - 0.25, aa) * fine);
@@ -342,21 +361,25 @@ export const TECHNOPARK_FRAGMENT = `#include <color_fragment>
       ${TENNIS.map(([x, z]) => `c = mix(c, vec3(0.2, 0.34, 0.31) * grain, tpIn(tpBox(p, ${v2(x, z)}, vec2(8.0, 17.5), 0.0), aa));\n      lines = max(lines, tpTennis(p, ${v2(x, z)}, aa));`).join('\n      ')}
       c = mix(c, vec3(0.46, 0.23, 0.15) * grain, tpIn(tpBox(p, ${v2(BASKET.x, BASKET.z)}, vec2(16.0, 9.5), 0.0), aa));
       lines = max(lines, tpBasket(p, ${v2(BASKET.x, BASKET.z)}, aa));
-      c = mix(c, vec3(0.86, 0.85, 0.8), lines * mix(0.4, 1.0, fine));
-    }
+      c = mix(c, vec3(0.86, 0.85, 0.8), lines * mix(0.4, 1.0, fine));`)}
 
     // Çiçek tarhları (taş bordür) ve yansıma havuzunun taş bordürü (su yüzeyi Technopark_Pond).
-    {
-      float beds = ${minAll([...BEDS, ...GARDEN_BEDS].map((b) => `tpBox(p, ${box(b)}, 3.0)`))};
+    // Tarhlar iki grupta (eksen ve kafe önü), her grup kendi alanında eklenir; bordür 0.3 m dışa taşar.
+    float beds = 1e3;
+    ${gate(unionBoxes(...BEDS), 0.3, `beds = min(beds, ${minAll(BEDS.map((b) => `tpBox(p, ${box(b)}, 3.0)`))});`)}
+    ${gate(unionBoxes(...GARDEN_BEDS), 0.3, `beds = min(beds, ${minAll(GARDEN_BEDS.map((b) => `tpBox(p, ${box(b)}, 3.0)`))});`)}
+    if (beds < 0.3 + aa) {
       float clump = h12(floor(p * 0.9));
       vec3 bloom = clump < 0.3 ? vec3(0.55, 0.3, 0.38) : clump < 0.55 ? vec3(0.62, 0.55, 0.26) : clump < 0.75 ? vec3(0.4, 0.34, 0.52) : vec3(0.68, 0.64, 0.58);
-      vec3 bedColor = mix(hedge * 1.3, bloom * (0.85 + 0.2 * n2), mix(0.55, smoothstep(0.35, 0.6, fbm(p * 0.7)), fine));
+      vec3 bedColor = mix(tpHedge(p) * 1.3, bloom * (0.85 + 0.2 * n2), mix(0.55, smoothstep(0.35, 0.6, fbm(p * 0.7)), fine));
       c = mix(c, bedColor, tpIn(beds, aa));
       c = mix(c, stone, tpIn(abs(beds) - 0.3, aa));
+    }
+    // Havuz bordürü 1.2 m dışa taşar.
+    ${gate(POND, POND_RIM, `
       float pond = tpBox(p, ${box(POND)}, 1.0);
       c = mix(c, vec3(0.62, 0.59, 0.54) * grain, tpIn(abs(pond - ${f(POND_RIM / 2)}) - ${f(POND_RIM / 2)}, aa));
-      c = mix(c, vec3(0.16, 0.24, 0.25), tpIn(pond, aa));
-    }
+      c = mix(c, vec3(0.16, 0.24, 0.25), tpIn(pond, aa));`)}
 
     diffuseColor.rgb = c;
   }`;

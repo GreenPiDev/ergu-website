@@ -18,6 +18,7 @@
 import * as THREE from 'three';
 import { MASS_VARIANTS, type MassVariant, PropBuilder, type VehicleSpot, parkedVehicles } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { discBox, gate, pointsBox, unionBoxes as union } from './cityGate';
 
 interface Box {
   x0: number;
@@ -171,6 +172,7 @@ const box = (b: Box) => `${v2((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)}, ${v2((b.x1
 const inBox = (b: Box, x: number, z: number, pad = 0) => x > b.x0 - pad && x < b.x1 + pad && z > b.z0 - pad && z < b.z1 + pad;
 const pad = (b: Box, d: number): Box => ({ x0: b.x0 - d, x1: b.x1 + d, z0: b.z0 - d, z1: b.z1 + d });
 const minAll = (terms: string[]) => terms.reduce((a, b) => `min(${a}, ${b})`);
+const discGate = (d: Disc) => discBox(d.x, d.z, d.r);
 
 // Yörünge meydanındaki gezegen işaretleri: her halkada sabit bir açıda (kameradan görünsün diye halkalara dağılmış).
 const orbitMarks = RINGS.map((r, k) => {
@@ -218,6 +220,7 @@ const parkingBays = ROWS.map(
 ).join('\n    ');
 // Bina çevresinde döşeme şeridi (temel kaldırımı).
 const buildingApron = minAll(BUILDINGS.map((b) => `snBox(p, ${box(b)}, 0.0)`));
+const gardenPathBox = pointsBox(GARDEN_PATHS.flatMap(([ax, az, bx, bz]) => [[ax, az], [bx, bz]] as [number, number][]));
 const gardenPaths = minAll(GARDEN_PATHS.map(([ax, az, bx, bz]) => `snSeg(p, ${v2(ax, az)}, ${v2(bx, bz)})`));
 const pondDistance = `((length((p - ${v2(POND.x, POND.z)}) / ${v2(POND.rx, POND.rz)}) - 1.0) * ${f(POND.rz)})`;
 
@@ -238,16 +241,19 @@ export const SCIENCE_FRAGMENT = `#include <color_fragment>
     vec3 c = vec3(0.12, 0.19, 0.065) * (0.82 + 0.36 * n1);
     c *= 1.0 + (step(0.5, fract((p.x * 0.2 + p.y) / 9.0)) - 0.5) * 0.12 * mow;
     // Çayırlar: biçilmemiş, kuru tonlu, kır çiçeği benekleri; kenarları dalgalı.
+    // Kenar dalgası en çok 4 m, sabit yumuşatma 2 m: kutunun 6 m dışında katkı sıfır.
     float meadow = 0.0;
-    ${MEADOWS.map((b) => `meadow = max(meadow, snIn(snBox(p, ${box(b)}, 6.0) + (n2 - 0.5) * 8.0, 2.0));`).join('\n    ')}
-    vec3 wild = vec3(0.2, 0.22, 0.09) * (0.8 + 0.4 * fbm(p * 0.3));
-    float bloom = step(0.965, h12(floor(p * 1.7))) * fine;
-    wild = mix(wild, mix(vec3(0.5, 0.46, 0.34), vec3(0.42, 0.3, 0.34), h12(floor(p * 1.7) + 3.1)), bloom * 0.6);
-    c = mix(c, wild, meadow);
+    ${MEADOWS.map((b) => gate(b, 6, `meadow = max(meadow, snIn(snBox(p, ${box(b)}, 6.0) + (n2 - 0.5) * 8.0, 2.0));`)).join('\n    ')}
+    if (meadow > 0.0) {
+      vec3 wild = vec3(0.2, 0.22, 0.09) * (0.8 + 0.4 * fbm(p * 0.3));
+      float bloom = step(0.965, h12(floor(p * 1.7))) * fine;
+      wild = mix(wild, mix(vec3(0.5, 0.46, 0.34), vec3(0.42, 0.3, 0.34), h12(floor(p * 1.7) + 3.1)), bloom * 0.6);
+      c = mix(c, wild, meadow);
+    }
 
     // Plaka kenarında çit bitkisi (yollar ve kapılar sonra üstüne çizilir).
     float edge = min(min(p.x - ${f(LOT.x0)}, ${f(LOT.x1)} - p.x), min(p.y - ${f(LOT.z0)}, ${f(LOT.z1)} - p.y));
-    c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), snIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa));
+    if (edge < 2.8 + aa) c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), snIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa));
 
     vec3 gravel = vec3(0.4, 0.34, 0.25) * (0.88 + 0.24 * n2) * grain;
     float joint = max(snLines(p.x, 1.2, 0.08, aa), snLines(p.y, 1.2, 0.08, aa));
@@ -259,26 +265,25 @@ export const SCIENCE_FRAGMENT = `#include <color_fragment>
     vec3 soil = vec3(0.17, 0.11, 0.07) * (0.9 + 0.2 * n2);
 
     // Gözlemevi: çakıl avlu ve güneye çakıl yol.
-    c = mix(c, gravel, snIn(snBox(p, ${box(COMPOUND)}, 2.0), aa));
-    c = mix(c, gravel, snIn(snBox(p, ${box(COMPOUND_PATH)}, 0.5), aa));
+    ${gate(union(COMPOUND, COMPOUND_PATH), 0, `c = mix(c, gravel, snIn(snBox(p, ${box(COMPOUND)}, 2.0), aa));
+      c = mix(c, gravel, snIn(snBox(p, ${box(COMPOUND_PATH)}, 0.5), aa));`)}
 
     // Deneme parselleri: çakıl kenar, içinde sıra sıra ekin, 15 m'de bir çakıl geçit.
-    {
+    float row = fract((p.y - ${f(PLOTS.z0)}) / 1.6);
+    float rowAa = max(fwidth(row), 1e-4);
+    ${gate(PLOTS, 0, `
       float bd = snBox(p, ${box(PLOTS)}, 1.0);
-      float row = fract((p.y - ${f(PLOTS.z0)}) / 1.6);
       float rowHash = h12(vec2(floor((p.y - ${f(PLOTS.z0)}) / 9.6), floor((p.x - ${f(PLOTS.x0)}) / 15.0) + 4.7));
       vec3 crop = rowHash < 0.35 ? vec3(0.13, 0.2, 0.06) : rowHash < 0.65 ? vec3(0.24, 0.27, 0.1) : rowHash < 0.85 ? vec3(0.3, 0.26, 0.12) : vec3(0.2, 0.17, 0.2);
       crop *= 0.8 + 0.4 * n2;
-      float rowAa = max(fwidth(row), 1e-4);
       float cropMask = mix(0.55, smoothstep(0.3 - rowAa, 0.3 + rowAa, row) * (1.0 - smoothstep(0.85 - rowAa, 0.85 + rowAa, row)), fine);
       float aisle = max(snLines(p.x - ${f(PLOTS.x0)}, 15.0, 1.4, aa), snLines(p.y - ${f(PLOTS.z0)}, 28.8, 1.4, aa));
       c = mix(c, gravel, snIn(bd, aa));
-      c = mix(c, mix(mix(soil, crop, cropMask), gravel, aisle), snIn(bd + 1.4, aa));
-    }
+      c = mix(c, mix(mix(soil, crop, cropMask), gravel, aisle), snIn(bd + 1.4, aa));`)}
 
     // Yağmur suyu göleti: çevresinde çakıl yol, sazlık kenar, koyu su.
-    {
-      float pd = ${pondDistance};
+    float pd = ${pondDistance};
+    if (pd < 6.2 + aa) {
       c = mix(c, gravel, snIn(abs(pd - 5.0) - 1.2, aa));
       c = mix(c, vec3(0.16, 0.2, 0.08) * (0.7 + 0.6 * fbm(p * 0.6)), snIn(pd - 1.2 + (n2 - 0.5) * 1.4, aa));
       c = mix(c, vec3(0.06, 0.1, 0.1) * (0.9 + 0.2 * n2) + vec3(0.04) * fbm(p * 0.15), snIn(pd + 1.5, aa));
@@ -291,31 +296,36 @@ export const SCIENCE_FRAGMENT = `#include <color_fragment>
       `snBox(p, ${box(ACCESS)}, 0.0)`,
       `snBox(p, ${box(PARKING)}, 0.8)`,
     ])};
-    c = mix(c, asphalt, snIn(road, aa));
-    float bays = 0.0;
+    if (road < aa) c = mix(c, asphalt, snIn(road, aa));
+    // Park çizgileri, otopark bordürü ve ağaç adaları otoparkın içinde (bordür 0.25 m dışa taşar).
+    ${gate(PARKING, 0.25, `float bays = 0.0;
     ${parkingBays}
     c = mix(c, rimColor, bays * fine);
     c = mix(c, rimColor, snIn(abs(snBox(p, ${box(PARKING)}, 0.8)) - 0.25, aa) * fine);
-    ${islandBoxes.map((b) => `{ float d = snBox(p, ${box(b)}, 0.6); c = mix(c, vec3(0.1, 0.17, 0.06) * (0.85 + 0.3 * n2), snIn(d + 0.3, aa)); c = mix(c, rimColor, snIn(abs(d + 0.15) - 0.15, aa) * fine); }`).join('\n    ')}
+    ${islandBoxes.map((b) => `{ float d = snBox(p, ${box(b)}, 0.6); c = mix(c, vec3(0.1, 0.17, 0.06) * (0.85 + 0.3 * n2), snIn(d + 0.3, aa)); c = mix(c, rimColor, snIn(abs(d + 0.15) - 0.15, aa) * fine); }`).join('\n    ')}`)}
     // Yükleme alanında sarı çizgiler.
-    {
+    ${gate(LOADING, 0, `
       float yard = snLines(p.x - ${f(LOADING.x0)}, 7.0, 0.15, aa) * step(${f(LOADING.z0 + 1)}, p.y) * step(p.y, ${f(LOADING.z1)}) * step(${f(LOADING.x0)}, p.x) * step(p.x, ${f(LOADING.x1)});
-      c = mix(c, vec3(0.64, 0.5, 0.18), yard * fine * 0.8);
-    }
+      c = mix(c, vec3(0.64, 0.5, 0.18), yard * fine * 0.8);`)}
 
     // Taş döşemeler: bina çevresi, laboratuvar önü, yürüyüş yolu, avlu yolları, hol önü, kule önü.
+    // Avlu yolları ve bina çevresi yalnızca kendi alanlarında eklenir: dışarıda değerleri aa'dan büyüktür, min değişse de
+    // snIn(paved, aa) değişmez.
     float paved = ${minAll([
       `snBox(p, ${box(LAB_COURT)}, 0.0)`,
       `snBox(p, ${box(WALK)}, 0.0)`,
       `snBox(p, ${box(HALL_COURT)}, 0.0)`,
       `snBox(p, ${box(TOWER_COURT)}, 2.0)`,
+    ])};
+    ${gate(union(...QUADS), 0, `paved = ${minAll([
+      'paved',
       ...QUADS.map((q) => `max(abs(p.x - ${f(QUAD_X)}) - 2.0, snBox(p, ${box(q)}, 0.0))`),
       ...QUADS.map((q) => `max(abs(p.y - ${f((q.z0 + q.z1) / 2)}) - 1.5, snBox(p, ${box(q)}, 0.0))`),
-      `${buildingApron} - 2.4`,
-    ])};
-    c = mix(c, stone, snIn(paved, aa));
+    ])};`)}
+    ${gate(union(...BUILDINGS), 2.4, `paved = min(paved, ${buildingApron} - 2.4);`)}
+    if (paved < aa) c = mix(c, stone, snIn(paved, aa));
     // Kule önünde 6 m granit ızgara, yanaşma döngüsü bunun üstünde kalır.
-    {
+    ${gate(TOWER_COURT, 0.25, `
       float court = snBox(p, ${box(TOWER_COURT)}, 2.0);
       float grid = max(snLines(p.x - 800.0, 6.0, 0.3, aa), snLines(p.y + 165.0, 6.0, 0.3, aa));
       c = mix(c, granite, grid * snIn(court, aa) * 0.45);
@@ -325,36 +335,35 @@ export const SCIENCE_FRAGMENT = `#include <color_fragment>
       // Döngünün ortası bitki adası, kenarında bordür.
       float island = snBox(p, ${box(DROP_ISLAND)}, 1.5);
       c = mix(c, vec3(0.08, 0.14, 0.05) * (0.8 + 0.4 * fbm(p * 0.5)), snIn(island, aa));
-      c = mix(c, rimColor, snIn(abs(island) - 0.2, aa) * fine);
-    }
+      c = mix(c, rimColor, snIn(abs(island) - 0.2, aa) * fine);`)}
     // Araştırma avlularında yağmur bahçeleri: yolların iki yanında koyu bitki şeritleri.
-    ${QUADS.map((q) => `c = mix(c, vec3(0.07, 0.13, 0.05) * (0.75 + 0.5 * fbm(p * 0.5)), snIn(abs(abs(p.y - ${f((q.z0 + q.z1) / 2)}) - 6.0) - 2.2 + (n2 - 0.5) * 1.2, aa) * snIn(snBox(p, ${box(pad(q, -6))}, 0.0), aa) * step(4.0, abs(p.x - ${f(QUAD_X)})));`).join('\n    ')}
+    ${QUADS.map((q) => gate(pad(q, -6), 0, `c = mix(c, vec3(0.07, 0.13, 0.05) * (0.75 + 0.5 * fbm(p * 0.5)), snIn(abs(abs(p.y - ${f((q.z0 + q.z1) / 2)}) - 6.0) - 2.2 + (n2 - 0.5) * 1.2, aa) * snIn(snBox(p, ${box(pad(q, -6))}, 0.0), aa) * step(4.0, abs(p.x - ${f(QUAD_X)})));`)).join('\n    ')}
 
     // Bilim parkı: çakıl yollar ve taş meydancıklar.
-    c = mix(c, gravel, snIn(${gardenPaths} - ${f(GARDEN_PATH_HALF)}, aa));
-    ${PADS.map((d) => `{ float r = length(p - ${v2(d.x, d.z)}); c = mix(c, stone, snIn(r - ${f(d.r)}, aa)); c = mix(c, granite, snIn(abs(r - ${f(d.r - 0.6)}) - 0.35, aa)); }`).join('\n    ')}
+    ${gate(gardenPathBox, GARDEN_PATH_HALF, `c = mix(c, gravel, snIn(${gardenPaths} - ${f(GARDEN_PATH_HALF)}, aa));`)}
+    ${PADS.map((d) => gate(discGate(d), 0, `float r = length(p - ${v2(d.x, d.z)}); c = mix(c, stone, snIn(r - ${f(d.r)}, aa)); c = mix(c, granite, snIn(abs(r - ${f(d.r - 0.6)}) - 0.35, aa));`)).join('\n    ')}
     // Güneş saati: saat çizgileri (gölge çubuğunun dibinden, 15 derecede bir) ve granit uçlu kadran.
-    {
+    // Kadran, güneş saati diskinin içinde (snIn çarpanı).
+    ${gate(discGate(SUNDIAL), 0, `
       vec2 q = p - ${v2(SUNDIAL.x, SUNDIAL.z + 5)};
       float a = atan(q.x, q.y);
       float r = length(q);
       float hourLine = abs(fract(a / 0.2618 + 0.5) - 0.5) * 0.2618 * r;
       float dial = step(r, ${f(SUNDIAL.r + 3)}) * step(2.0, r) * step(abs(a), 1.6) * snIn(length(p - ${v2(SUNDIAL.x, SUNDIAL.z)}) - ${f(SUNDIAL.r - 1.2)}, aa);
-      c = mix(c, granite, snStroke(hourLine, 0.18, aa) * dial);
-    }
+      c = mix(c, granite, snStroke(hourLine, 0.18, aa) * dial);`)}
 
     // Teleferik meydanı: traverten, hat boyunca granit bantlar, istasyonun altı gölgeli taş.
-    {
+    ${gate(STATION_PLAZA, 0, `
       float plaza = snBox(p, ${box(STATION_PLAZA)}, 0.0);
       float bands = snLines(p.y + 330.0, 5.0, 0.4, aa);
       vec3 floorColor = mix(travertine, granite, bands * 0.6);
       floorColor *= 1.0 - 0.18 * snIn(snBox(p, ${box(STATION)}, 1.0), aa);
       c = mix(c, floorColor, snIn(plaza, aa));
-      c = mix(c, granite, snIn(abs(plaza + 0.6) - 0.6, aa) * snIn(plaza, aa));
-    }
+      c = mix(c, granite, snIn(abs(plaza + 0.6) - 0.6, aa) * snIn(plaza, aa));`)}
 
     // Gezinti aksı: taş, iki kenarda granit bant, ağaç havuzları, ortada güneş sistemi yürüyüşü.
-    {
+    // Ağaç havuzları, bronz çizgi, Güneş ve gezegenler aksın içinde (bronz çizgi eksende, yarı genişlikten çok ince).
+    ${gate(PROMENADE, 0, `
       float pr = snBox(p, ${box(PROMENADE)}, 0.0);
       c = mix(c, stone, snIn(pr, aa));
       c = mix(c, granite, snIn(abs(abs(p.y - ${f(PROMENADE_Z)}) - 5.4) - 0.3, aa) * snIn(pr, aa));
@@ -363,12 +372,13 @@ export const SCIENCE_FRAGMENT = `#include <color_fragment>
       // Güneş sistemi yürüyüşü: aksın ortasında ince bronz çizgi, Güneş ve gezegenler bronz diskler.
       c = mix(c, bronze, snStroke(p.y - ${f(PROMENADE_Z)}, 0.12, aa) * step(${f(SUN_X)}, p.x) * step(p.x, ${f(planetX(PLANETS[PLANETS.length - 1].au))}) * fine);
       c = mix(c, bronze * 1.25, snIn(length(p - ${v2(SUN_X, PROMENADE_Z)}) - 2.6, aa));
-      ${PLANETS.map((planet) => `c = mix(c, bronze, snIn(length(p - ${v2(planetX(planet.au), PROMENADE_Z)}) - ${f(planet.r + 0.4)}, aa));`).join('\n      ')}
-    }
+      ${PLANETS.map((planet) => `c = mix(c, bronze, snIn(length(p - ${v2(planetX(planet.au), PROMENADE_Z)}) - ${f(planet.r + 0.4)}, aa));`).join('\n      ')}`)}
 
     // Yörünge meydanı: açık taş, kaidenin çevresinde koyu bant, sekiz granit halka, gezegen işaretleri, kenarda granit.
-    {
-      float r = length(p - ${v2(DOME.x, DOME.z)});
+    // Yörünge meydanının bütün parçaları ORBIT_R yarıçapının içinde.
+    float orbitR = length(p - ${v2(DOME.x, DOME.z)});
+    if (orbitR < ${f(ORBIT_R)} + aa) {
+      float r = orbitR;
       float plaza = r - ${f(ORBIT_R)};
       vec3 floorColor = travertine * (1.0 - 0.06 * snLines(atan(p.y - ${f(DOME.z)}, p.x - ${f(DOME.x)}) * r, 3.0, 0.1, aa));
       c = mix(c, floorColor, snIn(plaza, aa));

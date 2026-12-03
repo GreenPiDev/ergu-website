@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import { MassBuilder, PropBuilder, type VehicleSpot, parkedVehicles } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { gate as gateGlsl } from './cityGate';
 
 interface Box {
   x0: number;
@@ -107,17 +108,23 @@ export const GREENHOUSE_FRAGMENT = `#include <color_fragment>
 
     // Çit boyunca çit bitkisi, sokağa açılan girişlerde boşluk.
     float edge = min(min(p.x - ${f(FENCE.x0)}, ${f(FENCE.x1)} - p.x), min(p.y - ${f(FENCE.z0)}, ${f(FENCE.z1)} - p.y));
-    float gate = 0.0;
-    ${GATES.map((g) => `gate = max(gate, step(${f(g.x0)}, p.x) * step(p.x, ${f(g.x1)}) * step(${f(g.z0 - 2)}, p.y));`).join('\n    ')}
-    float hedge = ghIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa) * (1.0 - gate);
-    c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    // Bölümler yalnızca katkılarının sıfırdan büyük olabileceği yerde hesaplanır (cityGate.ts). Kenar dalgası en çok
+    // 0.4 m: çitten 2.8 m + aa içeride katkı sıfır.
+    if (edge < 2.8 + aa) {
+      float gate = 0.0;
+      ${GATES.map((g) => `gate = max(gate, step(${f(g.x0)}, p.x) * step(p.x, ${f(g.x1)}) * step(${f(g.z0 - 2)}, p.y));`).join('\n      ')}
+      float hedge = ghIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa) * (1.0 - gate);
+      c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    }
 
     // Seranın çevresinde beton şerit, içinde beyaz zemin örtüsü ve beton koridor.
     float gd = ghBox(p, ${box(GLASS)}, 0.0);
-    c = mix(c, concrete, ghIn(gd - 1.2, aa));
-    vec3 cover = vec3(0.6, 0.6, 0.57) * grain * (0.94 + 0.08 * n2);
-    cover = mix(cover, concrete, ghIn(abs(p.y - ${f(CORRIDOR.z)}) - ${f(CORRIDOR.half)}, aa));
-    c = mix(c, cover, ghIn(gd, aa));
+    if (gd < 1.2 + aa) {
+      c = mix(c, concrete, ghIn(gd - 1.2, aa));
+      vec3 cover = vec3(0.6, 0.6, 0.57) * grain * (0.94 + 0.08 * n2);
+      cover = mix(cover, concrete, ghIn(abs(p.y - ${f(CORRIDOR.z)}) - ${f(CORRIDOR.half)}, aa));
+      c = mix(c, cover, ghIn(gd, aa));
+    }
 
     // Servis yolları: batıda çakıl, doğuda ve silolara giden kolda asfalt.
     c = mix(c, gravel, ghIn(ghBox(p, ${box(WEST_ROAD)}, 0.3), aa));
@@ -125,14 +132,18 @@ export const GREENHOUSE_FRAGMENT = `#include <color_fragment>
     c = mix(c, asphalt, ghIn(road, aa));
 
     // Silo ve tank plakaları: 4 m derzli beton.
-    vec2 jc = abs(fract(p / 4.0) - 0.5) * 2.0;
-    float joint = smoothstep(0.9, 0.96, max(jc.x, jc.y)) * fine;
     float slab = min(ghBox(p, ${box(SILO_SLAB)}, 0.5), ghBox(p, ${box(TANK_SLAB)}, 0.5));
-    c = mix(c, concrete * (1.0 - 0.15 * joint), ghIn(slab, aa));
+    if (slab < aa) {
+      vec2 jc = abs(fract(p / 4.0) - 0.5) * 2.0;
+      float joint = smoothstep(0.9, 0.96, max(jc.x, jc.y)) * fine;
+      c = mix(c, concrete * (1.0 - 0.15 * joint), ghIn(slab, aa));
+    }
 
     // Servis avlusu: asfalt, rampa önünde kamyon yerlerini ayıran açık çizgiler, girişlerde kaldırıma uzanan döşeme.
     float yard = min(ghBox(p, ${box(YARD)}, 0.5), ghBox(p, ${box(PARKING)}, 0.5));
     ${GATES.map((g) => `yard = min(yard, ghBox(p, ${box(g)}, 0.3));`).join('\n    ')}
+    // Avlunun bütün katkıları avlunun içinde; bordür 0.2 m dışa taşar.
+    if (yard < 0.2 + aa) {
     vec3 tar = asphalt * (1.0 - 0.08 * smoothstep(0.55, 0.8, fbm(p * 0.3)));
     float dockLine = 0.0;
     ${DOCKS.map((x) => `dockLine = max(dockLine, ghIn(abs(abs(p.x - ${f(x)}) - 2.6) - 0.08, aa) * step(${f(CANOPY.z1 - 6)}, p.y) * step(p.y, -84.0));`).join('\n    ')}
@@ -143,29 +154,32 @@ export const GREENHOUSE_FRAGMENT = `#include <color_fragment>
     tar = mix(tar, vec3(0.7, 0.68, 0.64), bays * fine * 0.85);
     c = mix(c, tar, ghIn(yard, aa));
     c = mix(c, curb, ghIn(abs(yard) - 0.2, aa) * fine * 0.8);
+    }
 
     // İdare binasının önü: taş döşeme, 1.5 m derzler.
-    vec2 sj = abs(fract(p / 1.5) - 0.5) * 2.0;
+    ${gateGlsl(FORECOURT, 0, `vec2 sj = abs(fract(p / 1.5) - 0.5) * 2.0;
     float stone = smoothstep(0.86, 0.94, max(sj.x, sj.y)) * fine;
-    c = mix(c, vec3(0.53, 0.5, 0.45) * grain * (1.0 - 0.12 * stone), ghIn(ghBox(p, ${box(FORECOURT)}, 1.0), aa));
+    c = mix(c, vec3(0.53, 0.5, 0.45) * grain * (1.0 - 0.12 * stone), ghIn(ghBox(p, ${box(FORECOURT)}, 1.0), aa));`)}
 
     // Yağmur suyu havuzu: beton kenar, koyu kaplama (üstünde su yüzeyi ayrı mesh).
     float bd = ghBox(p, ${box(BASIN)}, 2.0);
-    c = mix(c, vec3(0.07, 0.09, 0.09), ghIn(bd, aa));
-    c = mix(c, concrete, ghIn(abs(bd) - 1.0, aa));
+    if (bd < 1.0 + aa) {
+      c = mix(c, vec3(0.07, 0.09, 0.09), ghIn(bd, aa));
+      c = mix(c, concrete, ghIn(abs(bd) - 1.0, aa));
+    }
 
     // Saksı fidanlığı: çakıl üstünde 1.6 m'lik yataklar, her 6 m'lik parça kendi bitkisi. Uzakta ortalama ton.
-    float nd = ghBox(p, ${box(NURSERY)}, 0.8);
-    float bedRow = floor((p.y - ${f(NURSERY.z0)}) / 2.4);
     float bedV = fract((p.y - ${f(NURSERY.z0)}) / 2.4);
     float bedAa = max(fwidth(bedV), 1e-4);
+    ${gateGlsl(NURSERY, 0, `float nd = ghBox(p, ${box(NURSERY)}, 0.8);
+    float bedRow = floor((p.y - ${f(NURSERY.z0)}) / 2.4);
     float bedMask = mix(0.66, smoothstep(0.17 - bedAa, 0.17 + bedAa, bedV) * (1.0 - smoothstep(0.83 - bedAa, 0.83 + bedAa, bedV)), fine);
     float bk = h12(vec2(bedRow, floor(p.x / 6.0)) + 2.3);
     vec3 plant = bk < 0.55 ? vec3(0.1, 0.17, 0.07) : bk < 0.75 ? vec3(0.18, 0.24, 0.09) : bk < 0.88 ? vec3(0.42, 0.26, 0.26) : vec3(0.5, 0.42, 0.2);
     // Saksılar tek tek: 0.6 m'lik benek (yakında seçilir).
     plant *= 0.8 + 0.4 * h12(floor(p / 0.6)) * fine + 0.2 * n2;
     vec3 nursery = mix(gravel, plant, bedMask * ghIn(nd + 1.2, aa));
-    c = mix(c, nursery, ghIn(nd, aa));
+    c = mix(c, nursery, ghIn(nd, aa));`)}
 
     diffuseColor.rgb = c;
   }`;

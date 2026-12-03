@@ -271,6 +271,14 @@
 - **Kamera:** panel açıkken sahne kalan alanın ortasına süzülür (`CameraDirector.setFrameInset`, `setViewOffset` ile izdüşüm kaydırması; seçim ışınları doğru kalır).
 - Tarayıcıda ve gerçek bucket'ta test edilmedi.
 
+### Ana sayfa şehri: akıcılık (2026-12-03)
+
+- **Ölçüm (M1, 2560×1233 pencere, `?perf=1`):** darboğaz ekran kartıydı (ana iş parçacığı ~4 ms). Kare boşta ~26 ms (~38 fps), şimdi tam çözünürlükte 15-16 ms; uçuşta da aynı. Ekran kartı zamanlayıcısı bu makinede güvenilir değil: sahne `window.__cityPerf.setFrameloop('never')` ile dondurulup 20 kez çizilerek ve `readPixels` ile beklenerek ölçüldü (`CityPerfProbe`, yalnızca geliştirmede).
+- **Peyzaj shader'ları:** tesis zeminleri her pikselde bütün bölümleri hesaplıyordu, en pahalı iş buydu. Bölümler artık katkılarının sıfırdan büyük olabileceği kutunun içinde hesaplanır (`cityGate.ts`, on iki peyzaj). Görüntü değişmez: eski ve yeni shader aynı karede piksel piksel karşılaştırıldı (dört mesafe, en fazla 1-2 bayt 1/255 yuvarlama farkı). Bilim merkezine orta mesafeden bakarken kare 37.6 → 11.7 ms. Yeni bölüm eklenirken aynı kural uygulanmalı: dışarıda bütün karışım ağırlıkları tam 0 olacak kadar pay, dallanma içinde `fwidth` yok.
+- **Gölge haritası:** uçuş, yakınlaşma ve kaydırmada her karede yeniden çiziliyordu; alan artık basamaklarla ilerler, harita en fazla 4 karede bir çizilir.
+- **Uyarlanabilir çözünürlük** (`cityResolution.ts`): kare 2 sn boyunca 18.5 ms'yi aşarsa çözünürlük %90'a iner, rahatlarsa geri çıkar. Alt sınır %90: %75 büyük ekranda bulanıktı, kullanıcı bulanıklık istemedi. Bu makinede peyzaj işinden sonra devreye girmiyor.
+- **Diğer:** başka sayfaya geçerken perde gelince şehir çizilmez (`usePageCurtain`); ürün panelinde `backdrop-filter` kaldırıldı (her karede yeniden bulanıklaştırılıyordu); `setViewOffset` en-boy oranını bozuyordu, düzeltildi.
+
 ### Endüstri sayfaları (2026-12-03)
 
 - **Menü:** "Endüstri" kendi sayfası olan grup oldu (`INDUSTRIES_NAV`, `/industries`): başlık sayfaya gider, ok alt menüyü açar; mobilde "Tümünü Gör" satırı çıkar. TR menü adı "Petrol Gaz" → "Petrol & Gaz".

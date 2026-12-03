@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { MASS_VARIANTS, MassBuilder, PropBuilder, type VehicleSpot, parkedVehicles } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { gate, unionBoxes } from './cityGate';
 
 interface Box {
   x0: number;
@@ -136,6 +137,8 @@ const parkingBays = ROWS.map(
 const islandBoxes: Box[] = ROWS.flatMap((r) =>
   ISLANDS.map((k) => ({ x0: PARKING.x0 + BAY * k, x1: PARKING.x0 + BAY * (k + 2), z0: r.z0, z1: r.z1 })),
 );
+// Atletizm pistinin dış sınırı.
+const trackBox: Box = { x0: TRACK.x - TRACK.halfX, x1: TRACK.x + TRACK.halfX, z0: TRACK.z - TRACK.halfZ, z1: TRACK.z + TRACK.halfZ };
 // Bina çevresinde döşeme şeridi (temel kaldırımı).
 const buildingApron = BUILDINGS.map((b) => `scBox(p, ${box(b)}, 0.0)`).reduce((a, b) => `min(${a}, ${b})`);
 
@@ -159,8 +162,11 @@ export const SCHOOL_FRAGMENT = `#include <color_fragment>
 
     // Plaka kenarında çit bitkisi; kapılarda (aks, otopark çıkışı, çakıl yol) kesilir.
     float edge = min(min(p.x - ${f(LOT.x0)}, ${f(LOT.x1)} - p.x), min(p.y - ${f(LOT.z0)}, ${f(LOT.z1)} - p.y));
-    float hedge = scIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa);
-    c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    // Kenar dalgası en çok 0.4 m: kenardan 2.8 m + aa içeride katkı sıfır (cityGate.ts).
+    if (edge < 2.8 + aa) {
+      float hedge = scIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa);
+      c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    }
 
     vec3 gravel = vec3(0.4, 0.34, 0.25) * (0.88 + 0.24 * n2) * grain;
     float joint = max(scLines(p.x, 1.2, 0.08, aa), scLines(p.y, 1.2, 0.08, aa));
@@ -168,39 +174,43 @@ export const SCHOOL_FRAGMENT = `#include <color_fragment>
     vec3 granite = vec3(0.27, 0.26, 0.25) * grain;
 
     // Okul bostanı: çakıl kenar, içinde sıra sıra toprak ve ekin. Sıralar seçilemeyecek kadar uzaksa ortalama ton.
-    float bd = scBox(p, ${box(BOSTAN)}, 1.0);
     float row = fract((p.y - ${f(BOSTAN.z0)}) / 1.6);
+    float rowAa = max(fwidth(row), 1e-4);
+    ${gate(BOSTAN, 0, `
+    float bd = scBox(p, ${box(BOSTAN)}, 1.0);
     float rowHash = h12(vec2(floor((p.y - ${f(BOSTAN.z0)}) / 1.6), floor((p.x - ${f(BOSTAN.x0)}) / 12.5) + 8.3));
     vec3 crop = rowHash < 0.4 ? vec3(0.13, 0.2, 0.06) : rowHash < 0.75 ? vec3(0.22, 0.29, 0.09) : vec3(0.24, 0.15, 0.12);
     crop *= 0.8 + 0.4 * n2;
     vec3 soil = vec3(0.17, 0.11, 0.07) * (0.9 + 0.2 * n2);
-    float rowAa = max(fwidth(row), 1e-4);
     float cropMask = mix(0.55, smoothstep(0.3 - rowAa, 0.3 + rowAa, row) * (1.0 - smoothstep(0.85 - rowAa, 0.85 + rowAa, row)), fine);
     // Yataklar arasında 12.5 m'de bir çakıl geçit.
     float aisle = scLines(p.x - ${f(BOSTAN.x0)}, 12.5, 1.2, aa);
     c = mix(c, gravel, scIn(bd, aa));
-    c = mix(c, mix(mix(soil, crop, cropMask), gravel, aisle), scIn(bd + 1.2, aa));
+    c = mix(c, mix(mix(soil, crop, cropMask), gravel, aisle), scIn(bd + 1.2, aa));`)}
 
     // Teleferik direklerinin çevresi çakıl.
     ${TOWERS.map(([x, z]) => `c = mix(c, gravel * 0.92, scIn(scBox(p, vec2(${f(x)}, ${f(z)}), vec2(${f(TOWER_PAD)}), 0.8), aa));`).join('\n    ')}
 
     // Bahçe avlusu: çapraz çakıl yollar, ortada taş daire ve granit halka.
+    ${gate(GARDEN, 0, `
     vec2 gq = p - vec2(${f(GARDEN_C.x)}, ${f(GARDEN_C.z)});
     float inGarden = scIn(scBox(p, ${box(GARDEN)}, 0.0), aa);
     float gpath = max(scIn(abs(gq.x) - 1.5, aa), scIn(abs(gq.y) - 1.5, aa));
     c = mix(c, gravel, gpath * inGarden);
     float gr = length(gq);
     c = mix(c, stone, scIn(gr - ${f(GARDEN_C.radius)}, aa));
-    c = mix(c, granite, scIn(abs(gr - ${f(GARDEN_C.radius - 0.6)}) - 0.35, aa));
+    c = mix(c, granite, scIn(abs(gr - ${f(GARDEN_C.radius - 0.6)}) - 0.35, aa));`)}
 
     // Otopark: asfalt, park çizgileri, açık bordür, adacıklar çim.
+    // Otoparkın bütün katkıları otopark ve giriş yolunda; bordür 0.25 m dışa taşar.
+    ${gate(unionBoxes(PARKING, DRIVE), 0.25, `
     float pd = min(scBox(p, ${box(PARKING)}, 0.8), scBox(p, ${box(DRIVE)}, 0.0));
     c = mix(c, vec3(0.2, 0.195, 0.19) * (0.88 + 0.24 * n2), scIn(pd, aa));
     float bays = 0.0;
     ${parkingBays}
     c = mix(c, rimColor, bays);
     c = mix(c, rimColor, scIn(abs(scBox(p, ${box(PARKING)}, 0.8)) - 0.25, aa) * fine);
-    ${islandBoxes.map((b) => `{ float d = scBox(p, ${box(b)}, 0.6); c = mix(c, vec3(0.1, 0.17, 0.06) * (0.85 + 0.3 * n2), scIn(d + 0.3, aa)); c = mix(c, rimColor, scIn(abs(d + 0.15) - 0.15, aa) * fine); }`).join('\n    ')}
+    ${islandBoxes.map((b) => `{ float d = scBox(p, ${box(b)}, 0.6); c = mix(c, vec3(0.1, 0.17, 0.06) * (0.85 + 0.3 * n2), scIn(d + 0.3, aa)); c = mix(c, rimColor, scIn(abs(d + 0.15) - 0.15, aa) * fine); }`).join('\n    ')}`)}
 
     // Kortlar: koyu yeşil gri akrilik çevre; basketbol (kırık kiremit), voleybol (arduvaz), tenis (adaçayı).
     float cpd = scBox(p, ${box(COURT_PAD)}, 1.0);
@@ -235,6 +245,8 @@ export const SCHOOL_FRAGMENT = `#include <color_fragment>
     c = mix(c, rimColor, scIn(abs(cpd) - 0.25, aa) * fine);
 
     // Atletizm pisti: kırık tuğla kauçuk, kulvar çizgileri, açık renk bordür, bitiş çizgisi.
+    // Pist, saha ve çizgileri pistin dış sınırının içinde; bordür çizgisi 0.15 m dışa taşar.
+    ${gate(trackBox, 0.15, `
     vec2 tc = vec2(${f(TRACK.x)}, ${f(TRACK.z)});
     vec2 tq = p - tc;
     float outer = scBox(p, tc, vec2(${f(TRACK.halfX)}, ${f(TRACK.halfZ)}), ${f(TRACK.halfX)});
@@ -256,9 +268,11 @@ export const SCHOOL_FRAGMENT = `#include <color_fragment>
     float box5 = scBox(fq, vec2(0.0, ${f(FIELD.halfZ - 2.75)}), vec2(9.16, 2.75), 0.0);
     float fl = scStroke(fd, 0.12, aa) + scStroke(tq.y, 0.12, aa) * scIn(fd, aa) + scStroke(length(tq) - 9.15, 0.12, aa);
     fl += scStroke(box16, 0.12, aa) + scStroke(box5, 0.12, aa);
-    c = mix(c, paint, clamp(fl, 0.0, 1.0) * 0.9);
+    c = mix(c, paint, clamp(fl, 0.0, 1.0) * 0.9);`)}
 
     // Oyun avlusu: açık asfalt, basketbol sahası çizgileri, seksek kutuları.
+    // Oyun avlusunun bütün katkıları avlunun içinde; kenar çizgisi 0.2 m dışa taşar.
+    ${gate(PLAYYARD, 0.2, `
     float yd = scBox(p, ${box(PLAYYARD)}, 2.0);
     c = mix(c, vec3(0.3, 0.29, 0.28) * grain * (0.92 + 0.16 * n2), scIn(yd, aa));
     {
@@ -272,18 +286,21 @@ export const SCHOOL_FRAGMENT = `#include <color_fragment>
       hl += (scStroke(hop, 0.08, aa) + scStroke(fract(sq.y / 1.2 + 0.5) - 0.5, 0.06, aa) * scIn(hop, aa));
       c = mix(c, paint, clamp(hl, 0.0, 1.0) * fine);
     }
-    c = mix(c, rimColor, scStroke(yd, 0.4, aa) * fine);
+    c = mix(c, rimColor, scStroke(yd, 0.4, aa) * fine);`)}
 
     // Döşemeler: bina çevresi, aks, salon önü ve yollar açık taş (1.2 m derz); doğudaki yol çakıl.
     c = mix(c, gravel, scIn(scBox(p, ${box(PATH_S)}, 0.3), aa));
     float paved = min(min(scBox(p, ${box(AXIS)}, 0.0), scBox(p, ${box(APRON)}, 1.0)), min(scBox(p, ${box(PATH_N)}, 0.3), min(scBox(p, ${box(PATH_C)}, 0.3), scBox(p, ${box(PATH_P)}, 0.3))));
-    paved = min(paved, ${buildingApron} - 2.4);
+    // Bina çevresi yalnızca binaların yakınında eklenir: dışarıda değeri aa'dan büyük, scIn(paved, aa) değişmez.
+    ${gate(unionBoxes(...BUILDINGS), 2.4, `paved = min(paved, ${buildingApron} - 2.4);`)}
     paved = min(paved, scBox(p, ${box(BIKES)}, 0.0) - 1.5);
-    c = mix(c, stone, scIn(paved, aa));
+    if (paved < aa) c = mix(c, stone, scIn(paved, aa));
     // Aksın iki kenarında granit bant.
     c = mix(c, granite, scStroke(abs(p.x - ${f((AXIS.x0 + AXIS.x1) / 2)}) - ${f((AXIS.x1 - AXIS.x0) / 2 - 0.5)}, 0.6, aa) * step(p.y, ${f(AXIS.z1)}) * step(${f(AXIS.z0)}, p.y));
 
     // Tören alanı: bayrak direğine hizalı 6 m granit ızgara, granit kenar bandı, direğin çevresinde granit halka.
+    // Tören alanı, bayrak halkası ve koru havuzları alanın içinde.
+    ${gate(CEREMONY, 0, `
     float cd = scBox(p, ${box(CEREMONY)}, 1.5);
     float grid = max(scLines(p.x - ${f(FLAG.x)}, 6.0, 0.3, aa), scLines(p.y - ${f(FLAG.z)}, 6.0, 0.3, aa));
     c = mix(c, stone, scIn(cd, aa));
@@ -293,7 +310,7 @@ export const SCHOOL_FRAGMENT = `#include <color_fragment>
     c = mix(c, granite * 1.1, scIn(abs(fr - 3.2) - 0.45, aa));
     c = mix(c, vec3(0.6, 0.57, 0.52) * grain, scIn(fr - 2.6, aa));
     // Korularda ağaç havuzları: granit çerçeveli, içi toprak ve çim.
-    ${PIT_GROVES.map((b) => `{ vec2 q = mod(p - vec2(${f(b.x0)}, ${f(b.z0)}), ${f(PIT)}) - ${f(PIT / 2)}; float pit = scBox(q, vec2(0.0), vec2(1.3), 0.2) + 1e3 * (1.0 - scIn(scBox(p, ${box(b)}, 0.0), 0.01)); c = mix(c, granite, scIn(pit - 0.3, aa)); c = mix(c, vec3(0.1, 0.15, 0.06) * (0.8 + 0.4 * n2), scIn(pit, aa)); }`).join('\n    ')}
+    ${PIT_GROVES.map((b) => gate(b, 0.01, `vec2 q = mod(p - vec2(${f(b.x0)}, ${f(b.z0)}), ${f(PIT)}) - ${f(PIT / 2)}; float pit = scBox(q, vec2(0.0), vec2(1.3), 0.2) + 1e3 * (1.0 - scIn(scBox(p, ${box(b)}, 0.0), 0.01)); c = mix(c, granite, scIn(pit - 0.3, aa)); c = mix(c, vec3(0.1, 0.15, 0.06) * (0.8 + 0.4 * n2), scIn(pit, aa));`)).join('\n    ')}`)}
 
     diffuseColor.rgb = c;
   }`;

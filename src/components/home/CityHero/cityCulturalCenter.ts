@@ -17,6 +17,7 @@
 import * as THREE from 'three';
 import { MassBuilder, PropBuilder, type VehicleSpot, parkedVehicles } from './cityMass';
 import { type TreeSpot, crownRadius, hash2, replantTrees } from './cityTrees';
+import { gate, unionBoxes } from './cityGate';
 
 interface Box {
   x0: number;
@@ -143,6 +144,10 @@ float ccLines(float v, float period, float width, float aa){
 }
 `;
 
+// Servis avlusundaki park çizgileri ve taralı alanın kutuları (shader'da bölüm sınırı).
+const staffBox: Box = { x0: STAFF_ROW.x0, x1: STAFF_ROW.x1, z0: STAFF_ROW.z - 2.8, z1: STAFF_ROW.z + 2.8 };
+const hatchBox: Box = { x0: TRUCKS[0] - 8, x1: TRUCKS[1] + 8, z0: TRUCK_Z - 2.5, z1: YARD.z1 };
+
 /** Kültür merkezi zemini: Cultural_Ground'un rengi tamamen dünya konumundan çizilir (köşe renkleri yok sayılır). */
 export const CULTURAL_FRAGMENT = `#include <color_fragment>
   {
@@ -161,14 +166,19 @@ export const CULTURAL_FRAGMENT = `#include <color_fragment>
 
     // Blok kenarında çit bitkisi: meydanın sokak cephesi, servis avlusu, rampa ve girişler açık.
     float edge = min(min(p.x - ${f(LOT.x0)}, ${f(LOT.x1)} - p.x), min(p.y - ${f(LOT.z0)}, ${f(LOT.z1)} - p.y));
-    float open = ccIn(ccBox(p, ${box(PLAZA)}, 0.0), aa) + ccIn(ccBox(p, ${box(YARD)}, 0.0), aa)
-      + ccIn(ccBox(p, ${box(RAMP)}, 0.0), aa) + ccIn(ccBox(p, ${box(AMPHI_PAD)}, 0.0), aa);
-    ${GATES.map((g) => `open += ccIn(ccBox(p, ${box(g)}, 0.0), aa);`).join('\n    ')}
-    float hedge = ccIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa) * (1.0 - clamp(open, 0.0, 1.0));
-    c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    // Bölümler yalnızca katkılarının sıfırdan büyük olabileceği yerde hesaplanır (cityGate.ts). Kenar dalgası en çok
+    // 0.4 m: kenardan 2.8 m + aa içeride katkı sıfır.
+    if (edge < 2.8 + aa) {
+      float open = ccIn(ccBox(p, ${box(PLAZA)}, 0.0), aa) + ccIn(ccBox(p, ${box(YARD)}, 0.0), aa)
+        + ccIn(ccBox(p, ${box(RAMP)}, 0.0), aa) + ccIn(ccBox(p, ${box(AMPHI_PAD)}, 0.0), aa);
+      ${GATES.map((g) => `open += ccIn(ccBox(p, ${box(g)}, 0.0), aa);`).join('\n      ')}
+      float hedge = ccIn(edge - 2.4 + (n2 - 0.5) * 0.8, aa) * (1.0 - clamp(open, 0.0, 1.0));
+      c = mix(c, vec3(0.055, 0.095, 0.035) * (0.7 + 0.6 * fbm(p * 0.45)), hedge);
+    }
 
     // Servis avlusu: asfalt, personel park yerleri, yükleme kapısı önünde taralı alan.
-    float yd = ccBox(p, ${box(YARD)}, 0.5);
+    // Avlu, park çizgileri ve taralı alan kendi kutularının içinde.
+    ${gate(unionBoxes(YARD, staffBox, hatchBox), 0, `float yd = ccBox(p, ${box(YARD)}, 0.5);
     c = mix(c, vec3(0.2, 0.195, 0.19) * (0.88 + 0.24 * n2), ccIn(yd, aa));
     float bays = ccLines(p.x - ${f(STAFF_ROW.x0)}, ${f(BAY)}, 0.15, aa)
       * step(${f(STAFF_ROW.x0)}, p.x) * step(p.x, ${f(STAFF_ROW.x1)})
@@ -176,28 +186,28 @@ export const CULTURAL_FRAGMENT = `#include <color_fragment>
     c = mix(c, rimColor, bays);
     float hatch = ccLines(p.x + p.y, 2.0, 0.3, aa) * step(${f(TRUCKS[0] - 8)}, p.x) * step(p.x, ${f(TRUCKS[1] + 8)})
       * step(${f(TRUCK_Z - 2.5)}, p.y) * step(p.y, ${f(YARD.z1)}) * 0.6;
-    c = mix(c, vec3(0.48, 0.42, 0.28), hatch);
+    c = mix(c, vec3(0.48, 0.42, 0.28), hatch);`)}
 
     // Yer altı otoparkı rampası: koyu asfalt, inerken kararır, kenarda sarı şerit.
-    float rd = ccBox(p, ${box(RAMP)}, 0.2);
+    ${gate(RAMP, 0, `float rd = ccBox(p, ${box(RAMP)}, 0.2);
     float down = smoothstep(${f(RAMP_COVER_X - 8)}, ${f(RAMP.x1)}, p.x);
     c = mix(c, vec3(0.17, 0.165, 0.16) * (0.9 + 0.2 * n2) * (1.0 - 0.7 * down), ccIn(rd, aa));
-    c = mix(c, vec3(0.5, 0.42, 0.2) * (1.0 - 0.7 * down), ccIn(abs(rd + 0.6) - 0.15, aa) * fine);
+    c = mix(c, vec3(0.5, 0.42, 0.2) * (1.0 - 0.7 * down), ccIn(abs(rd + 0.6) - 0.15, aa) * fine);`)}
 
     // Kabuğun altında ve çevresinde revak: büyük açık taş levhalar (3 m).
-    float slab = max(ccLines(p.x, 3.0, 0.12, aa), ccLines(p.y, 3.0, 0.12, aa));
+    ${gate(ARCADE, 0, `float slab = max(ccLines(p.x, 3.0, 0.12, aa), ccLines(p.y, 3.0, 0.12, aa));
     float arcade = ccIn(ccBox(p, ${box(ARCADE)}, 4.0), aa);
-    c = mix(c, vec3(0.56, 0.53, 0.48) * grain * (1.0 - 0.12 * slab), arcade);
+    c = mix(c, vec3(0.56, 0.53, 0.48) * grain * (1.0 - 0.12 * slab), arcade);`)}
 
     // Meydan, sanat sokağı ve müze önü: traverten (1.2 m derz), meydanda 12 m'lik granit ızgara.
     float joint = max(ccLines(p.x, 1.2, 0.08, aa), ccLines(p.y, 1.2, 0.08, aa));
     vec3 travertine = vec3(0.52, 0.49, 0.44) * grain * (0.94 + 0.12 * n2) * (1.0 - 0.1 * joint);
     float paved = ccIn(min(min(ccBox(p, ${box(PLAZA)}, 1.0), ccBox(p, ${box(LANE)}, 1.0)), ccBox(p, ${box(MUSEUM_FRONT)}, 1.0)), aa);
     c = mix(c, travertine, paved);
-    float grid = max(ccLines(p.x - ${f(AXIS.x)}, 12.0, 0.45, aa), ccLines(p.y - ${f(PLAZA.z0)}, 12.0, 0.45, aa));
-    float plaza = ccIn(ccBox(p, ${box(PLAZA)}, 1.0), aa);
     vec3 granite = vec3(0.27, 0.26, 0.25) * grain;
-    c = mix(c, granite, grid * plaza * 0.55);
+    ${gate(PLAZA, 0, `float grid = max(ccLines(p.x - ${f(AXIS.x)}, 12.0, 0.45, aa), ccLines(p.y - ${f(PLAZA.z0)}, 12.0, 0.45, aa));
+    float plaza = ccIn(ccBox(p, ${box(PLAZA)}, 1.0), aa);
+    c = mix(c, granite, grid * plaza * 0.55);`)}
 
     // Ana aks: operanın girişinden sokağa granit bant, ortasında açık taş şerit.
     float ad = ccBox(p, vec2(${f(AXIS.x)}, ${f((ARCADE.z1 - 6 + LOT.z1) / 2)}), vec2(${f(AXIS.half)}, ${f((LOT.z1 - ARCADE.z1 + 6) / 2)}), 0.0);
@@ -210,24 +220,24 @@ export const CULTURAL_FRAGMENT = `#include <color_fragment>
     ${GROVE_PATHS.map((b) => `c = mix(c, travertine, ccIn(ccBox(p, ${box(b)}, 0.3), aa));`).join('\n    ')}
 
     // Amfinin çevresi döşeme, açık kenar.
-    float am = ccBox(p, ${box(AMPHI_PAD)}, 3.0);
+    ${gate(AMPHI_PAD, 0.25, `float am = ccBox(p, ${box(AMPHI_PAD)}, 3.0);
     c = mix(c, travertine, ccIn(am, aa));
-    c = mix(c, rimColor, ccIn(abs(am) - 0.25, aa) * fine);
+    c = mix(c, rimColor, ccIn(abs(am) - 0.25, aa) * fine);`)}
 
     // Kütüphane avlusu: çim, çapraz çakıl yollar.
-    vec2 cc = vec2(${f((COURTYARD.x0 + COURTYARD.x1) / 2)}, ${f((COURTYARD.z0 + COURTYARD.z1) / 2)});
+    ${gate(COURTYARD, 0, `vec2 cc = vec2(${f((COURTYARD.x0 + COURTYARD.x1) / 2)}, ${f((COURTYARD.z0 + COURTYARD.z1) / 2)});
     float court = ccIn(ccBox(p, ${box(COURTYARD)}, 0.0), aa);
     float cross = ccIn(min(abs(p.x - cc.x), abs(p.y - cc.y)) - 1.2, aa);
-    c = mix(c, gravel, court * cross);
+    c = mix(c, gravel, court * cross);`)}
 
     // Kafe terası: x boyunca ahşap tahtalar.
-    float plank = ccLines(p.y, 0.6, 0.08, aa);
-    c = mix(c, vec3(0.34, 0.25, 0.17) * (0.9 + 0.2 * n2) * (1.0 - 0.18 * plank), ccIn(ccBox(p, ${box(DECK)}, 0.4), aa));
+    ${gate(DECK, 0, `float plank = ccLines(p.y, 0.6, 0.08, aa);
+    c = mix(c, vec3(0.34, 0.25, 0.17) * (0.9 + 0.2 * n2) * (1.0 - 0.18 * plank), ccIn(ccBox(p, ${box(DECK)}, 0.4), aa));`)}
 
     // Havuzun taş bordürü (su yüzeyi bordürün içinde, Cultural_Fountain).
     vec2 fq = (p - vec2(${f(FOUNTAIN.x)}, ${f(FOUNTAIN.z)})) / vec2(${f(FOUNTAIN.rx)}, ${f(FOUNTAIN.rz)});
     float fd = (length(fq) - 1.0) * ${f(FOUNTAIN.rz)};
-    c = mix(c, vec3(0.6, 0.57, 0.52) * grain, ccIn(abs(fd - 0.4) - 0.8, aa));
+    if (fd < 1.2 + aa) c = mix(c, vec3(0.6, 0.57, 0.52) * grain, ccIn(abs(fd - 0.4) - 0.8, aa));
 
     diffuseColor.rgb = c;
   }`;

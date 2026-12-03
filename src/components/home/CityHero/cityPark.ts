@@ -90,17 +90,23 @@ export const PARK_FRAGMENT = `#include <color_fragment>
     c *= 1.0 + (step(0.5, fract((p.x + p.y * 0.2) / 11.0)) - 0.5) * 0.12 * (1.0 - smoothstep(2.0, 5.0, aa));
     // Çayır: yollardan ve gölden uzak lekelerde uzun ot, üzerinde kır çiçekleri.
     float meadow = smoothstep(0.52, 0.62, fbm(p * 0.011 + 11.0)) * smoothstep(6.0, 12.0, pk.x) * smoothstep(9.0, 16.0, pk.y);
-    vec3 mead = vec3(0.2, 0.2, 0.08) * (0.8 + 0.4 * n2);
     vec2 fc = floor(p * 0.8);
     float flower = step(0.8, h12(fc)) * fine;
-    mead = mix(mead, mix(vec3(0.62, 0.3, 0.34), vec3(0.75, 0.68, 0.45), h12(fc + 7.0)), flower * 0.55);
-    c = mix(c, mead, meadow);
+    // Bölümler yalnızca katkılarının sıfırdan büyük olabileceği yerde hesaplanır (cityGate.ts).
+    if (meadow > 0.0) {
+      vec3 mead = vec3(0.2, 0.2, 0.08) * (0.8 + 0.4 * n2);
+      mead = mix(mead, mix(vec3(0.62, 0.3, 0.34), vec3(0.75, 0.68, 0.45), h12(fc + 7.0)), flower * 0.55);
+      c = mix(c, mead, meadow);
+    }
 
     // Gölet kıyısı: taş kenar, ardından sazlık ve kıyı bitkileri.
-    float rim = 1.0 - smoothstep(1.5 - aa, 1.5 + aa, pk.y);
-    float reed = (1.0 - smoothstep(5.0 - aa, 5.0 + aa, pk.y + (n2 - 0.5) * 2.0)) * (1.0 - rim);
-    c = mix(c, vec3(0.09, 0.13, 0.045) * (0.8 + 0.5 * n2), reed);
-    c = mix(c, vec3(0.44, 0.42, 0.38) * (0.9 + 0.2 * n2), rim);
+    // Sazlık kenarı en çok 1 m dalgalanır: kıyıdan 6 m + aa ötede katkı sıfır.
+    if (pk.y < 6.0 + aa) {
+      float rim = 1.0 - smoothstep(1.5 - aa, 1.5 + aa, pk.y);
+      float reed = (1.0 - smoothstep(5.0 - aa, 5.0 + aa, pk.y + (n2 - 0.5) * 2.0)) * (1.0 - rim);
+      c = mix(c, vec3(0.09, 0.13, 0.045) * (0.8 + 0.5 * n2), reed);
+      c = mix(c, vec3(0.44, 0.42, 0.38) * (0.9 + 0.2 * n2), rim);
+    }
 
     // Yollar: açık renkli çakıl, kenarlarda koyu bordür.
     float path = 1.0 - smoothstep(-aa, aa, pk.x);
@@ -111,14 +117,17 @@ export const PARK_FRAGMENT = `#include <color_fragment>
 
     // Pavyon meydanı: halka desenli taş döşeme, çevresinde dilimli çiçek tarhları.
     vec2 pz = p - PZ_C;
-    float bedBand = smoothstep(2.0 - aa, 2.0 + aa, pk.z) * (1.0 - smoothstep(7.0 - aa, 7.0 + aa, pk.z));
-    float slice = step(0.3, fract(atan(pz.y, pz.x) / 6.28318 * 18.0));
-    vec3 bed = mix(vec3(0.11, 0.07, 0.05), mix(vec3(0.55, 0.16, 0.18), vec3(0.72, 0.58, 0.3), step(0.5, h12(fc + 3.0))), clamp(flower * 0.6 + 0.25, 0.0, 1.0));
-    c = mix(c, bed, bedBand * slice);
-    float plaza = 1.0 - smoothstep(-aa, aa, pk.z);
-    // Derz halkaları: 4 m arayla ince koyu çizgiler.
-    float rings = smoothstep(0.08, 0.16, abs(fract(length(pz) / 4.0) - 0.5) * 2.0 - 0.84) * fine;
-    c = mix(c, vec3(0.56, 0.53, 0.47) * (1.0 - 0.12 * rings) * (0.94 + 0.12 * n2), plaza);
+    // Tarhlar meydan sınırının 2..7 m dışında, döşeme içinde.
+    if (pk.z < 7.0 + aa) {
+      float bedBand = smoothstep(2.0 - aa, 2.0 + aa, pk.z) * (1.0 - smoothstep(7.0 - aa, 7.0 + aa, pk.z));
+      float slice = step(0.3, fract(atan(pz.y, pz.x) / 6.28318 * 18.0));
+      vec3 bed = mix(vec3(0.11, 0.07, 0.05), mix(vec3(0.55, 0.16, 0.18), vec3(0.72, 0.58, 0.3), step(0.5, h12(fc + 3.0))), clamp(flower * 0.6 + 0.25, 0.0, 1.0));
+      c = mix(c, bed, bedBand * slice);
+      float plaza = 1.0 - smoothstep(-aa, aa, pk.z);
+      // Derz halkaları: 4 m arayla ince koyu çizgiler.
+      float rings = smoothstep(0.08, 0.16, abs(fract(length(pz) / 4.0) - 0.5) * 2.0 - 0.84) * fine;
+      c = mix(c, vec3(0.56, 0.53, 0.47) * (1.0 - 0.12 * rings) * (0.94 + 0.12 * n2), plaza);
+    }
 
     diffuseColor.rgb = c;
   }`;
