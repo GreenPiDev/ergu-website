@@ -8,7 +8,7 @@
   padding-block: var(--space-lg);
   padding-inline: var(--gutter);
   color: var(--surface-fg);
-  background: var(--surface-bg);
+  background: var(--surface-texture, none), var(--surface-bg);
 }
 
 .name {

@@ -1,0 +1,255 @@
+.section {
+  padding-block: var(--space-lg) calc(var(--space-lg) * 2);
+  padding-inline: var(--gutter);
+  color: var(--surface-fg);
+  background: var(--surface-texture, none), var(--surface-bg);
+}
+
+/*
+ * Masaüstü ve yatay tablet: solda yapışık sahne, sağda liste. Sahnenin ölçüleri yapışma konumunu hesaplamak için
+ * değişkendir: sütun genişliği, sütun aralığı ve iki sütunun 5/12'si üzerinden bulunur.
+ */
+.section[data-layout='stage'] {
+  --stage-gap: clamp(2rem, 1rem + 3vw, 5rem);
+  --stage-column: calc((100vw - 2 * var(--gutter) - var(--stage-gap)) * 5 / 12);
+  /* Kısa ekranda görsel ekrana sığsın diye genişlik yüksekliğe göre de sınırlanır. */
+  --stage-frame-width: min(var(--stage-column), calc((100svh - var(--header-height) - 8rem) * 4 / 3));
+  --stage-frame-height: calc(var(--stage-frame-width) * 3 / 4);
+}
+
+.section[data-layout='stage'] .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--stage-gap);
+  align-items: start;
+}
+
+/*
+ * Yapışınca görsel header'ın altı ile ekranın altı arasında ortalanır, üstte ve altta eşit boşluk kalır. Sayfanın
+ * başında sahne yapışmadığı için listeyle aynı hizada başlar.
+ */
+.stage {
+  position: sticky;
+  inset-block-start: max(
+    calc(var(--header-height) + var(--space-md)),
+    calc((100svh + var(--header-height) - var(--stage-frame-height)) / 2)
+  );
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  inline-size: min(100%, var(--stage-frame-width));
+  aspect-ratio: 4 / 3;
+  background: var(--color-gallery-placeholder);
+}
+
+.stageImage {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity var(--duration-slow) var(--ease-standard),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.stageImageActive {
+  opacity: 1;
+  transform: none;
+}
+
+/* Liste hero'nun hemen altında başlar; üstteki çizgi ilk satırı açar. */
+.list {
+  border-block-start: 1px solid var(--surface-line);
+}
+
+/* Satır: ad ve özet, ok. Bağlantı satırın tamamını kaplar. */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--touch-target);
+  gap: var(--space-sm) var(--space-md);
+  align-items: start;
+  padding-block: clamp(1.25rem, 0.9rem + 1.2vw, 2.25rem);
+  border-block-end: 1px solid var(--surface-line);
+  /* Kategori özetinden kaydırılınca satır header'ın altında kalmaz. */
+  scroll-margin-block-start: calc(var(--header-height) + var(--space-md));
+}
+
+/* Etkin satırın alt çizgisi vurgu renginde soldan sağa dolar. */
+.row::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.row[data-active]::before {
+  transform: scaleX(1);
+}
+
+.body {
+  min-inline-size: 0;
+}
+
+.name {
+  font-size: var(--text-products-name);
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.row[data-active] .name {
+  transform: translateX(0.2em);
+}
+
+.link {
+  color: inherit;
+  outline: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.summary {
+  display: -webkit-box;
+  overflow: hidden;
+  max-inline-size: 58ch;
+  margin-block-start: var(--space-sm);
+  font-size: var(--text-index-scope);
+  line-height: 1.5;
+  color: var(--surface-muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Alt ürünler (ör. panolar) satır bağlantısının üstünde durur, ayrı ayrı tıklanır. */
+.children {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  margin-block-start: var(--space-sm);
+}
+
+.childLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  font-size: var(--text-index-scope);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-decoration-color: var(--surface-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Yuvarlak ok: etkin satırda vurgu renginde dolar. */
+.arrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border: 1px solid var(--surface-line);
+  border-radius: 50%;
+}
+
+.arrow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: scale(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.arrow::after {
+  content: '';
+  position: relative;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-start: -0.15rem;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.row[data-active] .arrow::before {
+  transform: scale(1);
+}
+
+/* Telefon ve dik tablet: görsel satırın içindedir. Dik tablette solda, telefonda üstte tam genişlik. */
+.thumb {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-gallery-placeholder);
+}
+
+
+.section[data-layout='stack'] .row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) var(--touch-target);
+}
+
+@media (max-width: 599.98px) {
+  .section[data-layout='stack'] .row {
+    grid-template-columns: minmax(0, 1fr) var(--touch-target);
+  }
+
+  .section[data-layout='stack'] .thumb {
+    grid-column: 1 / -1;
+    margin-block-end: var(--space-sm);
+  }
+}
+
+/* Sahnesiz düzende fareli ekranlarda üstüne gelinen satır da etkin görünür. */
+@media (hover: hover) and (pointer: fine) {
+  .section[data-layout='stack'] .row:hover::before,
+  .section[data-layout='stack'] .row:hover .arrow::before {
+    transform: scale(1);
+  }
+
+  .childLink:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageImage {
+    transform: none;
+  }
+
+  .name,
+  .row::before,
+  .arrow::before {
+    transition: none;
+  }
+
+  .row[data-active] .name {
+    transform: none;
+  }
+}

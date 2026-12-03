@@ -5,6 +5,8 @@
   "nav": {
     "label": "Ana menü",
     "allButtons": "Tüm Butonlar",
+    "overview": "Tümünü Gör",
+    "submenu": "{{label}} alt menüsü",
     "main": {
       "home": "Ana Sayfa",
       "corporate": "Kurumsal",

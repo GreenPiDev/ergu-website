@@ -1,4 +1,6 @@
 .section {
+  /* Sayfanın son bölümü: footer'ın dalgalı kenarı alt kenara biner, haritanın altındaki Google atfı kapanmasın. */
+  padding-block-end: calc(var(--footer-line-height) / 2);
   color: var(--surface-fg);
   background: var(--surface-bg);
 }

@@ -8,18 +8,26 @@ import type common from '../locales/tr/common.json';
 type MainId = keyof typeof common.nav.main;
 export type SampleKey = keyof typeof common.nav.items;
 /** Menü etiketinin çeviri anahtarı; yanlış anahtar derlemede yakalanır. */
-export type NavLabelKey = `nav.main.${MainId}` | `nav.items.${SampleKey}` | 'nav.allButtons';
+export type NavLabelKey = `nav.main.${MainId}` | `nav.items.${SampleKey}` | 'nav.allButtons' | 'nav.overview';
 
 export type NavLinkNode = { kind: 'link'; id: string; labelKey: NavLabelKey; path: string };
-export type NavGroupNode = { kind: 'group'; id: string; labelKey: NavLabelKey; children: NavNode[] };
+export type NavGroupNode = {
+  kind: 'group';
+  id: string;
+  labelKey: NavLabelKey;
+  children: NavNode[];
+  /** Grubun kendi sayfası (ör. Ürünlerimiz → `/products`). Varsa başlık o sayfaya gider, ok alt menüyü açar. */
+  path?: string;
+};
 export type NavNode = NavLinkNode | NavGroupNode;
 
 const link = (id: MainId, path: string): NavLinkNode => ({ kind: 'link', id, labelKey: `nav.main.${id}`, path });
-const group = (id: MainId, children: NavNode[]): NavGroupNode => ({
+const group = (id: MainId, children: NavNode[], path?: string): NavGroupNode => ({
   kind: 'group',
   id,
   labelKey: `nav.main.${id}`,
   children,
+  ...(path ? { path } : {}),
 });
 
 export const HOME_PATH = '/home';
@@ -29,6 +37,37 @@ export const CERTIFICATES_PATH = '/certificates';
 export const CATALOG_PATH = '/e-catalog';
 export const PROJECTS_PATH = '/projects';
 export const REFERENCES_PATH = '/references';
+export const PRODUCTS_PATH = '/products';
+
+/** Ürünlerimiz: menüde açılır grup, `/products` sayfasında kategori listesi. */
+export const PRODUCTS_NAV: NavGroupNode = group(
+  'products',
+  [
+    link('instrumentTransformers', '/products/current-and-voltage-transformers'),
+    group(
+      'lowVoltagePanels',
+      [
+        link('transformerPanel', '/products/low-voltage-panels/transformer-panel'),
+        link('factoryPanel', '/products/low-voltage-panels/factory-panel'),
+        link('constructionPanel', '/products/low-voltage-panels/construction-site-panel'),
+      ],
+      '/products/low-voltage-panels',
+    ),
+    link('evCharging', '/products/ev-charging-stations'),
+    link('lightingPoles', '/products/lighting-poles'),
+    link('steelKiosks', '/products/steel-kiosks'),
+    link('concreteKiosks', '/products/concrete-kiosks'),
+    link('prefabBuildings', '/products/prefabricated-buildings'),
+    link('busbar', '/products/busbar'),
+    link('gasInsulatedSwitchgear', '/products/gas-insulated-switchgear'),
+    link('generators', '/products/generators'),
+    link('cables', '/products/cables-and-accessories'),
+    link('relayScada', '/products/relay-and-scada'),
+    link('transformers', '/products/transformers'),
+    link('upsRectifiers', '/products/ups-and-rectifiers'),
+  ],
+  PRODUCTS_PATH,
+);
 
 /** Header'daki asıl menü. */
 export const MAIN_NAV: NavNode[] = [
@@ -46,26 +85,7 @@ export const MAIN_NAV: NavNode[] = [
     link('oilGas', '/industries/oil-and-gas'),
     link('waterSystems', '/industries/water-and-wastewater'),
   ]),
-  group('products', [
-    link('instrumentTransformers', '/products/current-and-voltage-transformers'),
-    group('lowVoltagePanels', [
-      link('transformerPanel', '/products/low-voltage-panels/transformer-panel'),
-      link('factoryPanel', '/products/low-voltage-panels/factory-panel'),
-      link('constructionPanel', '/products/low-voltage-panels/construction-site-panel'),
-    ]),
-    link('evCharging', '/products/ev-charging-stations'),
-    link('lightingPoles', '/products/lighting-poles'),
-    link('steelKiosks', '/products/steel-kiosks'),
-    link('concreteKiosks', '/products/concrete-kiosks'),
-    link('prefabBuildings', '/products/prefabricated-buildings'),
-    link('busbar', '/products/busbar'),
-    link('gasInsulatedSwitchgear', '/products/gas-insulated-switchgear'),
-    link('generators', '/products/generators'),
-    link('cables', '/products/cables-and-accessories'),
-    link('relayScada', '/products/relay-and-scada'),
-    link('transformers', '/products/transformers'),
-    link('upsRectifiers', '/products/ups-and-rectifiers'),
-  ]),
+  PRODUCTS_NAV,
   group('projects', [link('projectList', PROJECTS_PATH), link('references', REFERENCES_PATH)]),
   link('eCatalog', CATALOG_PATH),
   link('contact', CONTACT_PATH),
@@ -100,7 +120,14 @@ const ALL_NAV: NavNode[] = [...MAIN_NAV, SAMPLE_NAV];
 export const HEADER_NAV: NavNode[] = import.meta.env.DEV ? ALL_NAV : MAIN_NAV;
 
 function collectLinks(nodes: NavNode[]): NavLinkNode[] {
-  return nodes.flatMap((node) => (node.kind === 'link' ? [node] : collectLinks(node.children)));
+  return nodes.flatMap((node) => {
+    if (node.kind === 'link') return [node];
+    // Kendi sayfası olan grup, sayfa listesine bağlantı gibi girer.
+    const own: NavLinkNode[] = node.path
+      ? [{ kind: 'link', id: node.id, labelKey: node.labelKey, path: node.path }]
+      : [];
+    return [...own, ...collectLinks(node.children)];
+  });
 }
 
 /** Sitedeki bütün menü sayfaları, her yol bir kez. İlk geçen etiket kullanılır (ör. Ana Sayfa asıl menüden). */
@@ -110,6 +137,7 @@ export const NAV_PAGES: NavLinkNode[] = collectLinks(ALL_NAV).filter(
 
 /** Grubun altında verilen yol (veya onun alt yolu) var mı; açılır menü başlığını aktif göstermek için. */
 export function groupContainsPath(node: NavGroupNode, route: string): boolean {
+  if (node.path === route) return true;
   return node.children.some((child) =>
     child.kind === 'link' ? child.path === route : groupContainsPath(child, route),
   );

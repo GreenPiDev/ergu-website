@@ -6,7 +6,9 @@
   padding-block: var(--space-lg) calc(var(--space-lg) * 1.5);
   padding-inline: var(--gutter);
   color: var(--surface-fg);
-  background: var(--surface-bg);
+  background: var(--surface-texture, none), var(--surface-bg);
+  /* Sayfada tek filigran olur, o da form bölümünün sağ altındadır; burada doku kalır, filigran kaldırılır. */
+  --pattern-watermark: none;
 }
 
 .top {

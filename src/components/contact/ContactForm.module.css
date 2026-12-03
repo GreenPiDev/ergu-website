@@ -4,7 +4,15 @@
   padding-block: calc(var(--space-lg) * 1.5);
   padding-inline: var(--gutter);
   color: var(--surface-fg);
-  background: var(--surface-bg);
+  background: var(--surface-texture, none), var(--surface-bg);
+}
+
+/*
+ * Beyaz tonda filigran normalde sol üsttedir; bu sayfada tek filigran olduğu için varsayılan sağ alt köşeye döner.
+ * Seçici, ortak kuralı ([data-surface='light'][data-tone='white']) geçmek için iki parçalıdır.
+ */
+.section[data-tone='white'] {
+  --pattern-watermark-position: right var(--pattern-watermark-overflow) bottom var(--pattern-watermark-overflow);
 }
 
 .title {

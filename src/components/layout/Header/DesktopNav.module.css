@@ -34,6 +34,49 @@
   transform: translateX(0.2em) rotate(-45deg);
 }
 
+/* Kendi sayfası olan grup: ad bağlantıdır, yanındaki ok ayrı düğmedir. Ok 44 px dokunma alanı alır,
+   görünen boşluk büyümesin diye kenar payı içeri çekilir. */
+.split {
+  display: inline-flex;
+  align-items: center;
+}
+
+.topToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  margin-inline: -0.6rem;
+}
+
+.splitRow {
+  padding-inline-end: 0;
+}
+
+.splitRow:has([aria-expanded='true'])::before {
+  transform: scaleY(1);
+}
+
+.splitLink {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+}
+
+.splitToggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--touch-target);
+  align-self: stretch;
+}
+
+.splitToggle[aria-expanded='true'] .chevron {
+  transform: translateX(0.2em) rotate(-45deg);
+}
+
 /* Panel bulunulan bölümün zeminini yarı saydam alır, arkası bulanık görünür. */
 .panel {
   position: absolute;

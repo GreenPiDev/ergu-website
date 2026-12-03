@@ -57,24 +57,6 @@ function gauss(distance: number, spread: number): number {
   return Math.exp(-(distance * distance) / (2 * spread * spread));
 }
 
-const TRANSPARENT = 'rgba(0, 0, 0, 0)';
-
-/**
- * Footer'ın hemen üstündeki bölümün zemin rengi: `main`'in son öğelerinden ekran genişliğinde ve zemini olan en
- * içteki. Dalganın üstü bu renge boyanır ki footer'ın kenarı dalganın kendisi olsun. Bulunamazsa sayfa zemini.
- */
-function getColorAbove(footer: HTMLElement): string {
-  let color = getComputedStyle(document.body).backgroundColor;
-  let element = footer.previousElementSibling;
-  const minWidth = footer.getBoundingClientRect().width * 0.9;
-  while (element) {
-    const background = getComputedStyle(element).backgroundColor;
-    if (background !== TRANSPARENT && element.getBoundingClientRect().width >= minWidth) color = background;
-    element = element.lastElementChild;
-  }
-  return color;
-}
-
 /** `rgb(218, 126, 33)` → [218, 126, 33]. Canvas'a vurgu rengini saydamlıkla vermek için. */
 function parseRgb(color: string): [number, number, number] {
   const [r = 0, g = 0, b = 0] = color.match(/[\d.]+/g)?.map(Number) ?? [];
@@ -82,8 +64,9 @@ function parseRgb(color: string): [number, number, number] {
 }
 
 /**
- * Footer'ın üst kenarı olan canlı hat: hafif bir sinüs dalgası. Dalganın altı footer'ın, üstü bir önceki bölümün
- * rengindedir; footer'ın kenarı dalganın kendisidir. Fare yaklaştıkça imlecin olduğu yerde büyür,
+ * Footer'ın üst kenarı olan canlı hat: hafif bir sinüs dalgası. Hat footer'ın hemen üstünde, bir önceki bölümün
+ * üzerine biner: dalganın altı footer'ın rengindedir, üstü saydamdır ve bölümün kendisi (deseni dahil) görünür.
+ * Footer'ın kenarı dalganın kendisidir. Fare yaklaştıkça imlecin olduğu yerde büyür,
  * dokunulan veya tıklanan yerden iki yana dalga yayılır, enerjilendiği yer vurgu rengine döner.
  * Footer görünürken dalga sürekli akar, ekrandan çıkınca döngü durur.
  */
@@ -110,7 +93,6 @@ export function PowerLine({ ref, areaRef, isStatic, onSurge }: PowerLineProps) {
     let height = 0;
     let lineColor = '';
     let fillColor = '';
-    let colorAbove = '';
     let accent: [number, number, number] = [0, 0, 0];
     let isVisible = false;
     let frame = 0;
@@ -130,7 +112,6 @@ export function PowerLine({ ref, areaRef, isStatic, onSurge }: PowerLineProps) {
       // Vurgu rengi CSS'te caret-color'a verilir, tarayıcı onu rgb olarak çözer.
       accent = parseRgb(style.caretColor);
       fillColor = getComputedStyle(area).backgroundColor;
-      colorAbove = getColorAbove(area);
     };
 
     const amplitudeAt = (x: number, now: number, maxAmplitude: number) => {
@@ -144,8 +125,7 @@ export function PowerLine({ ref, areaRef, isStatic, onSurge }: PowerLineProps) {
     };
 
     const draw = (now: number) => {
-      context.fillStyle = colorAbove;
-      context.fillRect(0, 0, width, height);
+      context.clearRect(0, 0, width, height);
       const middle = height / 2;
       const maxAmplitude = Math.max(middle - 2, 0);
       const boosts: number[] = [];
@@ -284,7 +264,7 @@ export function PowerLine({ ref, areaRef, isStatic, onSurge }: PowerLineProps) {
 
     surgeRef.current = () => {
       if (isStatic || width === 0) return { duration: 0, speed: SURGE_SPEED, startX: SURGE_START_X };
-      // Her sayfada çağrılır: üstteki bölümün rengi yeniden okunur, yoldaki darbe bırakılıp baştan başlanır.
+      // Her sayfada çağrılır: renkler yeniden okunur, yoldaki darbe bırakılıp baştan başlanır.
       readColors();
       ripples = ripples.filter((ripple) => !ripple.isSurge);
       isSurging = true;
@@ -299,7 +279,6 @@ export function PowerLine({ ref, areaRef, isStatic, onSurge }: PowerLineProps) {
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       isVisible = entry?.isIntersecting ?? false;
       if (isVisible) {
-        // Footer sayfalar arasında kalır; üstündeki bölüm değişmiş olabilir.
         readColors();
         draw(performance.now());
         start();

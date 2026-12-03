@@ -8,7 +8,7 @@
   padding-block-start: var(--space-md);
   padding-inline: var(--gutter);
   color: var(--surface-fg);
-  background: var(--surface-bg);
+  background: var(--surface-texture, none), var(--surface-bg);
 }
 
 .panel {

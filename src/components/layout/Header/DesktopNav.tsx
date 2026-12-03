@@ -1,5 +1,6 @@
 import {
   createContext,
+  type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type Ref,
   useCallback,
@@ -64,6 +65,7 @@ function PanelLink({ node }: { node: NavLinkNode }) {
       <NavLink
         className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}
         to={localizePath(node.path, locale)}
+        end
       >
         {t(node.labelKey)}
       </NavLink>
@@ -74,7 +76,9 @@ function PanelLink({ node }: { node: NavLinkNode }) {
 /** Panel içindeki alt menü (ör. Alçak Gerilim Dağıtım Panoları): sağa doğru açılır, sığmazsa sola. */
 function PanelGroup({ node }: { node: NavGroupNode }) {
   const { t } = useTranslation();
-  const route = stripLocale(useLocation().pathname);
+  const { pathname } = useLocation();
+  const route = stripLocale(pathname);
+  const locale = getLocaleFromPathname(pathname);
   const isPanelOpen = useContext(PanelOpenContext);
   const [isOpen, setIsOpen] = useState(false);
   const [side, setSide] = useState<'end' | 'start'>('end');
@@ -86,6 +90,12 @@ function PanelGroup({ node }: { node: NavGroupNode }) {
   );
 
   if (!isPanelOpen && isOpen) setIsOpen(false);
+
+  const label = t(node.labelKey);
+  const handleArrows = (event: ReactKeyboardEvent) => {
+    if (event.key === 'ArrowRight') setIsOpen(true);
+    if (event.key === 'ArrowLeft') setIsOpen(false);
+  };
 
   // Açılırken ekranın sağına taşacaksa sola açılır.
   useLayoutEffect(() => {
@@ -103,20 +113,37 @@ function PanelGroup({ node }: { node: NavGroupNode }) {
       onPointerEnter={(event) => isMouse(event) && hover.open()}
       onPointerLeave={(event) => isMouse(event) && hover.close()}
     >
-      <button
-        type="button"
-        className={`${styles.item} ${styles.groupRow} ${groupContainsPath(node, route) ? styles.active : ''}`}
-        aria-expanded={isOpen}
-        aria-controls={flyoutId}
-        onClick={() => setIsOpen((open) => !open)}
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowRight') setIsOpen(true);
-          if (event.key === 'ArrowLeft') setIsOpen(false);
-        }}
-      >
-        <span>{t(node.labelKey)}</span>
-        <Chevron direction="right" />
-      </button>
+      {node.path ? (
+        // Kendi sayfası olan alt menü: ad sayfaya gider, ok alt menüyü açar.
+        <div className={`${styles.item} ${styles.splitRow} ${groupContainsPath(node, route) ? styles.active : ''}`}>
+          <NavLink className={styles.splitLink} to={localizePath(node.path, locale)} end onKeyDown={handleArrows}>
+            {label}
+          </NavLink>
+          <button
+            type="button"
+            className={styles.splitToggle}
+            aria-label={t('nav.submenu', { label })}
+            aria-expanded={isOpen}
+            aria-controls={flyoutId}
+            onClick={() => setIsOpen((open) => !open)}
+            onKeyDown={handleArrows}
+          >
+            <Chevron direction="right" />
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          className={`${styles.item} ${styles.groupRow} ${groupContainsPath(node, route) ? styles.active : ''}`}
+          aria-expanded={isOpen}
+          aria-controls={flyoutId}
+          onClick={() => setIsOpen((open) => !open)}
+          onKeyDown={handleArrows}
+        >
+          <span>{label}</span>
+          <Chevron direction="right" />
+        </button>
+      )}
       <PanelOpenContext.Provider value={isPanelOpen && isOpen}>
         <PanelList ref={flyoutRef} id={flyoutId} nodes={node.children} isOpen={isOpen} variant="flyout" side={side} />
       </PanelOpenContext.Provider>
@@ -154,7 +181,9 @@ type TopGroupProps = {
 
 function TopGroup({ node, isOpen, align, onToggle, onHoverOpen, onHoverClose }: TopGroupProps) {
   const { t } = useTranslation();
-  const route = stripLocale(useLocation().pathname);
+  const { pathname } = useLocation();
+  const route = stripLocale(pathname);
+  const locale = getLocaleFromPathname(pathname);
   const panelId = useId();
   const label = t(node.labelKey);
   const isActive = groupContainsPath(node, route);
@@ -165,20 +194,47 @@ function TopGroup({ node, isOpen, align, onToggle, onHoverOpen, onHoverClose }: 
       onPointerEnter={(event) => isMouse(event) && onHoverOpen()}
       onPointerLeave={(event) => isMouse(event) && onHoverClose()}
     >
-      <button
-        type="button"
-        className={`${headerStyles.link} ${styles.trigger} ${isActive ? headerStyles.active : ''}`}
-        data-top-trigger={node.id}
-        aria-expanded={isOpen}
-        aria-controls={panelId}
-        onClick={onToggle}
-      >
-        <span className={headerStyles.roll}>
-          <span>{label}</span>
-          <span aria-hidden="true">{label}</span>
+      {node.path ? (
+        // Kendi sayfası olan grup (Ürünlerimiz): ad sayfaya gider, ok menüyü açar. Fareyle üstüne gelince yine açılır.
+        <span className={styles.split}>
+          <NavLink
+            className={`${headerStyles.link} ${isActive ? headerStyles.active : ''}`}
+            to={localizePath(node.path, locale)}
+            end
+          >
+            <span className={headerStyles.roll}>
+              <span>{label}</span>
+              <span aria-hidden="true">{label}</span>
+            </span>
+          </NavLink>
+          <button
+            type="button"
+            className={`${styles.trigger} ${styles.topToggle}`}
+            data-top-trigger={node.id}
+            aria-label={t('nav.submenu', { label })}
+            aria-expanded={isOpen}
+            aria-controls={panelId}
+            onClick={onToggle}
+          >
+            <Chevron direction="down" />
+          </button>
         </span>
-        <Chevron direction="down" />
-      </button>
+      ) : (
+        <button
+          type="button"
+          className={`${headerStyles.link} ${styles.trigger} ${isActive ? headerStyles.active : ''}`}
+          data-top-trigger={node.id}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={onToggle}
+        >
+          <span className={headerStyles.roll}>
+            <span>{label}</span>
+            <span aria-hidden="true">{label}</span>
+          </span>
+          <Chevron direction="down" />
+        </button>
+      )}
       <PanelOpenContext.Provider value={isOpen}>
         <PanelList id={panelId} nodes={node.children} isOpen={isOpen} variant="dropdown" side={align} />
       </PanelOpenContext.Provider>
@@ -195,6 +251,7 @@ function TopLink({ node }: { node: NavLinkNode }) {
       <NavLink
         className={({ isActive }) => `${headerStyles.link} ${isActive ? headerStyles.active : ''}`}
         to={localizePath(node.path, locale)}
+        end
       >
         <span className={headerStyles.roll}>
           <span>{label}</span>

@@ -1,0 +1,1141 @@
+{
+  "listing": {
+    "label": "Ürün kategorileri"
+  },
+  "overview": {
+    "label": "Kategoriye git"
+  },
+  "subProducts": "Çeşitler",
+  "nextProduct": "Sonraki Ürün",
+  "items": {
+    "instrumentTransformers": {
+      "intro": [
+        {
+          "heading": "Akım ve Gerilim Trafosu Nedir?",
+          "paragraphs": [
+            "Akım transformatörü, yüksek akımların ölçü aletleriyle ölçülmesinin pahalı olması sebebiyle üretilmiştir. Elektrik devresine seri olarak bağlanır. Akım trafosunun primer sargısından geçen akımın meydana getirdiği manyetik alanı sekonder sargının kesmesi ile sekonder sargıda döngüsel bir akım meydana gelir. Sekonder sargıya paralel bağlanan bir ölçü aleti ile primer devreden geçen akım miktarı ölçülür. Sekonder sargı ucuna bağlanan ölçü aletinde okunacak değer primer sargı akımının transformatör çevrim akımına olan oranıdır. Bu tür transformatörlerin primer sargısından akım geçerken sekonder sargı ucu kesinlikle boşta bırakılmaz, aksi takdirde transformatörün sekonder sargısı hasar görür. Sekonder sargısında koruma amaçlı elektrik kesicileri (sigorta vb.) kullanılmaz."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Ölçüm ve Korumada Yüksek Hassasiyet: Ergu Enerji Ölçü Transformatörleri",
+        "paragraphs": [
+          "Enerji sistemlerinin doğru, güvenli ve verimli çalışması, hassas ölçümlere dayanır. Ergu Enerji, yüksek gerilim ve büyük akım değerlerini, standart ölçüm cihazlarının ve koruma rölelerinin algılayabileceği güvenli seviyelere indiren akım ve gerilim transformatörleri sunar. Enerji altyapınızın gözü ve kulağı olan bu kritik bileşenlerle sisteminizin tam kontrolünü ve güvenliğini sağlayın."
+        ],
+        "items": [
+          {
+            "title": "Hassas ve Doğru Ölçüm",
+            "text": "Enerji tüketiminin (fatura) ve sistem parametrelerinin en doğru şekilde ölçülmesini sağlayarak kayıpları önler ve verimliliği artırır."
+          },
+          {
+            "title": "Maksimum Sistem Güvenliği",
+            "text": "Yüksek akım ve gerilimi, personel ve diğer ekipmanlar için güvenli seviyelere izole eder. Aşırı akım ve gerilim durumlarında koruma rölelerini tetikleyerek sisteminizi korur."
+          },
+          {
+            "title": "Geniş Ürün Yelpazesi",
+            "text": "Alçak gerilimden yüksek gerilime, farklı tip (bara tipi, sargılı tip, kapasitif vb.) ve hassasiyet sınıflarında, projenizin ihtiyaçlarına tam uygun çözümler sunar."
+          },
+          {
+            "title": "Uluslararası Standartlara Uyum",
+            "text": "IEC ve TSE gibi uluslararası standartlara uygun olarak üretilmiş, uzun ömürlü ve yüksek güvenilirlikte ölçü transformatörleri ile sisteminizin kalitesini garanti altına alır."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Akım Trafosu ile Gerilim Trafosu Arasındaki Fark Nedir?",
+            "answer": [
+              "Her ikisi de birer ölçü transformatörüdür. Akım trafosu, devreden geçen yüksek akımı ölçülebilir düşük seviyelere indirir ve devreye seri bağlanır. Gerilim trafosu ise yüksek gerilimi ölçülebilir düşük seviyelere indirir ve devreye paralel bağlanır. Birlikte, enerji sisteminin tam analizini ve korunmasını sağlarlar."
+            ]
+          },
+          {
+            "question": "Doğru Ölçü Trafosu Nasıl Seçilir?",
+            "answer": [
+              "Doğru trafo seçimi; sistemin gerilim seviyesi, maksimum akım değeri, istenen hassasiyet sınıfı (ölçüm veya koruma için), kullanım yeri (iç mekan/dış mekan) ve fiziksel boyutlar gibi birçok kritere bağlıdır. Ergu Enerji'nin uzman mühendisleri, projeniz için en uygun ve verimli transformatörleri belirlemenizde size yardımcı olur."
+            ]
+          },
+          {
+            "question": "Ölçü Trafolarının Bakımı Gerekir mi?",
+            "answer": [
+              "Evet. Ölçüm hassasiyetini ve güvenilirliğini korumak için periyodik bakım önemlidir. Özellikle bağlantı noktalarının (terminallerin) temizliği, sıkılığı ve izolasyon seviyelerinin kontrol edilmesi, sistemin sağlıklı çalışması için kritik öneme sahiptir."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin Sunduğu Transformatörlerin Avantajı Nedir?",
+            "answer": [
+              "Ergu Enerji olarak, sadece ürün tedarik etmiyoruz; sisteminize en uygun, en doğru ve en güvenilir çözümü sunuyoruz. Alanında lider, kalitesini kanıtlamış markaların ürünlerini, mühendislik tecrübemizle birleştirerek enerji altyapınızın en hassas noktasını güvence altına alıyoruz."
+            ]
+          },
+          {
+            "question": "Sadece Ürün Satışı mı Yapıyorsunuz?",
+            "answer": [
+              "Hayır. Ürün tedarikinin yanı sıra, projenize uygun transformatörlerin seçimi, montajı, devreye alınması ve periyodik test/bakım hizmetleri konusunda da anahtar teslim çözümler sunmaktayız."
+            ]
+          }
+        ]
+      }
+    },
+    "lowVoltagePanels": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Ergu Enerji, alçak gerilim dağıtım panoları ile enerji akışını güvenli, verimli ve düzenli şekilde yönetir. Trafo panoları, fabrika panoları ve şantiye panoları ile her ölçekten projeye özel çözümler sunarak kesintisiz güç ve güvenilir altyapı sağlar."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Alçak Gerilim Dağıtım Panoları",
+        "paragraphs": [
+          "Enerji yönetiminde güvenlik ve düzen sağlayan panolar üretiyoruz."
+        ],
+        "items": [
+          {
+            "title": "Trafo Panosu",
+            "text": "Enerji dağıtımını güvenli şekilde yöneten sağlam yapılar."
+          },
+          {
+            "title": "Fabrika Panosu",
+            "text": "Yüksek kapasiteli sanayi tesisleri için özel çözümler."
+          },
+          {
+            "title": "Şantiye Panosu",
+            "text": "Geçici projelerde kolay kurulum ve taşınabilir sistemler."
+          },
+          {
+            "title": "Maksimum Güvenlik",
+            "text": "Tüm panolarda uluslararası standartlara uygunluk."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Alçak gerilim dağıtım panosu nedir?",
+            "answer": [
+              "Elektrik enerjisinin güvenli ve düzenli şekilde dağıtılmasını sağlayan panolardır."
+            ]
+          },
+          {
+            "question": "Trafo panosu ne işe yarar?",
+            "answer": [
+              "Transformatörlerden gelen enerjiyi düzenler, güvenli dağıtım sağlar ve sistemi korur."
+            ]
+          },
+          {
+            "question": "Fabrika panosu neden önemlidir?",
+            "answer": [
+              "Sanayi tesislerinde yüksek enerji ihtiyacını düzenler, kesintisiz üretim için güvenilirlik sağlar."
+            ]
+          },
+          {
+            "question": "Şantiye panosu nerelerde kullanılır?",
+            "answer": [
+              "Geçici enerji ihtiyaçlarının olduğu şantiyelerde, taşınabilir yapısıyla hızlı kurulum ve güvenli kullanım sunar."
+            ]
+          }
+        ]
+      }
+    },
+    "transformerPanel": {
+      "intro": [
+        {
+          "heading": "Trafo Panosu Nedir?",
+          "paragraphs": [
+            "Fabrika, atölye ve iş yerlerinde elektrik enerjisinin ana dağıtımının yapıldığı panolardır. Bina tipi trafo merkezli tüketicilerde, trafo alçak gerilim çıkışı direkt olarak ana dağıtım panosuna gelir, oradan tali panolara enerji dağıtımı yapılır."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Trafo Panosu",
+        "paragraphs": [
+          "Enerji akışını düzenleyen, güvenli dağıtım sağlayan dayanıklı çözümler üretiyoruz."
+        ],
+        "items": [
+          {
+            "title": "Güvenli Dağıtım",
+            "text": "Elektrik enerjisinin kontrollü şekilde aktarımı."
+          },
+          {
+            "title": "Dayanıklı Yapı",
+            "text": "Uzun ömürlü kullanım için sağlam malzemeler."
+          },
+          {
+            "title": "Yüksek Verimlilik",
+            "text": "Enerji kayıplarını minimuma indiren tasarım."
+          },
+          {
+            "title": "Standartlara Uygunluk",
+            "text": "Uluslararası güvenlik kriterlerine uygun üretim."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Trafo panosu nedir?",
+            "answer": [
+              "Trafo panosu, transformatörden gelen enerjiyi güvenli ve düzenli şekilde dağıtan pano sistemidir."
+            ]
+          },
+          {
+            "question": "Trafo panosunun avantajları nelerdir?",
+            "answer": [
+              "Güvenli enerji dağıtımı, sistem koruması, uzun ömürlü kullanım ve düşük bakım ihtiyacı."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin trafo panolarındaki farkı nedir?",
+            "answer": [
+              "Projeye özel çözümler, yüksek kalite standartları, güvenlik odaklı tasarım ve uzun ömürlü performans."
+            ]
+          },
+          {
+            "question": "Hangi alanlarda kullanılır?",
+            "answer": [
+              "Şehir şebekelerinde, sanayi tesislerinde, fabrikalarda ve enerji dağıtım merkezlerinde."
+            ]
+          }
+        ]
+      }
+    },
+    "factoryPanel": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Fabrika, atölye ve iş yerleri gibi elektriğin kullanıldığı yerlerde elektrik enerjisinin ana dağıtımının yapıldığı panolara Ana Dağıtım Panosu adı verilir."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Endüstriyel Gücünüzün Kontrol Merkezi: Ergu Enerji Fabrika Panoları",
+        "paragraphs": [
+          "Ergu Enerji olarak, endüstriyel tesisinizin kalbi olan elektrik altyapısını, en yüksek verimlilik ve güvenlikle yönetmenizi sağlıyoruz. Fabrika panolarımız, üretim süreçlerinizin kesintisiz, güvenli ve tam kontrollü ilerlemesi için özel olarak tasarlanır ve en zorlu endüstriyel şartlara dayanacak şekilde üretilir. Tesisinizin enerji ihtiyacını akıllı çözümlerle karşılıyoruz."
+        ],
+        "items": [
+          {
+            "title": "Maksimum İş Güvenliği",
+            "text": "Personelinizi ve ekipmanlarınızı elektriksel risklere karşı koruyan, uluslararası standartlara uygun tasarım ve donanım."
+          },
+          {
+            "title": "Yüksek Verimlilik & Performans",
+            "text": "Enerji kayıplarını minimize eden, reaktif gücü kontrol altında tutan ve üretim makinelerinizin optimum performansta çalışmasını sağlayan akıllı otomasyon."
+          },
+          {
+            "title": "Kesintisiz Üretim",
+            "text": "Olası arızalara anında müdahale imkânı sunan, modüler ve genişleyebilir yapı sayesinde üretim akışınızın durmasını engelleyen güvenilir altyapı."
+          },
+          {
+            "title": "Özelleştirilmiş Çözümler",
+            "text": "Tesisinizin ihtiyaçlarına, makine parkınıza ve büyüme hedeflerinize uygun olarak projelendirilen, esnek ve uzun ömürlü pano sistemleri."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Fabrika Panosu Neden Bu Kadar Önemli?",
+            "answer": [
+              "Fabrika panosu, tesisinize gelen elektriğin tüm makine ve sistemlere güvenli, kontrollü ve doğru bir şekilde dağıtılmasını sağlar. Hem iş güvenliği hem de üretim verimliliği için kritik bir rol oynar. Kaliteli bir pano, enerji maliyetlerinizi düşürür ve arıza riskini en aza indirir."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin Pano Çözümlerinin Farkı Nedir?",
+            "answer": [
+              "Ergu Enerji, sadece bir pano üreticisi değildir; enerji yönetimi partnerinizdir. Panolarımızı, tesisinizin anlık ihtiyaçlarını karşılamanın ötesinde, gelecekteki genişleme potansiyelinizi de göz önünde bulundurarak tasarlarız. Kaliteli şalt malzemeleri, akıllı otomasyon sistemleri ve titiz mühendislik işçiliği ile fark yaratırız."
+            ]
+          },
+          {
+            "question": "Kompanzasyon Panosu da Kuruyor musunuz?",
+            "answer": [
+              "Evet. Elektrik faturanızda reaktif bedel ödemenizi engelleyen ve enerji verimliliğinizi artıran kompanzasyon panolarının tasarım, kurulum ve bakım hizmetlerini anahtar teslim sunuyoruz."
+            ]
+          },
+          {
+            "question": "Mevcut Panomuzu Modernize Edebilir misiniz?",
+            "answer": [
+              "Kesinlikle. Mevcut elektrik panonuzun yerinde keşfini yaparak modernizasyon ve otomasyon ihtiyaçlarınızı belirliyoruz. Tesisinizin altyapısını günümüz teknolojisine uygun, daha verimli ve güvenli hale getirecek çözümler sunuyoruz."
+            ]
+          },
+          {
+            "question": "Kurulum ve Teknik Destek Süreci Nasıl İşliyor?",
+            "answer": [
+              "Uzman mühendis ekibimiz, projelendirme aşamasından başlayarak panonun imalatı, montajı ve devreye alınmasına kadar tüm süreci titizlikle yönetir. Kurulum sonrası ise 7/24 teknik destek ve periyodik bakım hizmetlerimizle tesisinizin enerjisini güvence altına alıyoruz."
+            ]
+          }
+        ]
+      }
+    },
+    "constructionPanel": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Şantiye panosu yeni yapılmakta olan bir alanın enerji dağıtımında kullanılan geçici elektrik dağıtıcısına denir. Şantiye panosunda sayaç, şalter, sigorta, tek ve üç fazlı prizler, sinyal lambaları gibi malzemeler kullanılır."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "İnşaat Sahasında Güvenilir Enerji: Ergu Enerji Şantiye Panoları",
+        "paragraphs": [
+          "İnşaat projelerinizin en temel gereksinimi olan enerjiyi, zorlu saha koşullarında bile güvenli ve kesintisiz bir şekilde sağlıyoruz. Ergu Enerji şantiye panoları, en yüksek iş güvenliği standartlarına uygun, dayanıklı ve taşınabilir yapısıyla projenizin her aşamasında enerjiyi etkin bir şekilde yönetmenizi sağlar. Gücünüzü, projenizin hızına ve kalitesine odaklayın; enerjiyi bize bırakın."
+        ],
+        "items": [
+          {
+            "title": "Üst Düzey İş Güvenliği",
+            "text": "Kaçak akım röleleri, acil durdurma butonları ve topraklama sistemleri ile donatılmış, can ve mal güvenliğini önceliklendiren tasarımlar."
+          },
+          {
+            "title": "Zorlu Koşullara Tam Uyum",
+            "text": "Su, toz, darbe ve olumsuz hava şartlarına karşı yüksek koruma sağlayan (IP standartlarında) sağlam ve dayanıklı gövde."
+          },
+          {
+            "title": "Esnek ve Taşınabilir Yapı",
+            "text": "Proje sahası içinde kolayca yeri değiştirilebilen, farklı ekipman ihtiyaçlarına göre çoklu priz çıkışları sunan modüler ve ergonomik tasarım."
+          },
+          {
+            "title": "Yönetmeliklere Uygunluk",
+            "text": "Tüm şantiye panolarımız, ilgili elektrik yönetmeliklerine ve İSG (İş Sağlığı ve Güvenliği) standartlarına tam uygun olarak üretilir ve sertifikalandırılır."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Şantiye Panosu Kullanmak Zorunlu mu?",
+            "answer": [
+              "Evet, inşaat sahalarında elektriğin güvenli bir şekilde dağıtılması için standartlara uygun şantiye panolarının kullanılması hem yasal bir zorunluluktur hem de iş sağlığı ve güvenliği açısından hayati önem taşır."
+            ]
+          },
+          {
+            "question": "Panolarınızın Farklı Güç Seçenekleri Var mı?",
+            "answer": [
+              "Kesinlikle. Projenizin büyüklüğüne, kullanılacak makine ve ekipmanların (vinç, beton pompası, aydınlatma vb.) güç ihtiyacına göre farklı kVA değerlerinde, monofaze ve trifaze çıkışlara sahip şantiye panoları tasarlıyor ve üretiyoruz."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin Şantiye Panolarının Avantajı Nedir?",
+            "answer": [
+              "Panolarımız sadece enerji dağıtmakla kalmaz, aynı zamanda sahadaki en büyük güvenceniz olur. Kaliteli ve uzun ömürlü malzemelerle ürettiğimiz panolarımız, en zorlu koşullarda bile arıza riskini minimize ederek iş akışınızın kesintiye uğramasını engeller. Güvenlik, dayanıklılık ve esneklik temel önceliklerimizdir."
+            ]
+          },
+          {
+            "question": "Kiralama Hizmeti Sunuyor musunuz?",
+            "answer": [
+              "Ergu Enerji olarak hem satış hem de proje bazlı kiralama hizmetleri sunmaktayız. Kısa veya orta vadeli projeleriniz için en uygun maliyetli ve verimli çözümleri belirlemek üzere uzman ekibimizle iletişime geçebilirsiniz."
+            ]
+          },
+          {
+            "question": "Kurulum ve Saha Desteği Sağlıyor musunuz?",
+            "answer": [
+              "Evet. Uzman ekibimiz, şantiye panosunun sahaya güvenli bir şekilde kurulumunu gerçekleştirir ve gerekli testleri yapar. Proje süresince ihtiyaç duyabileceğiniz her türlü teknik destek ve bakım hizmeti için 7/24 yanınızdayız."
+            ]
+          }
+        ]
+      }
+    },
+    "evCharging": {
+      "intro": [
+        {
+          "heading": "Araç Şarj İstasyonları Nedir?",
+          "paragraphs": [
+            "Günümüzde çevreye duyarlılık ve sürdürülebilirlik konuları önem kazanmış durumda. Bu durum, elektrikli araçlara olan ilginin artmasına neden oluyor. Hava kirliliğinin azaltılması, enerji kaynaklarının verimli kullanımı ve petrol bağımlılığının azaltılması gibi sebeplerle insanlar elektrikli araçlara yöneliyor. Ancak, elektrikli araçların en büyük sorunlarından biri de şarj altyapısının yeterli olmamasıdır. İşte bu noktada elektrikli araç şarj istasyonları devreye giriyor. Elektrikli araç şarj istasyonları, elektrikli araçların bataryalarını şarj etmek için kullanılan noktalardır. Bu şarj istasyonları genellikle toplu alanlarda, otoparklarda, alışveriş merkezlerinde veya şehir merkezlerinde bulunur."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Geleceğin Ulaşımına Enerji Verin: Ergu Enerji E-Mobilite Çözümleri",
+        "paragraphs": [
+          "Ergu Enerji olarak, sürdürülebilir bir geleceğin ve çevreci ulaşımın kapılarını aralıyoruz. Bireysel ve kurumsal ihtiyaçlarınıza yönelik sunduğumuz akıllı, hızlı ve güvenilir elektrikli araç şarj istasyonları ile e-mobilite devriminde yerinizi almanızı sağlıyoruz. Evde, iş yerinde veya halka açık alanlarda, aracınızı güvenle ve hızla şarj etmenin konforunu yaşayın."
+        ],
+        "items": [
+          {
+            "title": "Akıllı Yönetim ve Uzaktan İzleme",
+            "text": "Mobil uygulama üzerinden şarj durumunu anlık takip etme, ödeme yönetimi ve istasyon kontrolü gibi akıllı çözümlerle tam kontrol sağlayın."
+          },
+          {
+            "title": "Hızlı ve Güvenilir Şarj (AC/DC)",
+            "text": "Farklı ihtiyaçlara yönelik AC (Normal/Hızlı) ve DC (Çok Hızlı) şarj seçenekleri ile tüm marka ve model elektrikli araçlarla tam uyumlu, verimli dolum imkânı."
+          },
+          {
+            "title": "Anahtar Teslim Proje Yönetimi",
+            "text": "Uzman ekibimizle keşif, projelendirme, altyapı hazırlığı, montaj ve devreye alma dahil tüm süreci sizin için tek elden yönetiyoruz."
+          },
+          {
+            "title": "Değer Yaratan Yatırım",
+            "text": "İşletmenize kuracağınız şarj istasyonları ile hem yeni bir gelir modeli oluşturun hem de müşteri sadakatini artırarak marka değerinizi ve çevreci imajınızı güçlendirin."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "AC ve DC Şarj İstasyonu Arasındaki Fark Nedir?",
+            "answer": [
+              "AC istasyonlar, genellikle evler, otoparklar ve iş yerleri gibi araçların daha uzun süre park halinde kaldığı yerler için idealdir ve daha ekonomiktir. DC istasyonlar ise \"hızlı şarj\" olarak bilinir ve özellikle otoyol kenarları, AVM'ler gibi noktalarda çok kısa sürede yüksek doluluk oranları sağlar."
+            ]
+          },
+          {
+            "question": "Evime veya İş Yerime Şarj İstasyonu Kurdurabilir miyim?",
+            "answer": [
+              "Kesinlikle. Hem müstakil evlerin hem de apartmanların ortak otoparkları için bireysel çözümler sunuyoruz. İşletmeler için ise müşteri veya personel otoparklarına özel, ticari kullanıma uygun, ağa bağlı istasyon kurulumları gerçekleştiriyoruz."
+            ]
+          },
+          {
+            "question": "Kurulum Süreci Nasıl İşliyor?",
+            "answer": [
+              "Öncelikle mühendislerimiz ücretsiz bir keşif yaparak kurulum yapılacak yerin elektrik altyapısını inceler ve ihtiyacınızı analiz eder. Onayınızın ardından en uygun istasyon modeli seçilir, altyapı çalışmaları tamamlanır ve istasyonun montajı güvenli bir şekilde yapılarak kullanıma hazır hale getirilir."
+            ]
+          },
+          {
+            "question": "İstasyonun Bakımı ve Teknik Desteği Nasıl Sağlanıyor?",
+            "answer": [
+              "Ergu Enerji, kurduğu tüm şarj istasyonları için periyodik bakım anlaşmaları ve 7/24 uzaktan izleme hizmeti sunar. Olası bir arıza durumunda uzman teknik servis ekibimiz hızla müdahale ederek istasyonunuzun sürekli çalışır halde kalmasını sağlar."
+            ]
+          },
+          {
+            "question": "İstasyon Kurulumu İçin Devlet Teşvikleri Var mı?",
+            "answer": [
+              "Evet, e-mobiliteyi desteklemek amacıyla çeşitli devlet teşvikleri ve hibeler bulunmaktadır. Ergu Enerji olarak, başvuru süreçleri ve güncel teşvik programları hakkında size danışmanlık hizmeti vererek bu fırsatlardan yararlanmanıza yardımcı oluyoruz."
+            ]
+          }
+        ]
+      }
+    },
+    "lightingPoles": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Aydınlatma direği çeşitleri karanlık ortamların aydınlatılmasında kullanılır. Özellikle şehirlerin aydınlatılması hem kullanışlılık, hem de görsel bakımından çok önemlidir. Sadece geceyi aydınlatmakla kalmayan aydınlatma direkleri aynı zamanda sokak ve caddeleri yaşayan bir şehre çevirir."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Aydınlatma Direği Nedir?",
+        "paragraphs": [
+          "Ergu Enerji, şehirler, sanayi bölgeleri ve özel projeler için dayanıklı, estetik ve uzun ömürlü aydınlatma direkleri üretir. Modern tasarımı ve güvenilir yapısıyla hem enerji verimliliği sağlar hem de yaşam alanlarına değer katar."
+        ],
+        "items": [
+          {
+            "title": "Dayanıklı Malzeme",
+            "text": "Zorlu hava koşullarına karşı uzun ömürlü kullanım."
+          },
+          {
+            "title": "Estetik Tasarım",
+            "text": "Şehir dokusuna uyumlu modern görünümler."
+          },
+          {
+            "title": "Enerji Verimliliği",
+            "text": "LED ve yenilenebilir enerji uyumlu çözümler."
+          },
+          {
+            "title": "Geniş Kullanım Alanı",
+            "text": "Şehirler, sanayi tesisleri ve özel projeler için ideal."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Aydınlatma direkleri hangi malzemeden üretilir?",
+            "answer": [
+              "Çelik, alüminyum veya galvaniz kaplı malzemelerden üretilerek dayanıklılık sağlanır."
+            ]
+          },
+          {
+            "question": "Enerji verimliliği nasıl sağlanır?",
+            "answer": [
+              "LED teknolojisi ve güneş enerjisi sistemleriyle entegre edilerek düşük enerji tüketimi elde edilir."
+            ]
+          },
+          {
+            "question": "Ergu Enerji aydınlatma direklerinde hangi avantajları sunar?",
+            "answer": [
+              "Dayanıklı malzeme, estetik tasarım, kolay bakım ve uzun ömürlü kullanım."
+            ]
+          },
+          {
+            "question": "Nerelerde kullanılabilir?",
+            "answer": [
+              "Şehir içi yollar, sanayi tesisleri, parklar, siteler ve büyük ölçekli özel projelerde."
+            ]
+          }
+        ]
+      }
+    },
+    "steelKiosks": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Sac köşk, orta gerilim hücreleri, dağıtım transformatörü ve alçak gerilim panosu gibi enerji dağıtım ekipmanlarını içinde barındıran, çelik sacdan üretilmiş bir mahfazadır. Fabrikada hazır hale getirilip sahaya bütün olarak taşınır ve temel hazırlığının ardından kısa sürede devreye alınır. İç düzeni genellikle orta gerilim, transformatör ve alçak gerilim bölümlerine ayrılır, her bölüme ayrı kapıdan erişilir. Havalandırma panjurları ekipmanın ürettiği ısının dışarı atılmasını sağlar. Kapı, panjur ve iç yerleşim projenin ihtiyacına göre düzenlenebilir."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Sac Köşk Nedir?",
+        "paragraphs": [
+          "Ergu Enerji, enerji dağıtımında esnek, hafif ve dayanıklı çözümler sunan sac köşk sistemleriyle projelerinize güvenilirlik ve kolaylık kazandırır. Modüler yapısıyla farklı ihtiyaçlara uyarlanabilir, hızlı kurulum imkânı sağlar."
+        ],
+        "items": [
+          {
+            "title": "Hafif Yapı",
+            "text": "Beton köşklere göre daha kolay taşınabilir ve kurulabilir."
+          },
+          {
+            "title": "Dayanıklılık",
+            "text": "Çelik malzeme sayesinde uzun ömürlü kullanım."
+          },
+          {
+            "title": "Modüler Çözümler",
+            "text": "Farklı proje ihtiyaçlarına hızlı uyum."
+          },
+          {
+            "title": "Ekonomik Avantaj",
+            "text": "Daha düşük maliyetli kurulum ve işletme."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Sac köşk nedir?",
+            "answer": [
+              "Sac köşk, elektrik dağıtım ekipmanlarını muhafaza eden, çelik malzemeden üretilmiş enerji kabinleridir."
+            ]
+          },
+          {
+            "question": "Sac köşk ile beton köşk arasındaki fark nedir?",
+            "answer": [
+              "Sac köşk daha hafif, taşınabilir ve ekonomik bir çözümdür; beton köşk ise daha dayanıklı ve kalıcıdır."
+            ]
+          },
+          {
+            "question": "Ergu Enerji sac köşklerinde hangi özellikler öne çıkar?",
+            "answer": [
+              "Yüksek kalite çelik malzeme, uzun ömürlü kullanım, kolay kurulum ve modüler tasarım."
+            ]
+          },
+          {
+            "question": "Hangi alanlarda kullanılır?",
+            "answer": [
+              "Geçici projeler, şantiye sahaları, sanayi tesisleri ve hızlı kurulum gereken enerji altyapılarında tercih edilir."
+            ]
+          }
+        ]
+      }
+    },
+    "concreteKiosks": {
+      "intro": [
+        {
+          "paragraphs": [
+            "OG/AG Beton Dağıtım ve Transformatör Merkezleri, 36 kV’a kadar olan sistem gerilimlerinde kullanılmak üzere beton mahfazalı, monoblok, kompakt tip özelliklerinde TS EN 62271-202 (IEC 62271-202) standardına ve TEDAŞ MYD ilgili şartnamesine göre tasarlanmıştır. Standardın gerektirdiği tüm tip deneyler, yurt içi ve yurt dışında bulunan akredite laboratuvarlarda tamamlanmıştır. Beton Dağıtım ve Transformatör Merkezleri, üç bölümden oluşmaktadır; YG anahtarlama üniteleri bölümü, OG dağıtım transformatör bölümü, AG dağıtım panosu bölümü. Her bölümün kendisine ait birbirinden bağımsız erişim kapıları bulunmaktadır. İhtiyaca göre farklı kapı ve havalandırma panjuru konfigürasyonları yapılabilir."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Beton Köşk Nedir?",
+        "paragraphs": [
+          "Ergu Enerji, enerji dağıtımında güvenlik, dayanıklılık ve estetik sağlayan beton köşk çözümleri sunar. Uzun ömürlü yapısıyla şebekelerde güvenilir enerji yönetimi sağlar ve farklı projelere uyarlanabilir."
+        ],
+        "items": [
+          {
+            "title": "Dayanıklı Yapı",
+            "text": "Her türlü iklim koşuluna karşı uzun ömürlü kullanım."
+          },
+          {
+            "title": "Güvenlik Önceliği",
+            "text": "Elektrik ekipmanlarını dış etkenlerden korur."
+          },
+          {
+            "title": "Modüler Tasarım",
+            "text": "Farklı projelere ve ihtiyaçlara kolay uyum sağlar."
+          },
+          {
+            "title": "Estetik Çözümler",
+            "text": "Şehir ve sanayi altyapısına uyumlu görünüm."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Beton köşk nedir?",
+            "answer": [
+              "Beton köşk, transformatör ve elektrik dağıtım ekipmanlarının güvenle muhafaza edildiği, dayanıklı yapılar olarak kullanılan enerji çözümleridir."
+            ]
+          },
+          {
+            "question": "Beton köşk neden tercih edilir?",
+            "answer": [
+              "Güvenliği artırır, dış etkenlere karşı koruma sağlar ve uzun ömürlüdür."
+            ]
+          },
+          {
+            "question": "Ergu Enerji beton köşklerde ne sunuyor?",
+            "answer": [
+              "Yüksek kalite standartlarında üretilen, projelere özel tasarlanmış dayanıklı ve estetik çözümler."
+            ]
+          },
+          {
+            "question": "Hangi alanlarda kullanılır?",
+            "answer": [
+              "Şehir şebekeleri, sanayi bölgeleri, enerji dağıtım merkezleri ve yenilenebilir enerji projelerinde yaygın olarak kullanılır."
+            ]
+          }
+        ]
+      }
+    },
+    "prefabBuildings": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Prefabrik köşk, enerji dağıtım ekipmanlarını barındırmak üzere parçaları fabrikada önceden üretilen ve sahada kısa sürede kurulan bir yapıdır. Transformatör merkezi, dağıtım merkezi, kumanda veya ölçü binası gibi farklı amaçlarla kullanılabilir. Yerinde inşa edilen binalara göre daha az şantiye işi gerektirir, kurulum süresini kısaltır ve ihtiyaç halinde sökülüp başka bir yere taşınabilir. Ölçüleri, bölmeleri, kapı ve havalandırma düzeni projenin ihtiyacına göre belirlenir."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Prefabrik Köşk",
+        "paragraphs": [
+          "Ergu Enerji, enerji altyapısında hızlı kurulum, esnek tasarım ve dayanıklılık sağlayan prefabrik köşk çözümleri sunar. Taşınabilir yapısı sayesinde farklı projelerde güvenilir enerji yönetimi sağlar."
+        ],
+        "items": [
+          {
+            "title": "Hızlı Kurulum",
+            "text": "Kısa sürede devreye alınabilen hazır yapılar."
+          },
+          {
+            "title": "Esnek Tasarım",
+            "text": "Projeye göre uyarlanabilir ölçü ve donanım seçenekleri."
+          },
+          {
+            "title": "Taşınabilirlik",
+            "text": "İhtiyaç halinde farklı alanlara kolayca transfer edilebilir."
+          },
+          {
+            "title": "Ekonomik Çözüm",
+            "text": "Zaman ve maliyet avantajı sağlar."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Prefabrik köşk nedir?",
+            "answer": [
+              "Prefabrik köşk, elektrik dağıtım ekipmanlarını barındıran, önceden üretilmiş ve hızlı şekilde kurulabilen enerji yapısıdır."
+            ]
+          },
+          {
+            "question": "Prefabrik köşklerin avantajları nelerdir?",
+            "answer": [
+              "Hızlı kurulum, taşınabilirlik, esnek tasarım seçenekleri ve düşük maliyet."
+            ]
+          },
+          {
+            "question": "Ergu Enerji prefabrik köşklerde ne sunar?",
+            "answer": [
+              "Yüksek kalite standartlarında üretilmiş, dayanıklı, modüler ve ihtiyaca göre özelleştirilebilen çözümler."
+            ]
+          },
+          {
+            "question": "Hangi alanlarda tercih edilir?",
+            "answer": [
+              "Şantiyeler, geçici enerji ihtiyaçları, sanayi tesisleri ve acil enerji altyapısı gereken tüm projelerde."
+            ]
+          }
+        ]
+      }
+    },
+    "busbar": {
+      "intro": [
+        {
+          "heading": "Busbar Nedir?",
+          "paragraphs": [
+            "Hayatımıza yeni yeni kavramlar giriyor. Teknolojinin ve gelişimin önlenemez hızıyla artık farklı sistemlerle hayatımız kolaylaşıyor, değişiyor. O sistemlerden birini kaleme alıyoruz bugün. Adına belki aşinasınız belki de ilk kez duyuyorsunuz. Busbar sistemini konu alıyoruz bugün. Öncelikle busbar nedir, busbar sistemi ne demek kısaca tanımlayalım. Busbar, elektrik enerjisinin dağıtılması ve taşınması için tasarlanmış olan prefabrik ve modüler bir sisteme verilen isimdir. Busbar sistemlerinde taşıyıcı kalay ile kaplanır, alüminyum ya da bakır iletkenlerin izole edilmesi ve metal bir gövde içerisine yerleştirilmesi ile meydana gelir. Aslında busbar sistemi daha önce de farklı yöntemlerle kullanılıyordu. Klasik sistemlerde yüksek akımların taşınması için çok kalın kesitli, birçok kablonun birbiri ile paralel olarak bağlanması gerekiyordu, sistem bu şekilde işliyordu. Kablolu bu sistemlerde kabloların taşınması ve yerleştirilmesi oldukça güçtü. Pano ya da şalterin bağlanması zor olduğu için modüler sistem geliştirildi. Böylece busbar enerji dağıtım sistemleri oluştu."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Geleceğin Enerji Dağıtımı: Modern, Esnek ve Verimli Çözümler",
+        "paragraphs": [
+          "Ergu Enerji, büyük tesislerde ve endüstriyel alanlarda enerjinin taşınması ve dağıtılması için geleneksel kablolamaya modern bir alternatif olan busbar sistemlerini sunar. Busbar, yüksek akım kapasitesi, modüler yapısı ve üstün güvenliği ile enerjiyi en verimli şekilde noktalara ulaştırır. Tesisinizin enerji altyapısını, daha esnek, daha güvenli ve daha ekonomik hale getirin."
+        ],
+        "items": [
+          {
+            "title": "Modüler Esneklik ve Hızlı Kurulum",
+            "text": "Prefabrik ve modüler yapısı sayesinde montajı geleneksel kablolamaya göre çok daha hızlıdır. \"Ek kutuları\" (tap-off box) ile sistem enerjiliyken bile kolayca yeni makine veya hat beslemeleri ekleyebilirsiniz."
+          },
+          {
+            "title": "Üstün Güvenlik ve Düşük Yangın Riski",
+            "text": "Fabrikada test edilmiş, metal gövde içerisinde izole edilmiş iletkenler sayesinde kurulum hatalarını ve dış etkenlere bağlı riskleri minimize eder. Kablo yığınlarının oluşturduğu yangın riskini ortadan kaldırır."
+          },
+          {
+            "title": "Yüksek Enerji Verimliliği",
+            "text": "Kompakt yapısı ve optimize edilmiş iletken tasarımı sayesinde geleneksel kablolara kıyasla daha düşük gerilim düşümüne sahiptir. Bu, daha az enerji kaybı ve daha fazla verimlilik anlamına gelir."
+          },
+          {
+            "title": "Yer ve Maliyet Tasarrufu",
+            "text": "Hacimli kablo tavalarına göre çok daha az yer kaplayarak tesisinizde değerli alanlar kazandırır. Hızlı montaj özelliği sayesinde işçilik maliyetlerini önemli ölçüde düşürür."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Neden Geleneksel Kablolama Yerine Busbar Tercih Etmeliyim?",
+            "answer": [
+              "Busbar sistemleri; esneklik, güvenlik, enerji verimliliği ve toplam sahip olma maliyeti açısından kablolamaya göre üstündür. Özellikle üretim hatlarının sık yer değiştirdiği veya yeni makine eklemelerinin yapıldığı dinamik tesisler için ideal çözümdür."
+            ]
+          },
+          {
+            "question": "Busbar Sistemleri Hangi Tesisler İçin Uygundur?",
+            "answer": [
+              "Fabrikalar, atölyeler, veri merkezleri (data center), yüksek katlı binalar, alışveriş merkezleri, fuar alanları ve otomotiv endüstrisi gibi yüksek ve yoğun enerji ihtiyacı olan tüm tesisler için mükemmel bir çözümdür."
+            ]
+          },
+          {
+            "question": "“Ek Kutusu” (Tap-off Box) Nedir ve Ne İşe Yarar?",
+            "answer": [
+              "Ek kutusu (çıkış kutusu), busbar hattı boyunca istediğiniz herhangi bir noktadan sigortalı ve güvenli bir şekilde enerji almanızı sağlayan modüler aparattır. Bu kutular sayesinde tesisin enerjisini kesmeden, dakikalar içinde yeni bir makineye enerji verebilirsiniz."
+            ]
+          },
+          {
+            "question": "Kurulumu Zor ve Zaman Alıcı mı?",
+            "answer": [
+              "Tam aksine. Busbar sisteminin modüler ve \"tak-çalıştır\" benzeri yapısı, metrelerce kablo çekme, soyma ve sonlandırma işlemlerini ortadan kaldırır. Bu da proje kurulum sürelerini %50'ye varan oranlarda kısaltabilir."
+            ]
+          },
+          {
+            "question": "Ergu Enerji Bu Süreçte Nasıl Bir Hizmet Sunuyor?",
+            "answer": [
+              "Ergu Enerji olarak, tesisinizin ihtiyaçlarına yönelik en doğru busbar sisteminin projelendirilmesi, dünya standartlarında ürünlerin tedariki, uzman ekiplerimiz tarafından profesyonel montajı ve devreye alınması hizmetlerini anahtar teslim sunuyoruz. Enerji dağıtım altyapınızı güvenle bize emanet edebilirsiniz."
+            ]
+          }
+        ]
+      }
+    },
+    "gasInsulatedSwitchgear": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Ana bara bağlantı noktasından kablo bağlantı noktasına kadar sızdırmaz gaz tankı içerisinde bulunur ve gaz olarak SF6 (Kükürt Hekzaflorür / Sulphur Hexafluoride) kullanılır. SF6 gazı yüksek dielektrik dayanımı olan renksiz, kokusuz ve yanmaz bir sera gazıdır. Elektriksel ve kimyasal kararlılığı yüksek olan SF6 gazı, ısı iletimi ve ark söndürme performansı nedeniyle günümüzde birçok alanda kullanılmaktadır."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Gaz İzoleli Hücre Nedir?",
+        "paragraphs": [
+          "Ergu Enerji, modern enerji altyapılarında yüksek güvenlik ve kompakt tasarım sağlayan gaz izoleli hücre çözümleri sunar. Dar alanlarda maksimum verimlilik ve uzun ömürlü performans sağlayarak enerji dağıtımında güvenilirliği artırır."
+        ],
+        "items": [
+          {
+            "title": "Yüksek Güvenlik",
+            "text": "Ark riskini minimize eden izolasyon teknolojisi."
+          },
+          {
+            "title": "Kompakt Tasarım",
+            "text": "Dar alanlarda maksimum kullanım avantajı."
+          },
+          {
+            "title": "Düşük Bakım İhtiyacı",
+            "text": "Uzun süreli güvenilir performans."
+          },
+          {
+            "title": "Kesintisiz Enerji",
+            "text": "Kritik altyapılarda sürekli güç akışı sağlar."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Gaz izoleli hücre nedir?",
+            "answer": [
+              "Gaz izoleli hücre, elektrik enerjisinin güvenli ve verimli şekilde dağıtılmasını sağlayan, izolasyon malzemesi olarak gaz kullanılan sistemdir."
+            ]
+          },
+          {
+            "question": "Neden gaz izoleli hücre tercih edilmelidir?",
+            "answer": [
+              "Çünkü kompakt yapısıyla alan tasarrufu sağlar, yüksek güvenlik sunar ve bakım maliyetlerini düşürür."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin gaz izoleli hücrelerde sunduğu avantajlar nelerdir?",
+            "answer": [
+              "Projeye özel çözümler, yüksek kalite standartları, güvenilirlik ve uzun ömürlü kullanım."
+            ]
+          },
+          {
+            "question": "Hangi alanlarda kullanılır?",
+            "answer": [
+              "Sanayi tesisleri, enerji dağıtım merkezleri, şehir şebekeleri ve dar alanlarda güvenli enerji dağıtımı gereken tüm altyapılar."
+            ]
+          }
+        ]
+      }
+    },
+    "generators": {
+      "intro": [
+        {
+          "heading": "Jeneratör Nedir?",
+          "paragraphs": [
+            "Jeneratör kısaca, mekanik enerjiyi elektrik enerjisine dönüştüren bir cihazdır. Genellikle dizel, benzin, gaz veya rüzgar gibi enerji kaynaklarıyla çalışır ve enerji ihtiyacı olan bölgelere elektrik sağlar. Jeneratörlerin çalışma prensibi, elektromanyetik endüksiyon ilkesine dayanır. Bu ilke, hareketli bir mıknatıs ve sabit bir bobin kullanarak mekanik enerjiyi elektrik enerjisine dönüştürmeyi sağlar."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Enerjiniz Asla Kesilmesin: Ergu Enerji Jeneratör Çözümleri",
+        "paragraphs": [
+          "Modern yaşamın ve üretimin vazgeçilmezi olan enerjide süreklilik, Ergu Enerji’nin uzmanlık alanıdır. Beklenmedik elektrik kesintilerinde işlerinizin durmaması, evinizdeki konforun bozulmaması ve güvenliğinizin tehlikeye girmemesi için en güvenilir jeneratör çözümlerini sunuyoruz. İhtiyacınıza özel projelendirilen jeneratör sistemlerimizle, gücünüzü her koşulda koruma altına alıyoruz."
+        ],
+        "items": [
+          {
+            "title": "Kesintisiz Güç & Üretim",
+            "text": "Elektrik kesintisi anında saniyeler içinde otomatik olarak devreye girerek üretim, veri ve zaman kaybınızı tamamen ortadan kaldırır."
+          },
+          {
+            "title": "İhtiyacınıza Özel Kapasite",
+            "text": "Uzman ekibimizin yapacağı ücretsiz keşif sonrası eviniz, iş yeriniz veya fabrikanız için en uygun güçteki (kVA) jeneratörü belirleyerek verimli bir yatırım yapmanızı sağlarız."
+          },
+          {
+            "title": "Anahtar Teslim Kurulum",
+            "text": "Jeneratörün projelendirilmesinden zemin hazırlığına, montajdan Otomatik Transfer Panosu (ATS) entegrasyonuna kadar tüm süreci sizin için yönetiyoruz."
+          },
+          {
+            "title": "7/24 Servis ve Bakım Desteği",
+            "text": "Satış sonrası periyodik bakım anlaşmaları ve 7/24 acil servis desteğimizle, jeneratörünüzün her zaman ilk günkü performansında ve göreve hazır olmasını sağlıyoruz."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Doğru Jeneratör Gücü (kVA) Nasıl Belirlenir?",
+            "answer": [
+              "Doğru güç tespiti, en kritik adımdır. Mühendislerimiz, tesisinizde veya evinizde bir keşif yaparak çalışması gereken tüm cihazların anlık ve toplam güç tüketimini analiz eder. Bu analize göre size en verimli ve ekonomik jeneratör kapasitesini önerirler."
+            ]
+          },
+          {
+            "question": "Jeneratör Elektrik Kesildiğinde Otomatik Çalışır mı?",
+            "answer": [
+              "Evet. Kurulumunu yaptığımız Otomatik Transfer Panosu (ATS), şebeke elektriğinin kesildiğini anında algılar ve jeneratöre otomatik olarak marş sinyali gönderir. Elektrik geri geldiğinde ise jeneratörü güvenli bir şekilde devreden çıkararak şebeke elektriğine geri döner."
+            ]
+          },
+          {
+            "question": "Jeneratör Bakımı Neden Önemlidir?",
+            "answer": [
+              "Jeneratör, acil durumlar için hazır bekleyen bir makinedir. İhtiyaç anında sorunsuz çalışması için motor yağı, filtreler, akü durumu ve yakıt sistemi gibi kritik bileşenlerinin periyodik olarak kontrol edilmesi gerekir. Düzenli bakım, jeneratörünüzün ömrünü uzatır ve en kritik anda sizi yarı yolda bırakmasını engeller."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin Jeneratör Çözümlerinin Farkı Nedir?",
+            "answer": [
+              "Biz size sadece bir ürün satmıyoruz; \"kesintisiz enerji güvencesi\" sunuyoruz. Doğru ürünün tespiti, kaliteli ve dünya markası jeneratörlerin tedariki, profesyonel montaj ve satış sonrası kesintisiz servis desteği ile tam bir çözüm ortaklığı sağlıyoruz."
+            ]
+          },
+          {
+            "question": "Kiralama veya İkinci El Seçenekleri Mevcut mu?",
+            "answer": [
+              "Evet. Proje bazlı veya dönemsel ihtiyaçlarınız için jeneratör kiralama hizmeti sunmaktayız. Ayrıca, bakımları Ergu Enerji güvencesiyle yapılmış, garantili ikinci el jeneratör seçeneklerimiz için de ekibimizle iletişime geçebilirsiniz."
+            ]
+          }
+        ]
+      }
+    },
+    "cables": {
+      "intro": [
+        {
+          "heading": "Kablo Nedir?",
+          "paragraphs": [
+            "Kablo, elektrik akımı iletiminde kullanılan üzeri yalıtkan bir madde ile kaplı metalik bir iletken tel. Bir veya daha fazla tel, yalıtıcı bir maddeyle kaplanmıştır. İletkenler bakır veya alüminyumdan bir tek tel veya daha ince tellerden örülmüş, örgü tel olabilir. Aynı miktarda akımı taşıyabilmesi için alüminyum kabloların bakıra nispeten 1/2 çap daha büyük olmasını gerektirir. Dolayısıyla yer problemi olan yerlerde bakır kablo kullanılır. Alüminyum esasen fazla ağır olmayan havadaki hatlarda tercih edilir. Kabloların daha güçlü olması isteniyorsa, çelik örgülerle kuvvetlendirilir. Bunlar esas itibarıyla, ülke çapındaki yüksek gerilim hatları gibi havada yüksek geçen uzun hatlarda kullanılır. Kablodan istenilen güç, hem kendi ağırlığını hem de ek olarak, üzerinde donacak buzun veya yağacak karın ağırlığını taşımasıyla ilgilidir. Ayrıca rüzgarın sebep olacağı gerilim bu kuvvetin belirlenmesinde muhakkak hesaba katılmalıdır."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Kablo ve Aksesuarlar",
+        "paragraphs": [
+          "Ergu Enerji, enerji iletiminde güvenilirlik ve verimlilik sağlayan yüksek kaliteli kablo ve aksesuar çözümleri sunar. Dayanıklı malzemeler ve modern teknolojilerle üretilen ürünlerimiz, uzun ömürlü kullanım ve güvenli enerji akışı sağlar."
+        ],
+        "items": [
+          {
+            "title": "Yüksek Kalite Standartları",
+            "text": "Güvenli enerji iletimi için dayanıklı kablolar."
+          },
+          {
+            "title": "Geniş Ürün Yelpazesi",
+            "text": "Farklı ihtiyaçlara uygun aksesuar çözümleri."
+          },
+          {
+            "title": "Uzun Ömürlü Kullanım",
+            "text": "Zorlu koşullara dayanıklı malzemeler."
+          },
+          {
+            "title": "Kolay Entegrasyon",
+            "text": "Tüm enerji altyapılarına uyumlu tasarımlar."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Enerji kablolarında kalite neden önemlidir?",
+            "answer": [
+              "Çünkü düşük kaliteli kablolar enerji kaybına, arızalara ve güvenlik risklerine yol açar."
+            ]
+          },
+          {
+            "question": "Hangi aksesuarlar kullanılmaktadır?",
+            "answer": [
+              "Bağlantı elemanları, ek parçaları, uçlar, izolasyon malzemeleri ve montaj aparatları."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin kablo ve aksesuar çözümlerindeki farkı nedir?",
+            "answer": [
+              "Yüksek kalite, uluslararası standartlara uygunluk, uzun ömür ve güvenli kullanım garantisi."
+            ]
+          },
+          {
+            "question": "Kablo ve aksesuarlar hangi alanlarda kullanılır?",
+            "answer": [
+              "Şehir şebekeleri, sanayi tesisleri, enerji santralleri ve yenilenebilir enerji projelerinde."
+            ]
+          }
+        ]
+      }
+    },
+    "relayScada": {
+      "intro": [
+        {
+          "heading": "SCADA Nedir?",
+          "paragraphs": [
+            "SCADA terimi, İngilizce “Supervisory Control and Data Acquisition” kelimelerinin ilk harflerinin alınmasından oluşur. Türkçesi Merkezi Denetim ve Veri Toplama Sistemi’dir. SCADA sistemleri, geniş bir bölgede bulunan birimlerin merkez bilgisayar aracılığıyla kontrol edilmesi, izlenmesi, birimlere ait geçmiş verilerin saklanma vazifesini yapan sistemlere verilen genel bir isimdir."
+          ]
+        },
+        {
+          "heading": "Röle Nedir?",
+          "paragraphs": [
+            "Röle üzerinden akım geçtiği zaman çalışan elektromanyetik bir devre elemanıdır. Röleler küçük değerli bir akım ile yüksek güçlü bir alıcıyı anahtarlayabilmek için kullanılır. Röleler, tek bir elemanda birden fazla anahtar kontağına sahip olabilir ve böylelikle birden fazla yükü aynı anda açıp kapatabilirler. Bu özellikleri ile röleler, tristör ve triyaklardan daha avantajlıdır."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Enerji Altyapınızda Tam Kontrol ve Akıllı Koruma",
+        "paragraphs": [
+          "Ergu Enerji, endüstriyel tesisinizin ve enerji altyapınızın beyni ve sinir sistemini oluşturan Röle ve SCADA sistemleri için entegre çözümler sunar. Enerji sistemlerinizi anlık olarak izlemenizi, verileri analiz ederek verimliliği artırmanızı ve olası arızalara karşı en üst düzeyde koruma sağlamanızı mümkün kılıyoruz. Tek bir merkezden tüm sahanıza hükmedin."
+        ],
+        "items": [
+          {
+            "title": "Gelişmiş Koruma ve Güvenlik",
+            "text": "Tesisinizi ve değerli ekipmanlarınızı; aşırı akım, gerilim düşümü/yükselmesi, frekans sapmaları ve kısa devre gibi tehlikeli durumlara karşı koruyan akıllı koruma röleleri."
+          },
+          {
+            "title": "Merkezi İzleme ve Kontrol (SCADA)",
+            "text": "Tüm enerji altyapınızı (trafolar, kesiciler, jeneratörler vb.) tek bir ekrandan 7/24 izleme, yönetme ve anlık müdahale etme imkânı."
+          },
+          {
+            "title": "Verimlilik ve Optimizasyon",
+            "text": "Enerji tüketim verilerini toplayıp analiz ederek kayıpları tespit etmenizi, bakım süreçlerini planlamanızı ve operasyonel verimliliği en üst seviyeye çıkarmanızı sağlar."
+          },
+          {
+            "title": "Anahtar Teslim Mühendislik Çözümleri",
+            "text": "Sadece malzeme tedariki değil; sisteminize en uygun rölelerin seçimi, SCADA yazılımının konfigürasyonu, saha montajı ve devreye alma hizmetleriyle tam entegre bir çözüm sunuyoruz."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "SCADA Sistemi Tam Olarak Ne İşe Yarar?",
+            "answer": [
+              "SCADA (Supervisory Control and Data Acquisition), geniş bir alana yayılmış tesislerinizi veya enerji sistemlerinizi tek bir merkezden izlemenizi, kontrol etmenizi ve verileri toplamanızı sağlayan bir yazılım ve donanım bütünüdür. Üretim verilerini anlık görmenizi, arızaları anında tespit etmenizi ve uzaktan müdahale etmenizi sağlar."
+            ]
+          },
+          {
+            "question": "Koruma Rölesinin Görevi Nedir?",
+            "answer": [
+              "Koruma rölesi, elektrik sistemindeki akım, gerilim, frekans gibi değerleri sürekli ölçen akıllı bir cihazdır. Bu değerlerde anormal bir durum (örneğin bir arıza) tespit ettiğinde, saniyenin binde biri gibi sürelerde kesicilere açma komutu göndererek sistemin enerjisini keser ve büyük hasarların önüne geçer."
+            ]
+          },
+          {
+            "question": "Mevcut Sistemimize SCADA Entegrasyonu Yapabilir misiniz?",
+            "answer": [
+              "Kesinlikle. Uzman mühendislerimiz mevcut altyapınızı analiz eder, sahadaki cihazlarınızın (röleler, analizörler, PLC'ler) haberleşme altyapısını kurar ve tüm sistemi tek bir SCADA ekranında birleştirerek size modern bir izleme ve kontrol imkânı sunar."
+            ]
+          },
+          {
+            "question": "Ergu Enerji’nin Bu Alandaki Farkı Nedir?",
+            "answer": [
+              "Farkımız, bütüncül yaklaşımımızdır. Sadece bir malzeme satıcısı değil, bir sistem entegratörüyüz. Sahadaki en uçtaki koruma rölesinden, en üstteki SCADA yazılımına kadar tüm katmanların birbiriyle uyumlu ve sorunsuz çalışmasını garanti eden mühendislik tecrübesine sahibiz."
+            ]
+          },
+          {
+            "question": "Hangi Marka Ürünleri Kullanıyorsunuz?",
+            "answer": [
+              "Projenizin gereksinimlerine ve bütçenize en uygun çözümü sunmak amacıyla, kalitesini ve güvenilirliğini dünya çapında kanıtlamış, sektör lideri markaların röle, RTU ve SCADA yazılım ürünlerini kullanmaktayız."
+            ]
+          }
+        ]
+      }
+    },
+    "transformers": {
+      "intro": [
+        {
+          "heading": "Transformatör Nedir?",
+          "paragraphs": [
+            "İletim hatlarında gelen orta gerilimi tüketicilerin kullanabileceği alçak gerilime düşüren ve direklerin üzerine monte edilen trafolara direk tipi trafolar denir. Bu tip trafo merkezleri genellikle küçük yerleşim birimleri ile ana dağıtım trafosuna uzak aboneleri beslemek için kullanılır."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Enerji Ağınızın Kalbi: Güvenilir ve Verimli Transformatör Çözümleri",
+        "paragraphs": [
+          "Ergu Enerji, elektrik enerjisinin iletim ve dağıtım şebekelerinden son kullanıcıya güvenle ulaştırılmasını sağlayan, en kritik bileşen olan transformatörler için kapsamlı çözümler sunar. Şebeke ihtiyaçlarınıza göre projelendirdiğimiz Direk Tipi ve Köşk Tipi transformatör merkezleri ile enerjiyi ihtiyacınız olan gerilim seviyesine verimli ve güvenli bir şekilde dönüştürüyoruz."
+        ],
+        "items": [
+          {
+            "title": "Yüksek Verim ve Performans",
+            "text": "Düşük enerji kayıplarına sahip, uluslararası standartlarda üretilmiş, uzun ömürlü ve yüksek performanslı transformatörler ile işletme maliyetlerinizi minimize eder."
+          },
+          {
+            "title": "Esnek ve İhtiyaca Yönelik Çözümler",
+            "text": "Hava hattı dağıtımının olduğu kırsal alanlar için ideal olan Direk Tipi ve yerleşim yerleri ile endüstriyel sahalarda güvenliğin ön planda olduğu Köşk Tipi trafo merkezleri ile her ihtiyaca uygun çözümler sunarız."
+          },
+          {
+            "title": "Maksimum Güvenlik",
+            "text": "Özellikle Köşk Tipi çözümlerimiz, tüm şalt ekipmanını dış etkenlerden koruyan kapalı ve topraklanmış bir yapı sunarak can ve mal güvenliğini en üst seviyeye çıkarır."
+          },
+          {
+            "title": "Anahtar Teslim Proje ve Tesis",
+            "text": "Sadece transformatör tedariki değil; keşif, projelendirme, AG-OG hücrelerinin montajı, gerekli izinlerin alınması ve tesisin devreye alınması dahil tüm süreci sizin için yönetiyoruz."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "Direk Tipi ve Köşk Tipi Transformatör Arasındaki Temel Fark Nedir?",
+            "answer": [
+              "Direk Tipi Trafo, adından da anlaşılacağı gibi, dağıtım hattı direği üzerine monte edilir ve genellikle daha düşük güçteki (≤400 kVA), açık alandaki ihtiyaçlar için kullanılır. Köşk Tipi Trafo ise, transformatörün ve ilgili tüm orta gerilim (OG) / alçak gerilim (AG) ekipmanlarının beton veya sac bir köşk içine alındığı komple bir merkezdir. Daha yüksek güvenliklidir ve genellikle daha yüksek güç ihtiyaçları için tercih edilir."
+            ]
+          },
+          {
+            "question": "Hangi Tip Trafoya İhtiyacım Olduğunu Nasıl Belirleyebilirim?",
+            "answer": [
+              "Bu karar; kurulacak yerin fiziki koşulları, yasal yönetmelikler, estetik beklentiler, güvenlik önceliği ve ihtiyaç duyulan toplam güç (kVA) gibi birçok faktöre bağlıdır. Ergu Enerji'nin uzman mühendis ekibi, yapacağı ücretsiz keşif sonrası sizin için en verimli, güvenli ve ekonomik çözümü projelendirecektir."
+            ]
+          },
+          {
+            "question": "Transformatör Bakımı Neden Önemlidir?",
+            "answer": [
+              "Transformatörler, enerji sisteminizin en değerli parçasıdır. Yağ seviyesi, sıcaklık, izolasyon direnci gibi değerlerin periyodik olarak kontrol edilmesi, olası büyük arızaların ve üretim kayıplarının önüne geçer. Düzenli bakım, transformatörün ömrünü uzatır ve sistemin güvenilirliğini artırır."
+            ]
+          },
+          {
+            "question": "Transformatör Tesisi Kurulumu İçin Gerekli İzinleri Alıyor musunuz?",
+            "answer": [
+              "Evet. Anahtar teslim projelerimizde, yerel elektrik dağıtım şirketi nezdinde yapılması gereken tüm başvuru, proje onayı ve kabul süreçlerini sizin adınıza takip ediyor ve tesisinizi yasalara uygun, sorunsuz bir şekilde devreye alıyoruz."
+            ]
+          },
+          {
+            "question": "Sadece Yeni Tesis Kurulumu mu Yapıyorsunuz?",
+            "answer": [
+              "Hayır. Yeni tesis kurulumlarının yanı sıra, mevcut transformatörlerinizin bakım, onarım, test, yağ değişimi ve güç artırımı (trafo değişimi) gibi hizmetlerini de profesyonel ekibimizle sağlıyoruz."
+            ]
+          }
+        ]
+      }
+    },
+    "upsRectifiers": {
+      "intro": [
+        {
+          "heading": "UPS Nedir?",
+          "paragraphs": [
+            "Kesintisiz güç kaynağı anlamına gelen UPS (Uninterruptible Power Supply), bilgisayarlar, sunucular, ağ ekipmanları gibi elektronik cihazların ani elektrik kesintilerinde ya da düşük gerilimlerde zarar görmemesi için kullanılan bir cihazdır."
+          ]
+        },
+        {
+          "heading": "Redresör Nedir?",
+          "paragraphs": [
+            "Redresör veya Doğrultucu tanım olarak; kabaca AC işareti DC işarete dönüştüren cihazlar için kullanılır. Redresörler kullanım yerleri, çoğunlukla kullanılan akü şarj işlemlerinin yanı sıra endüstriyel uygulamalarda da kullanılır. Kaplama işlemleri, elektroliz işlemleri, DC aydınlatma üniteleri, kaynak makineleri, DC motor besleme, Telekom sektörlerinde kullanılır."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "En Kritik Anlarda Gücünüz Güvende: Kesintisiz Enerji Çözümleri",
+        "paragraphs": [
+          "Ergu Enerji olarak, enerjideki en küçük bir dalgalanmanın veya kesintinin bile büyük kayıplara yol açabileceği hassas sistemleriniz için en güvenilir çözümleri sunuyoruz. Kesintisiz Güç Kaynakları (UPS) ve Redresör (Doğrultucu) sistemlerimizle, kritik yüklerinizi şebeke sorunlarına karşı tam koruma altına alıyor ve iş sürekliliğinizi garanti ediyoruz."
+        ],
+        "items": [
+          {
+            "title": "Sıfır Kesinti, Tam Koruma (UPS)",
+            "text": "Elektrik kesintisi anında anlık olarak devreye girerek bilgisayarlar, sunucular, tıbbi cihazlar ve otomasyon sistemleri gibi hassas yüklerin kapanmasını engeller, veri kaybının önüne geçer."
+          },
+          {
+            "title": "Kararlı ve Kaliteli DC Enerji (Redresör)",
+            "text": "Telekomünikasyon, santraller ve endüstriyel otomasyon sistemlerinin ihtiyaç duyduğu kararlı ve parazitsiz DC enerjiyi, AC şebekeden güvenle sağlar."
+          },
+          {
+            "title": "Ekipman Ömrünü Uzatma",
+            "text": "Sadece kesintilere karşı değil, aynı zamanda şebekedeki ani voltaj yükselmesi, düşmesi ve harmonikler gibi tehlikeli durumlara karşı da ekipmanlarınızı koruyarak arıza riskini ve maliyetini düşürür."
+          },
+          {
+            "title": "Modüler ve Ölçeklenebilir Yapı",
+            "text": "İşletmenizin bugünkü ihtiyaçlarına tam cevap veren ve gelecekteki büyümenize paralel olarak kolayca kapasitesi artırılabilen esnek ve modern çözümler sunuyoruz."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Sıkça Sorulan Sorular (S.S.S)",
+        "items": [
+          {
+            "question": "UPS ile Jeneratör Arasındaki Fark Nedir?",
+            "answer": [
+              "Jeneratör, kesinti anında birkaç saniye sonra devreye girerek uzun süreli enerji sağlar. UPS ise, bu birkaç saniyelik boşlukta bile enerjinin hiç kesilmemesini sağlar ve aynı zamanda şebekedeki dalgalanmalara karşı hassas cihazları korur. Genellikle bu iki sistem birbirini tamamlayacak şekilde birlikte kullanılır."
+            ]
+          },
+          {
+            "question": "Redresör (Doğrultucu) Ne İşe Yarar?",
+            "answer": [
+              "Redresör, alternatif akımı (AC) doğru akıma (DC) çeviren bir cihazdır. Özellikle akü gruplarını şarj etmek ve DC ile çalışan haberleşme, alarm ve otomasyon sistemlerine temiz ve güvenilir enerji sağlamak için kullanılır."
+            ]
+          },
+          {
+            "question": "Hangi Sektörler İçin UPS Kullanımı Hayati Önem Taşır?",
+            "answer": [
+              "Hastaneler (ameliyathaneler, yoğun bakım üniteleri), veri merkezleri (sunucular), bankalar, endüstriyel otomasyon sistemleri, telekomünikasyon santralleri ve güvenliğin kritik olduğu tüm tesisler için UPS kullanımı bir tercih değil, zorunluluktur."
+            ]
+          },
+          {
+            "question": "UPS Ne Kadar Süre Enerji Sağlar?",
+            "answer": [
+              "Bu süre, UPS’e bağlı akü grubunun kapasitesine ve beslediği cihazların toplam gücüne bağlı olarak değişir. Amaç genellikle jeneratör devreye girene kadar veya sistemleri güvenli bir şekilde kapatacak kadar zaman kazandırmaktır. İsteğe bağlı olarak bu süre saatlerce uzatılabilir."
+            ]
+          },
+          {
+            "question": "Ergu Enerji Bu Süreçte Nasıl Bir Hizmet Sunuyor?",
+            "answer": [
+              "Uzman ekibimiz, tesisinizde ücretsiz keşif yaparak kritik yüklerinizi ve güç ihtiyacınızı belirler. Size en uygun kapasitedeki UPS veya redresör sisteminin tedarikini, profesyonel montajını ve periyodik bakım hizmetlerini anahtar teslim bir çözüm olarak sunarız."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

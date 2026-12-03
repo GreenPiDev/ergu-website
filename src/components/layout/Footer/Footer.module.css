@@ -1,17 +1,24 @@
 .root {
   position: relative;
-  padding-block-end: max(var(--space-sm), env(safe-area-inset-bottom));
+  padding-block-end: max(var(--space-xs), env(safe-area-inset-bottom));
   color: var(--surface-fg);
   background: var(--surface-bg);
   --roll-hover-color: var(--color-accent);
 }
 
-/* Footer'ın dalgalı üst kenarı. Çizgi rengi `color`, enerjilenen yerlerin rengi `caret-color` ile canvas'a okunur;
-   dalganın altı footer'ın, üstü bir önceki bölümün zemin rengiyle boyanır. */
+/*
+ * Footer'ın dalgalı üst kenarı. Çizgi rengi `color`, enerjilenen yerlerin rengi `caret-color` ile canvas'a okunur.
+ * Footer'ın hemen üstünde, bir önceki bölümün alt kenarına biner: dalganın altı footer'ın zeminiyle boyanır, üstü
+ * saydamdır. Böylece bölüm ile footer arasında desensiz düz bir şerit kalmaz. Tıklamalar alttaki bölüme geçer.
+ */
 .line {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline: 0;
   display: block;
   inline-size: 100%;
   block-size: var(--footer-line-height);
+  pointer-events: none;
   color: var(--footer-line-color);
   caret-color: var(--color-accent);
 }
@@ -29,13 +36,13 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   column-gap: var(--space-sm);
-  row-gap: var(--space-sm);
+  row-gap: var(--space-xs);
   padding-inline: var(--gutter);
 }
 
 .row::after {
   position: absolute;
-  inset-block-start: calc(var(--footer-terminal-size) + var(--space-sm) / 2);
+  inset-block-start: calc(var(--footer-terminal-size) + var(--space-xs) / 2);
   inset-inline: var(--gutter);
   block-size: 1px;
   background: var(--surface-line);

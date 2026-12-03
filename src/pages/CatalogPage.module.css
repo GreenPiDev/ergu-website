@@ -11,7 +11,7 @@
   padding-inline: var(--gutter);
   overflow: hidden;
   color: var(--surface-fg);
-  background: var(--surface-bg);
+  background: var(--surface-texture, none), var(--surface-bg);
 }
 
 /* Dar ekranda kataloglar alt alta, her biri bir satır: solda kapak, sağda bilgiler. */

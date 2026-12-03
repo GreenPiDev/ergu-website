@@ -1,0 +1,1141 @@
+{
+  "listing": {
+    "label": "Product categories"
+  },
+  "overview": {
+    "label": "Jump to category"
+  },
+  "subProducts": "Types",
+  "nextProduct": "Next Product",
+  "items": {
+    "instrumentTransformers": {
+      "intro": [
+        {
+          "heading": "What is a Current and Voltage Transformer?",
+          "paragraphs": [
+            "Current transformers are manufactured because measuring high currents with measuring instruments is expensive. They are connected in series with the electrical circuit. The secondary winding cuts the magnetic field created by the current flowing through the current transformer’s primary winding, creating a cyclic current in the secondary winding. A measuring instrument connected in parallel with the secondary winding measures the current flowing through the primary circuit. The reading on the measuring instrument connected to the secondary winding is the ratio of the primary winding current to the transformer’s loop current. The secondary winding end of such transformers should never be left open-circuited while current is flowing through the primary winding; otherwise, the transformer’s secondary winding will be damaged. Electrical breakers (fuses, etc.) are not used for protection in the secondary winding."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "High Precision in Measurement and Protection: Ergu Energy Instrument Transformers",
+        "paragraphs": [
+          "The accurate, safe, and efficient operation of energy systems relies on precise measurements. Ergu Energy offers current and voltage transformers that reduce high voltage and large current values to safe levels detectable by standard measuring devices and protection relays. Ensure complete control and security of your system with these critical components, the eyes and ears of your energy infrastructure."
+        ],
+        "items": [
+          {
+            "title": "Precise and Accurate Measurement",
+            "text": "Prevents losses and increases efficiency by ensuring the most accurate measurement of energy consumption (bill) and system parameters."
+          },
+          {
+            "title": "Maximum System Safety",
+            "text": "Isolates high current and voltage to safe levels for personnel and other equipment. Protects your system by triggering protection relays in overcurrent and overvoltage situations."
+          },
+          {
+            "title": "Wide Product Range",
+            "text": "From low voltage to high voltage, in different types (busbar type, winding type, capacitive, etc.) and sensitivity classes, offering solutions that perfectly suit the needs of your project."
+          },
+          {
+            "title": "Compliance with International Standards",
+            "text": "Guarantees the quality of your system with long-lasting and highly reliable instrument transformers manufactured in accordance with international standards such as IEC and TSE."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is the Difference Between a Current Transformer and a Voltage Transformer?",
+            "answer": [
+              "Both are instrument transformers. A current transformer reduces high current flowing through a circuit to measurable low levels and is connected in series with the circuit. A voltage transformer reduces high voltage flowing through a circuit to measurable low levels and is connected in parallel with the circuit. Together, they enable complete analysis and protection of the power system."
+            ]
+          },
+          {
+            "question": "How to Choose the Right Measurement Transformer?",
+            "answer": [
+              "Choosing the right transformer depends on many criteria, including the system's voltage level, maximum current rating, desired accuracy class (for measurement or protection), location (indoor/outdoor), and physical dimensions. Ergu Energy's expert engineers will assist you in determining the most suitable and efficient transformers for your project."
+            ]
+          },
+          {
+            "question": "Do Instrument Transformers Require Maintenance?",
+            "answer": [
+              "Yes. Periodic maintenance is important to maintain measurement accuracy and reliability. In particular, checking the cleanliness, tightness, and insulation levels of terminals is critical to system operation."
+            ]
+          },
+          {
+            "question": "What is the Advantage of Transformers Offered by Ergu Energy?",
+            "answer": [
+              "At Ergu Energy, we don't just supply products; we offer the most suitable, accurate, and reliable solution for your system. By combining products from leading, proven brands with our engineering expertise, we secure the most sensitive part of your energy infrastructure."
+            ]
+          },
+          {
+            "question": "Do You Only Sell Products?",
+            "answer": [
+              "No. In addition to product supply, we also offer turnkey solutions for the selection, installation, commissioning and periodic testing/maintenance services of transformers suitable for your project."
+            ]
+          }
+        ]
+      }
+    },
+    "lowVoltagePanels": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Ergu Energy manages energy flow safely, efficiently, and regularly with its low-voltage distribution panels. With transformer panels, factory panels, and construction site panels, it provides uninterrupted power and a reliable infrastructure by offering customized solutions for projects of all sizes."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Low Voltage Distribution Panels",
+        "paragraphs": [
+          "We produce panels that provide security and order in energy management."
+        ],
+        "items": [
+          {
+            "title": "Transformer Panel",
+            "text": "Robust structures that manage energy distribution safely."
+          },
+          {
+            "title": "Factory Panel",
+            "text": "Special solutions for high capacity industrial facilities."
+          },
+          {
+            "title": "Construction Site Panel",
+            "text": "Easy installation and portable systems for temporary projects."
+          },
+          {
+            "title": "Maximum Security",
+            "text": "Compliance with international standards on all panels."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is a low voltage distribution panel?",
+            "answer": [
+              "These are panels that ensure the safe and orderly distribution of electrical energy."
+            ]
+          },
+          {
+            "question": "What is the purpose of a transformer panel?",
+            "answer": [
+              "It regulates the energy coming from transformers, ensures safe distribution and protects the system."
+            ]
+          },
+          {
+            "question": "Why is the factory panel important?",
+            "answer": [
+              "It regulates the high energy needs in industrial facilities and ensures reliability for uninterrupted production."
+            ]
+          },
+          {
+            "question": "Where is a construction site panel used?",
+            "answer": [
+              "With its portable structure, it offers quick installation and safe use in construction sites where temporary energy needs exist."
+            ]
+          }
+        ]
+      }
+    },
+    "transformerPanel": {
+      "intro": [
+        {
+          "heading": "What is a Transformer Panel?",
+          "paragraphs": [
+            "These panels are used to distribute electrical energy in factories, workshops, and workplaces. In building-type transformer-centered consumers, the transformer’s low-voltage output reaches the main distribution panel directly, from where it distributes energy to sub-panels."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Transformer Panel",
+        "paragraphs": [
+          "We produce durable solutions that regulate energy flow and ensure safe distribution."
+        ],
+        "items": [
+          {
+            "title": "Safe Distribution",
+            "text": "Controlled transfer of electrical energy."
+          },
+          {
+            "title": "Durable Construction",
+            "text": "Durable materials for long-lasting use."
+          },
+          {
+            "title": "High Efficiency",
+            "text": "Design that minimizes energy losses."
+          },
+          {
+            "title": "Compliance with Standards",
+            "text": "Production in accordance with international safety criteria."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is a transformer panel?",
+            "answer": [
+              "Transformer panel is a panel system that distributes the energy coming from the transformer safely and regularly."
+            ]
+          },
+          {
+            "question": "What are the advantages of transformer panels?",
+            "answer": [
+              "Safe energy distribution, system protection, long life and low maintenance."
+            ]
+          },
+          {
+            "question": "What sets Ergu Energy’s transformer panels apart?",
+            "answer": [
+              "Project-specific solutions, high quality standards, safety-oriented design and long-lasting performance."
+            ]
+          },
+          {
+            "question": "In which areas is it used?",
+            "answer": [
+              "In city networks, industrial facilities, factories and energy distribution centers."
+            ]
+          }
+        ]
+      }
+    },
+    "factoryPanel": {
+      "intro": [
+        {
+          "paragraphs": [
+            "In places where electricity is used, such as factories, workshops and workplaces, the panels where the main distribution of electrical energy is made are called Main Distribution Panels."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Control Center of Your Industrial Power: Ergu Energy Factory Panels",
+        "paragraphs": [
+          "At Ergu Energy, we ensure you manage the electrical infrastructure, the heart of your industrial facility, with the highest efficiency and security. Our factory panels are specifically designed to ensure uninterrupted, safe, and fully controlled production processes and are built to withstand the harshest industrial conditions. We meet your facility’s energy needs with smart solutions."
+        ],
+        "items": [
+          {
+            "title": "Maximum Work Safety",
+            "text": "Design and equipment in accordance with international standards that protect your personnel and equipment against electrical risks."
+          },
+          {
+            "title": "High Efficiency & Performance",
+            "text": "Intelligent automation that minimizes energy losses, keeps reactive power under control and ensures that your production machines operate at optimum performance."
+          },
+          {
+            "title": "Uninterrupted Production",
+            "text": "A reliable infrastructure that allows immediate intervention in case of potential malfunctions and prevents your production flow from stopping thanks to its modular and expandable structure."
+          },
+          {
+            "title": "Customized Solutions",
+            "text": "Flexible and long-lasting panel systems designed to suit the needs of your facility, your machinery and your growth targets."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "Why is the Factory Panel So Important?",
+            "answer": [
+              "A factory switchboard ensures the safe, controlled, and accurate distribution of electricity to all machines and systems in your facility. It plays a critical role in both occupational safety and production efficiency. A high-quality switchboard reduces your energy costs and minimizes the risk of malfunctions."
+            ]
+          },
+          {
+            "question": "What Sets Ergu Energy's Panel Solutions Apart?",
+            "answer": [
+              "Ergu Energy isn't just a panel manufacturer; it's your energy management partner. We design our panels to meet not only your facility's immediate needs but also your future expansion potential. We differentiate ourselves with high-quality switchgear, intelligent automation systems, and meticulous engineering craftsmanship."
+            ]
+          },
+          {
+            "question": "Do you also install a compensation panel?",
+            "answer": [
+              "Yes. We offer turnkey design, installation, and maintenance services for compensation panels that prevent you from paying reactive costs on your electricity bill and increase your energy efficiency."
+            ]
+          },
+          {
+            "question": "Can You Modernize Our Existing Panel?",
+            "answer": [
+              "Absolutely. We conduct an on-site inspection of your existing electrical panel to determine your modernization and automation needs. We offer solutions that will make your facility's infrastructure more efficient and secure, up to date with today's technology."
+            ]
+          },
+          {
+            "question": "How Does the Installation and Technical Support Process Work?",
+            "answer": [
+              "Our expert team of engineers meticulously manages the entire process, from project design to panel manufacturing, installation, and commissioning. After installation, we provide 24/7 technical support and periodic maintenance services to ensure your facility's energy efficiency."
+            ]
+          }
+        ]
+      }
+    },
+    "constructionPanel": {
+      "intro": [
+        {
+          "paragraphs": [
+            "A construction site panel is a temporary electrical distributor used to distribute power to a newly constructed site. It contains equipment such as meters, switches, fuses, single- and three-phase sockets, and signal lights."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Reliable Energy on the Construction Site: Ergu Energy Construction Site Panels",
+        "paragraphs": [
+          "We provide energy, the most essential requirement for your construction projects, safely and uninterruptedly, even under challenging site conditions. Ergu Energy’s construction site panels, with their durable and portable design that meets the highest occupational safety standards, enable you to effectively manage energy at every stage of your project. Focus your efforts on the speed and quality of your project; leave the energy to us."
+        ],
+        "items": [
+          {
+            "title": "High Level Occupational Safety",
+            "text": "Designs that prioritize the safety of life and property, equipped with residual current relays, emergency stop buttons and grounding systems."
+          },
+          {
+            "title": "Fully Compliant with Harsh Conditions",
+            "text": "Robust and durable body that provides high protection against water, dust, impact and adverse weather conditions (IP standards)."
+          },
+          {
+            "title": "Flexible and Portable Structure",
+            "text": "Modular and ergonomic design that can be easily relocated within the project site and offers multiple socket outlets to suit different equipment needs."
+          },
+          {
+            "title": "Regulatory Compliance",
+            "text": "All our construction site panels are manufactured and certified in full compliance with relevant electrical regulations and OHS (Occupational Health and Safety) standards."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "Is It Mandatory to Use a Construction Site Panel?",
+            "answer": [
+              "Yes, the use of construction site panels that comply with standards for the safe distribution of electricity on construction sites is both a legal obligation and vital for occupational health and safety."
+            ]
+          },
+          {
+            "question": "Do Your Panels Have Different Power Options?",
+            "answer": [
+              "Absolutely. We design and manufacture construction site panels with single-phase and three-phase outputs in various kVA ratings, depending on the size of your project and the power needs of the machinery and equipment (crane, concrete pump, lighting, etc.)."
+            ]
+          },
+          {
+            "question": "What is the Advantage of Ergu Energy's Construction Site Panels?",
+            "answer": [
+              "Our panels not only distribute energy, they also provide your greatest security in the field. Manufactured with high-quality, durable materials, they minimize the risk of failure, preventing disruption to your workflow even under the most challenging conditions. Safety, durability, and flexibility are our top priorities."
+            ]
+          },
+          {
+            "question": "Do You Offer Rental Services?",
+            "answer": [
+              "At Ergu Energy, we offer both sales and project-based leasing services. Contact our expert team to identify the most cost-effective and efficient solutions for your short- or medium-term projects."
+            ]
+          },
+          {
+            "question": "Do you provide installation and field support?",
+            "answer": [
+              "Yes. Our expert team will safely install the construction site panel on site and conduct the necessary tests. We are available 24/7 for any technical support and maintenance you may need throughout the project."
+            ]
+          }
+        ]
+      }
+    },
+    "evCharging": {
+      "intro": [
+        {
+          "heading": "What are Vehicle Charging Stations?",
+          "paragraphs": [
+            "Today, environmental awareness and sustainability have become increasingly important. This is leading to increased interest in electric vehicles. People are turning to electric vehicles for reasons such as reducing air pollution, efficient use of energy resources, and reducing oil dependency. However, one of the biggest problems with electric vehicles is the lack of adequate charging infrastructure. This is where electric vehicle charging stations come into play. Electric vehicle charging stations are used to charge the batteries of electric vehicles. These charging stations are typically located in public areas, parking lots, shopping malls, or city centers."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Energize the Future of Transportation: Ergu Energy E-Mobility Solutions",
+        "paragraphs": [
+          "At Ergu Energy, we’re opening the door to a sustainable future and environmentally friendly transportation. We offer smart, fast, and reliable electric vehicle charging stations tailored to your individual and corporate needs, helping you take part in the e-mobility revolution. Enjoy the convenience of safely and quickly charging your vehicle at home, at work, or in public spaces."
+        ],
+        "items": [
+          {
+            "title": "Smart Management and Remote Monitoring",
+            "text": "Get full control with smart solutions such as real-time monitoring of charging status, payment management and station control via mobile app."
+          },
+          {
+            "title": "Fast and Reliable Charging (AC/DC)",
+            "text": "Fully compatible with all brands and models of electric vehicles, with AC (Normal/Fast) and DC (Very Fast) charging options for different needs, providing efficient charging."
+          },
+          {
+            "title": "Turnkey Project Management",
+            "text": "With our expert team, we manage the entire process for you, including exploration, project planning, infrastructure preparation, installation and commissioning, all from a single source."
+          },
+          {
+            "title": "Value-Creating Investment",
+            "text": "Create a new revenue model by installing charging stations in your business, and strengthen your brand value and environmental image by increasing customer loyalty."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is the Difference Between AC and DC Charging Stations?",
+            "answer": [
+              "AC stations are generally more economical and ideal for locations where vehicles are parked for extended periods, such as homes, parking garages, and workplaces. DC stations, on the other hand, are known as \"fast chargers\" and provide high charging rates in a very short time, especially in locations like highways and shopping malls."
+            ]
+          },
+          {
+            "question": "Can I Install a Charging Station at My Home or Workplace?",
+            "answer": [
+              "Absolutely. We offer individual solutions for shared parking spaces for both detached houses and apartment buildings. For businesses, we install dedicated, commercially accessible, networked charging stations in customer or staff parking lots."
+            ]
+          },
+          {
+            "question": "How Does the Installation Process Work?",
+            "answer": [
+              "First, our engineers conduct a free survey, examine the electrical infrastructure of the installation site, and analyze your needs. Following your approval, the most suitable station model is selected, the infrastructure work is completed, and the station is safely installed and ready for use."
+            ]
+          },
+          {
+            "question": "How is the maintenance and technical support of the station provided?",
+            "answer": [
+              "Ergu Energy offers periodic maintenance agreements and 24/7 remote monitoring services for all its charging stations. In the event of a malfunction, our expert technical service team responds quickly to ensure your station remains operational."
+            ]
+          },
+          {
+            "question": "Are There Government Incentives for Station Installation?",
+            "answer": [
+              "Yes, there are various government incentives and grants available to support e-mobility. At Ergu Energy, we help you take advantage of these opportunities by providing consulting services on application processes and current incentive programs."
+            ]
+          }
+        ]
+      }
+    },
+    "lightingPoles": {
+      "intro": [
+        {
+          "paragraphs": [
+            "Lighting poles are used to illuminate dark environments. Lighting in cities is particularly important for both practicality and visual appeal. Lighting poles not only illuminate the night sky but also transform streets and avenues into vibrant cities."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "What is a Lighting Pole?",
+        "paragraphs": [
+          "Ergu Energy manufactures durable, aesthetically pleasing, and long-lasting lighting poles for cities, industrial zones, and special projects. With their modern design and reliable construction, they provide both energy efficiency and add value to living spaces."
+        ],
+        "items": [
+          {
+            "title": "Durable Material",
+            "text": "Long-lasting use against harsh weather conditions."
+          },
+          {
+            "title": "Aesthetic Design",
+            "text": "Modern looks that fit into the urban fabric."
+          },
+          {
+            "title": "Energy Efficiency",
+            "text": "LED and renewable energy compatible solutions."
+          },
+          {
+            "title": "Wide Range of Uses",
+            "text": "Ideal for cities, industrial facilities and special projects."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What materials are lighting poles made of?",
+            "answer": [
+              "Durability is ensured by being produced from steel, aluminum or galvanized materials."
+            ]
+          },
+          {
+            "question": "How to ensure energy efficiency?",
+            "answer": [
+              "Low energy consumption is achieved by integrating with LED technology and solar energy systems."
+            ]
+          },
+          {
+            "question": "What advantages does Ergu Energy offer in lighting poles?",
+            "answer": [
+              "Durable material, aesthetic design, easy maintenance and long-lasting use."
+            ]
+          },
+          {
+            "question": "Where can it be used?",
+            "answer": [
+              "In urban roads, industrial facilities, parks, sites and large-scale special projects."
+            ]
+          }
+        ]
+      }
+    },
+    "steelKiosks": {
+      "intro": [
+        {
+          "paragraphs": [
+            "A sheet metal kiosk is a steel enclosure that houses energy distribution equipment such as medium voltage switchgear, a distribution transformer and a low voltage panel. It is assembled at the factory, transported to the site as a single unit and commissioned shortly after the foundation is prepared. The interior is usually divided into medium voltage, transformer and low voltage sections, each accessed through its own door. Ventilation louvers let the heat generated by the equipment escape. Doors, louvers and the interior layout can be arranged to suit the project."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "What is a Sheet Metal Kiosk?",
+        "paragraphs": [
+          "Ergu Energy brings reliability and convenience to your projects with its sheet metal kiosk systems, which offer flexible, lightweight, and durable solutions for energy distribution. Its modular structure allows for adaptability to different needs and rapid installation."
+        ],
+        "items": [
+          {
+            "title": "Lightweight Construction",
+            "text": "Easier to transport and install than concrete kiosks."
+          },
+          {
+            "title": "Durability",
+            "text": "Long-lasting use thanks to steel material."
+          },
+          {
+            "title": "Modular Solutions",
+            "text": "Quick adaptation to different project needs."
+          },
+          {
+            "title": "Economic Advantage",
+            "text": "Lower cost of installation and operation."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is a sheet metal kiosk?",
+            "answer": [
+              "Sheet metal kiosks are energy cabins made of steel material that house electrical distribution equipment."
+            ]
+          },
+          {
+            "question": "What is the difference between a sheet metal kiosk and a concrete kiosk?",
+            "answer": [
+              "The metal kiosk is a lighter, more portable and economical solution, while the concrete kiosk is more durable and permanent."
+            ]
+          },
+          {
+            "question": "What features stand out in Ergu Energy sheet metal kiosks?",
+            "answer": [
+              "High quality steel material, long-lasting use, easy installation and modular design."
+            ]
+          },
+          {
+            "question": "In which areas is it used?",
+            "answer": [
+              "It is preferred in temporary projects, construction sites, industrial facilities and energy infrastructures that require rapid installation."
+            ]
+          }
+        ]
+      }
+    },
+    "concreteKiosks": {
+      "intro": [
+        {
+          "paragraphs": [
+            "MV/LV Concrete Distribution and Transformer Substations are designed as concrete enclosed, monoblock, compact type for use in system voltages up to 36 kV, in accordance with TS EN 62271-202 (IEC 62271-202) standards and TEDAŞ MYD relevant specifications. All type tests required by the standard have been completed in accredited laboratories at home and abroad. Concrete Distribution and Transformer Centers consist of three sections; HV switching units section, MV distribution transformer section, LV distribution panel section. Each section has its own independent access doors. Different door and ventilation louver configurations can be made according to need."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "What is a Concrete Kiosk?",
+        "paragraphs": [
+          "Ergu Energy offers concrete kiosk solutions that provide safety, durability and aesthetics in energy distribution. With its long-lasting structure, it provides reliable energy management in networks and can be adapted to different projects."
+        ],
+        "items": [
+          {
+            "title": "Durable Structure",
+            "text": "Long-lasting use against all types of climatic conditions."
+          },
+          {
+            "title": "Safety Priority",
+            "text": "Protects electrical equipment from external factors."
+          },
+          {
+            "title": "Modular Design",
+            "text": "Easily adaptable to different projects and needs."
+          },
+          {
+            "title": "Aesthetic Solutions",
+            "text": "Appearance compatible with urban and industrial infrastructure."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is a concrete kiosk?",
+            "answer": [
+              "Concrete kiosks are energy solutions used as durable structures where transformers and electrical distribution equipment are safely stored."
+            ]
+          },
+          {
+            "question": "Why is concrete kiosk preferred?",
+            "answer": [
+              "It increases security, provides protection against external factors and is long-lasting."
+            ]
+          },
+          {
+            "question": "What does Ergu Energy offer in concrete kiosks?",
+            "answer": [
+              "Durable and aesthetic solutions produced to high quality standards and designed specifically for projects."
+            ]
+          },
+          {
+            "question": "In which areas is it used?",
+            "answer": [
+              "It is widely used in city networks, industrial zones, energy distribution centers and renewable energy projects."
+            ]
+          }
+        ]
+      }
+    },
+    "prefabBuildings": {
+      "intro": [
+        {
+          "paragraphs": [
+            "A prefabricated kiosk is a structure for housing energy distribution equipment whose parts are manufactured at the factory in advance and assembled on site in a short time. It can serve different purposes, such as a transformer substation, a distribution substation, or a control or metering building. Compared with buildings constructed on site, it requires less site work, shortens installation time and can be dismantled and moved elsewhere when needed. Its dimensions, compartments, doors and ventilation layout are determined by the needs of the project."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Prefabricated Kiosk",
+        "paragraphs": [
+          "Ergu Energy offers prefabricated kiosk solutions that offer rapid installation, flexible design, and durability in energy infrastructure. Its portable structure ensures reliable energy management across a variety of projects."
+        ],
+        "items": [
+          {
+            "title": "Fast Installation",
+            "text": "Ready-made structures that can be commissioned in a short time."
+          },
+          {
+            "title": "Flexible Design",
+            "text": "Size and equipment options adaptable to the project."
+          },
+          {
+            "title": "Portability",
+            "text": "Can be easily transferred to different areas if needed."
+          },
+          {
+            "title": "Economical Solution",
+            "text": "Provides time and cost advantages."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is a prefabricated kiosk?",
+            "answer": [
+              "A prefabricated kiosk is a pre-manufactured and quickly installed energy structure that houses electrical distribution equipment."
+            ]
+          },
+          {
+            "question": "What are the advantages of prefabricated kiosks?",
+            "answer": [
+              "Fast installation, portability, flexible design options and low cost."
+            ]
+          },
+          {
+            "question": "What does Ergu Energy offer in prefabricated kiosks?",
+            "answer": [
+              "Solutions that are manufactured to high quality standards, are durable, modular and customizable according to needs."
+            ]
+          },
+          {
+            "question": "In which areas is it preferred?",
+            "answer": [
+              "Construction sites, temporary energy needs, industrial facilities and all projects requiring urgent energy infrastructure."
+            ]
+          }
+        ]
+      }
+    },
+    "busbar": {
+      "intro": [
+        {
+          "heading": "What is Busbar?",
+          "paragraphs": [
+            "New concepts are entering our lives. With the unstoppable pace of technology and development, our lives are becoming easier and more diverse with different systems. Today, we’re writing about one of those systems. You may be familiar with its name, or you’re hearing it for the first time. Today, we’re focusing on the busbar system. First, let’s briefly define what a busbar is, and what a busbar system is. Busbar is a prefabricated, modular system designed to distribute and transport electrical energy. In busbar systems, the carrier is coated with tin, and it’s created by insulating aluminum or copper conductors and placing them inside a metal casing. In fact, busbar systems were previously used in different ways. In traditional systems, carrying high currents required connecting many very thick cables in parallel. This is how the system worked. In these cable-based systems, transporting and placing cables was quite difficult. Because connecting panels or switches was difficult, the modular system was developed. This led to the emergence of busbar energy distribution systems."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Energy Distribution of the Future: Modern, Flexible and Efficient Solutions",
+        "paragraphs": [
+          "Ergu Energy offers busbar systems, a modern alternative to traditional cabling for transporting and distributing energy in large facilities and industrial areas. Busbars deliver energy in the most efficient way with their high current capacity, modular structure, and superior security. Make your facility’s energy infrastructure more flexible, safer, and more economical."
+        ],
+        "items": [
+          {
+            "title": "Modular Flexibility and Fast Installation",
+            "text": "Thanks to its prefabricated and modular structure, installation is significantly faster than traditional wiring. Tap-off boxes allow you to easily add new machines or line feeds, even while the system is powered."
+          },
+          {
+            "title": "Superior Safety and Low Fire Risk",
+            "text": "Factory-tested, insulated conductors within a metal housing minimize installation errors and risks from external factors. Eliminates the risk of fire caused by cable bundles."
+          },
+          {
+            "title": "High Energy Efficiency",
+            "text": "Thanks to its compact structure and optimized conductor design, it has lower voltage drop compared to traditional cables. This means less energy loss and greater efficiency."
+          },
+          {
+            "title": "Space and Cost Savings",
+            "text": "Takes up much less space than bulky cable trays, saving valuable space in your facility. Its quick installation significantly reduces labor costs."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "Why Should I Choose Busbar Instead of Traditional Wiring?",
+            "answer": [
+              "Busbar systems offer superior flexibility, security, energy efficiency, and total cost of ownership compared to traditional wiring. They are an ideal solution for dynamic facilities, particularly those experiencing frequent production line relocations or new machinery additions."
+            ]
+          },
+          {
+            "question": "For which facilities are busbar systems suitable?",
+            "answer": [
+              "It is a perfect solution for all facilities with high and intensive energy needs such as factories, workshops, data centers, high-rise buildings, shopping malls, fairgrounds and the automotive industry."
+            ]
+          },
+          {
+            "question": "What is a “Tap-off Box” and What Does It Do?",
+            "answer": [
+              "A splice box (tap-off box) is a modular device that allows you to safely and securely supply power to any desired point along the busbar line. These boxes allow you to power up a new machine in minutes without interrupting the facility's power supply."
+            ]
+          },
+          {
+            "question": "Is It Difficult and Time-Consuming to Install?",
+            "answer": [
+              "Quite the contrary. The modular, plug-and-play nature of the busbar system eliminates the need to pull, strip, and terminate meters of cable. This can reduce project installation times by up to 50%."
+            ]
+          },
+          {
+            "question": "What kind of service does Ergu Energy offer in this process?",
+            "answer": [
+              "At Ergu Energy, we offer turnkey services, including designing the most suitable busbar system for your facility's needs, supplying world-class products, and professional installation and commissioning by our expert teams. You can confidently entrust your energy distribution infrastructure to us."
+            ]
+          }
+        ]
+      }
+    },
+    "gasInsulatedSwitchgear": {
+      "intro": [
+        {
+          "paragraphs": [
+            "It is located in a sealed gas tank from the main busbar connection point to the cable connection point, and SF6 (Sulfur Hexafluoride) is used as the gas. SF6 gas is a colorless, odorless, and non-flammable greenhouse gas with high dielectric strength. SF6 gas, which has high electrical and chemical stability, is used in many areas today due to its heat conduction and arc extinguishing performance."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "What is a Gas Insulated Switchgear?",
+        "paragraphs": [
+          "Ergu Energy offers gas-insulated switchgear solutions that provide high security and compact design in modern energy infrastructures. They increase reliability in energy distribution by providing maximum efficiency and long-lasting performance in confined spaces."
+        ],
+        "items": [
+          {
+            "title": "High Safety",
+            "text": "Insulation technology that minimizes the risk of arcing."
+          },
+          {
+            "title": "Compact Design",
+            "text": "Maximum use advantage in narrow spaces."
+          },
+          {
+            "title": "Low Maintenance",
+            "text": "Long-term reliable performance."
+          },
+          {
+            "title": "Uninterrupted Energy",
+            "text": "Provides continuous power flow in critical infrastructures."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is a gas insulated switchgear?",
+            "answer": [
+              "Gas insulated switchgear is a system that uses gas as an insulating material, ensuring the safe and efficient distribution of electrical energy."
+            ]
+          },
+          {
+            "question": "Why should gas insulated switchgear be preferred?",
+            "answer": [
+              "Because its compact structure saves space, offers high security and reduces maintenance costs."
+            ]
+          },
+          {
+            "question": "What are the advantages offered by Ergu Energy in gas insulated switchgears?",
+            "answer": [
+              "Project-specific solutions, high quality standards, reliability and long-lasting use."
+            ]
+          },
+          {
+            "question": "In which areas is it used?",
+            "answer": [
+              "Industrial facilities, energy distribution centers, city networks and all infrastructures requiring safe energy distribution in narrow areas."
+            ]
+          }
+        ]
+      }
+    },
+    "generators": {
+      "intro": [
+        {
+          "heading": "What is a Generator?",
+          "paragraphs": [
+            "A generator is a device that converts mechanical energy into electrical energy. It typically runs on energy sources such as diesel, gasoline, gas, or wind, and provides electricity to areas requiring it. Generators operate on the principle of electromagnetic induction. This principle converts mechanical energy into electrical energy using a moving magnet and a stationary coil."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Never Let Your Energy Go Down: Ergu Energy Generator Solutions",
+        "paragraphs": [
+          "Continuity in energy, an essential component of modern life and production, is Ergu Energy’s area of expertise. We offer the most reliable generator solutions to ensure your business stays operational, your home comfort remains undisturbed, and your safety is protected during unexpected power outages. With our generator systems designed specifically for your needs, we protect your power supply under all circumstances."
+        ],
+        "items": [
+          {
+            "title": "Uninterrupted Power & Production",
+            "text": "Automatically activates within seconds in the event of a power outage, completely eliminating your loss of production, data and time."
+          },
+          {
+            "title": "Custom Capacity for Your Needs",
+            "text": "After a free survey by our expert team, we will determine the generator with the most suitable power (kVA) for your home, workplace or factory, ensuring you make an efficient investment."
+          },
+          {
+            "title": "Turnkey Installation",
+            "text": "We manage the entire process for you, from generator project design to ground preparation, from assembly to Automatic Transfer Panel (ATS) integration."
+          },
+          {
+            "title": "24/7 Service and Maintenance Support",
+            "text": "With our after-sales periodic maintenance agreements and 24/7 emergency service support, we ensure that your generator is always as functional and ready for duty as it was on its first day."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "How to Determine Correct Generator Power (kVA)?",
+            "answer": [
+              "Determining the correct power rating is the most critical step. Our engineers conduct a survey of your facility or home to analyze the current and total power consumption of all devices that require operation. Based on this analysis, they recommend the most efficient and economical generator capacity."
+            ]
+          },
+          {
+            "question": "Does the Generator Start Automatically in the Event of a Power Outage?",
+            "answer": [
+              "Yes. The Automatic Transfer Panel (ATS) we install instantly detects a power outage and automatically sends a cranking signal to the generator. When power returns, it safely deactivates the generator and returns to mains power."
+            ]
+          },
+          {
+            "question": "Why is Generator Maintenance Important?",
+            "answer": [
+              "A generator is a machine that stands ready for emergencies. To ensure smooth operation when needed, critical components such as engine oil, filters, battery status, and fuel system must be checked periodically. Regular maintenance extends the life of your generator and prevents it from failing you at the most critical moment."
+            ]
+          },
+          {
+            "question": "What Sets Ergu Energy's Generator Solutions Apart?",
+            "answer": [
+              "We don't just sell you a product; we offer uninterrupted power assurance. We provide a complete solution partnership, identifying the right product, supplying high-quality, globally recognized generators, professional installation, and uninterrupted after-sales service support."
+            ]
+          },
+          {
+            "question": "Are There Rental or Used Options?",
+            "answer": [
+              "Yes. We offer generator rental services for your project-based or seasonal needs. You can also contact our team to discuss our guaranteed used generator options, maintained with the Ergu Energy guarantee."
+            ]
+          }
+        ]
+      }
+    },
+    "cables": {
+      "intro": [
+        {
+          "heading": "What is a Cable?",
+          "paragraphs": [
+            "A cable is a metallic conductor wire coated with an insulating material used to transmit electric current. One or more wires are coated with an insulating material. Conductors can be single copper or aluminum wires or braided wires made of thinner wires. Aluminum cables require a diameter 1/2 larger than copper cables to carry the same amount of current. Therefore, copper cables are used where space is limited. Aluminum is primarily preferred for overhead lines that are not very heavy. If greater strength is required, cables are reinforced with steel braid. These are primarily used for long lines running high in the air, such as nationwide high-voltage power lines. The strength required of a cable depends on its ability to support both its own weight and the additional weight of ice or snow that will freeze onto it. Furthermore, wind-induced tension must be factored into this force."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Cables and Accessories",
+        "paragraphs": [
+          "Ergu Energy offers high-quality cable and accessory solutions that ensure reliability and efficiency in power transmission. Manufactured with durable materials and cutting-edge technologies, our products ensure long-lasting use and a safe energy flow."
+        ],
+        "items": [
+          {
+            "title": "High Quality Standards",
+            "text": "Durable cables for safe energy transmission."
+          },
+          {
+            "title": "Wide Product Range",
+            "text": "Accessory solutions suitable for different needs."
+          },
+          {
+            "title": "Long-Lasting Use",
+            "text": "Durable materials for harsh conditions."
+          },
+          {
+            "title": "Easy Integration",
+            "text": "Designs compatible with all energy infrastructures."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "Why is quality important in power cables?",
+            "answer": [
+              "Because low-quality cables cause energy loss, malfunctions and security risks."
+            ]
+          },
+          {
+            "question": "What accessories are used?",
+            "answer": [
+              "Connection elements, fittings, ends, insulation materials and mounting apparatus."
+            ]
+          },
+          {
+            "question": "What sets Ergu Energy's cable and accessory solutions apart?",
+            "answer": [
+              "High quality, compliance with international standards, long life and safe use guaranteed."
+            ]
+          },
+          {
+            "question": "In which areas are cables and accessories used?",
+            "answer": [
+              "In city networks, industrial facilities, power plants and renewable energy projects."
+            ]
+          }
+        ]
+      }
+    },
+    "relayScada": {
+      "intro": [
+        {
+          "heading": "What is SCADA?",
+          "paragraphs": [
+            "The term SCADA is derived from the first letters of the English words “Supervisory Control and Data Acquisition.” Its Turkish equivalent is Central Control and Data Acquisition System. SCADA systems are a general term for systems that control and monitor units across a wide area via a central computer and store historical data about these units."
+          ]
+        },
+        {
+          "heading": "What is a Relay?",
+          "paragraphs": [
+            "A relay is an electromagnetic circuit element that operates when current passes through it. Relays are used to switch a high-power receiver with a small current. Relays can have multiple switch contacts on a single element, allowing them to turn multiple loads on and off simultaneously. This feature gives relays advantages over thyristors and triacs."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Full Control and Smart Protection of Your Energy Infrastructure",
+        "paragraphs": [
+          "Ergu Energy offers integrated solutions for relay and SCADA systems, the brain and nervous system of your industrial facility and energy infrastructure. We enable you to monitor your energy systems in real time, analyze data to increase efficiency, and provide the highest level of protection against potential failures. Manage your entire site from a single center."
+        ],
+        "items": [
+          {
+            "title": "Advanced Protection and Safety",
+            "text": "Intelligent protection relays that protect your facility and valuable equipment against hazardous situations such as overcurrent, voltage sags/swells, frequency deviations and short circuits."
+          },
+          {
+            "title": "Central Monitoring and Control (SCADA)",
+            "text": "The ability to monitor, manage and intervene instantly in your entire energy infrastructure (transformers, breakers, generators, etc.) 24/7 from a single screen."
+          },
+          {
+            "title": "Efficiency and Optimization",
+            "text": "Collects and analyzes energy consumption data, allowing you to identify losses, plan maintenance processes and maximize operational efficiency."
+          },
+          {
+            "title": "Turnkey Engineering Solutions",
+            "text": "We offer not only material supply but also a fully integrated solution with the selection of the most suitable relays for your system, configuration of SCADA software, field installation and commissioning services."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What Exactly Does a SCADA System Do?",
+            "answer": [
+              "SCADA (Supervisory Control and Data Acquisition) is a software and hardware integration that allows you to monitor, control, and collect data from a single center across your facilities or energy systems spread across a wide area. It also allows you to view production data in real time, detect faults, and intervene remotely."
+            ]
+          },
+          {
+            "question": "What is the Function of a Protection Relay?",
+            "answer": [
+              "A protection relay is an intelligent device that continuously measures electrical system parameters such as current, voltage, and frequency. When it detects an abnormality (e.g., a fault) in these values, it sends a trip command to the circuit breakers within a thousandth of a second, shutting off power to the system and preventing major damage."
+            ]
+          },
+          {
+            "question": "Can You Integrate SCADA into Our Existing System?",
+            "answer": [
+              "Absolutely. Our expert engineers analyze your existing infrastructure, establish the communication infrastructure for your field devices (relays, analyzers, PLCs), and combine the entire system on a single SCADA screen, providing you with modern monitoring and control."
+            ]
+          },
+          {
+            "question": "What is Ergu Energy's Difference in This Field?",
+            "answer": [
+              "Our holistic approach is what sets us apart. We're not just a materials vendor, but a systems integrator. We have the engineering expertise to ensure seamless and compatible operation across all layers, from the protection relay at the field's edge to the SCADA software at the top."
+            ]
+          },
+          {
+            "question": "Which Brand Products Do You Use?",
+            "answer": [
+              "In order to provide the best solution for your project requirements and budget, we use relay, RTU and SCADA software products from industry-leading brands that have proven their quality and reliability worldwide."
+            ]
+          }
+        ]
+      }
+    },
+    "transformers": {
+      "intro": [
+        {
+          "heading": "What is a Transformer?",
+          "paragraphs": [
+            "Transformers mounted on poles that reduce the medium voltage coming from transmission lines to a low voltage usable by consumers are called pole-type transformers. These transformer substations are typically used to supply small residential areas and subscribers far from the main distribution transformer."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "The Heart of Your Energy Network: Reliable and Efficient Transformer Solutions",
+        "paragraphs": [
+          "Ergu Energy offers comprehensive solutions for transformers, the most critical component that ensures the safe delivery of electrical energy from transmission and distribution networks to end users. We design pole-type and kiosk-type transformer substations tailored to your grid needs, efficiently and safely transforming energy to the voltage level you need."
+        ],
+        "items": [
+          {
+            "title": "High Efficiency and Performance",
+            "text": "Minimizes your operating costs with long-lasting and high-performance transformers that have low energy losses and are manufactured to international standards."
+          },
+          {
+            "title": "Flexible and Need-Oriented Solutions",
+            "text": "We offer solutions to suit every need with Pole Type transformer centers, which are ideal for rural areas with overhead line distribution, and Kiosk Type transformer centers, where security is a priority in residential areas and industrial sites."
+          },
+          {
+            "title": "Maximum Safety",
+            "text": "Our Kiosk Type solutions, in particular, maximize the safety of life and property by providing a closed and grounded structure that protects all switchgear from external factors."
+          },
+          {
+            "title": "Turnkey Project and Facility",
+            "text": "We manage not only transformer supply but also the entire process for you, including exploration, project design, installation of LV-MV cells, obtaining the necessary permits and commissioning of the facility."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is the Main Difference Between Pole Type and Kiosk Type Transformer?",
+            "answer": [
+              "A pole-type transformer, as its name suggests, is mounted on a distribution line pole and is typically used for lower-power (≤400 kVA) outdoor needs. A kiosk-type transformer, on the other hand, is a complete substation housing the transformer and all associated medium voltage (MV)/low voltage (LV) equipment within a concrete or sheet metal kiosk. It offers greater security and is generally preferred for higher power needs."
+            ]
+          },
+          {
+            "question": "How Do I Determine Which Type of Transformer I Need?",
+            "answer": [
+              "This decision depends on many factors, including the physical conditions of the installation site, legal regulations, aesthetic expectations, safety priorities, and the total power required (kVA). Ergu Energy's expert engineering team will conduct a free survey and then develop the most efficient, safe, and economical solution for you."
+            ]
+          },
+          {
+            "question": "Why is Transformer Maintenance Important?",
+            "answer": [
+              "Transformers are the most valuable component of your power system. Periodic checking of values such as oil level, temperature, and insulation resistance prevents major malfunctions and production losses. Regular maintenance extends the life of the transformer and increases system reliability."
+            ]
+          },
+          {
+            "question": "Do You Obtain Necessary Permits for Transformer Facility Installation?",
+            "answer": [
+              "Yes. In our turnkey projects, we handle all application, project approval, and acceptance processes required by the local electricity distribution company on your behalf, ensuring your facility is commissioned smoothly and in compliance with the law."
+            ]
+          },
+          {
+            "question": "Do You Only Install New Facilities?",
+            "answer": [
+              "No. In addition to new facility installations, we also provide services such as maintenance, repair, testing, oil change and power increase (transformer replacement) of your existing transformers with our professional team."
+            ]
+          }
+        ]
+      }
+    },
+    "upsRectifiers": {
+      "intro": [
+        {
+          "heading": "What is a UPS?",
+          "paragraphs": [
+            "UPS (Uninterruptible Power Supply) is a device used to prevent damage to electronic devices such as computers, servers, and network equipment in the event of sudden power outages or low voltages."
+          ]
+        },
+        {
+          "heading": "What is a Rectifier?",
+          "paragraphs": [
+            "Rectifiers are defined as devices that convert AC signals to DC signals. Rectifiers are used in industrial applications, as well as in battery charging. They are used in coating processes, electrolysis processes, DC lighting units, welding machines, DC motor power supply, and the telecom industry."
+          ]
+        }
+      ],
+      "highlights": {
+        "heading": "Your Power is Safe in the Most Critical Moments: Uninterrupted Energy Solutions",
+        "paragraphs": [
+          "At Ergu Energy, we offer the most reliable solutions for your sensitive systems, where even the slightest power fluctuation or interruption can lead to significant losses. With our Uninterruptible Power Supplies (UPS) and Rectifier systems, we fully protect your critical loads against grid disruptions and ensure your business continuity."
+        ],
+        "items": [
+          {
+            "title": "Zero Interruption, Full Protection (UPS)",
+            "text": "Instantly activates in the event of a power outage, preventing sensitive loads such as computers, servers, medical devices and automation systems from shutting down and preventing data loss."
+          },
+          {
+            "title": "Stable and High-Quality DC Energy (Rectifier)",
+            "text": "Provides stable and interference-free DC energy required by telecommunications, power plants and industrial automation systems safely from the AC network."
+          },
+          {
+            "title": "Extending Equipment Life",
+            "text": "Protects your equipment not only against outages but also against hazardous situations such as voltage spikes, drops and harmonics in the network, thus reducing the risk and cost of failure."
+          },
+          {
+            "title": "Modular and Scalable Structure",
+            "text": "We offer flexible and modern solutions that fully meet the current needs of your business and can be easily expanded in parallel with your future growth."
+          }
+        ]
+      },
+      "faq": {
+        "heading": "Frequently Asked Questions (FAQ)",
+        "items": [
+          {
+            "question": "What is the Difference Between a UPS and a Generator?",
+            "answer": [
+              "A generator activates after a few seconds during an outage, providing long-term power. A UPS, on the other hand, ensures that power is never interrupted even during these few seconds and also protects sensitive devices from power surges. These two systems are often used together to complement each other."
+            ]
+          },
+          {
+            "question": "What is the Use of a Rectifier?",
+            "answer": [
+              "A rectifier is a device that converts alternating current (AC) to direct current (DC). It is used primarily to charge battery packs and provide clean and reliable power to DC-powered communication, alarm, and automation systems."
+            ]
+          },
+          {
+            "question": "For Which Industries Is UPS Use Vital?",
+            "answer": [
+              "For hospitals (operating rooms, intensive care units), data centers (servers), banks, industrial automation systems, telecommunication switchboards and all facilities where security is critical, the use of UPS is not a choice, but a necessity."
+            ]
+          },
+          {
+            "question": "How Long Does a UPS Provide Power?",
+            "answer": [
+              "This period varies depending on the capacity of the battery pack connected to the UPS and the total power of the devices it powers. The goal is generally to provide enough time for the generator to kick in or for systems to be safely shut down. Optionally, this period can be extended to several hours."
+            ]
+          },
+          {
+            "question": "What kind of service does Ergu Energy offer in this process?",
+            "answer": [
+              "Our expert team conducts a free on-site survey to determine your critical loads and power needs. We provide a turnkey solution, including the supply of the most suitable UPS or rectifier system, professional installation, and periodic maintenance services."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -111,7 +111,8 @@ export function CertificateTrack({ certificates, pinRef }: CertificateTrackProps
 
   // Kartlar, hero ile alttaki ilerleme satırı arasındaki alanın yüksekliğini alır, belge görseli de buna uyar. En
   // uzun metin sığmalıdır; bunun için bilgi sütunlarının doğal yükseklikleri ölçülür:
-  // - Yan yana düzende sığmazsa bilgi sütunu adım adım genişler, metin daha az satıra iner. Yine sığmazsa kart (ve
+  // - Yan yana düzende bilgi sütunu dar başlar (`--certificate-info-width`), metin satırlara yayılıp başlıkla açıklama
+  //   arasındaki boşluğu kullanır. Sığmazsa adım adım genişler, metin daha az satıra iner. Yine sığmazsa kart (ve
   //   bölüm) uzar. En geniş belge ekrana sığmayacaksa kart alanı tam doldurmaz.
   // - Dik düzende (bilgiler görselin altında) görsel, metinden kalan yüksekliği alır.
   // Ekran boyutu, font ve dil değişince yeniden ölçülür. Kart genişliği değişeceği için ScrollTrigger yenilenir.

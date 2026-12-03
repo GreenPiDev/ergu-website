@@ -15,10 +15,12 @@ import {
   GALLERY_PATH,
   HOME_PATH,
   NAV_PAGES,
+  PRODUCTS_PATH,
   PROJECTS_PATH,
   REFERENCES_PATH,
   SAMPLE_PAGES,
 } from './content/navigation';
+import { isProductId } from './content/products';
 import { localizePath } from './i18n/locale';
 import { HomePage } from './pages/HomePage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
@@ -101,6 +103,16 @@ async function loadReferencesPage() {
   return { Component: ReferencesPage };
 }
 
+async function loadProductsPage() {
+  const { ProductsPage } = await import('./pages/ProductsPage');
+  return { Component: ProductsPage };
+}
+
+async function loadProductPage() {
+  const { ProductPage } = await import('./pages/ProductPage');
+  return { Component: ProductPage };
+}
+
 async function loadCertificatesPage() {
   const { CertificatesPage } = await import('./pages/CertificatesPage');
   return { Component: CertificatesPage };
@@ -108,7 +120,7 @@ async function loadCertificatesPage() {
 
 // Ana sayfa 3D şehir hero'sudur. Örnek sayfalar başlıklı hero ve test bölümlerini, asıl menüde içeriği henüz
 // yazılmamış sayfalar yer tutucu gösterir. Taslak dönemi: kök adres ana sayfaya (`/home`) yönlenir.
-const pageRoutes: RouteObject[] = NAV_PAGES.map(({ path, labelKey }) => {
+const pageRoutes: RouteObject[] = NAV_PAGES.map(({ id, path, labelKey }) => {
   const routePath = path.slice(1);
   if (path === HOME_PATH) return { path: routePath, element: <HomePage /> };
   if (path === CONTACT_PATH) return { path: routePath, lazy: loadContactPage };
@@ -117,6 +129,8 @@ const pageRoutes: RouteObject[] = NAV_PAGES.map(({ path, labelKey }) => {
   if (path === CATALOG_PATH) return { path: routePath, lazy: loadCatalogPage };
   if (path === PROJECTS_PATH) return { path: routePath, lazy: loadProjectsPage };
   if (path === REFERENCES_PATH) return { path: routePath, lazy: loadReferencesPage };
+  if (path === PRODUCTS_PATH) return { path: routePath, lazy: loadProductsPage };
+  if (isProductId(id)) return { path: routePath, lazy: loadProductPage };
   const sample = SAMPLE_PAGES.find((page) => page.path === path);
   if (sample?.key === 'knowledgeCenter') return { path: routePath, lazy: loadKnowledgePage };
   if (sample) return { path: routePath, element: <SectionPage navKey={sample.key} /> };

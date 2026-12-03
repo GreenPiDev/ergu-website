@@ -5,6 +5,8 @@
   "nav": {
     "label": "Main menu",
     "allButtons": "All Buttons",
+    "overview": "View All",
+    "submenu": "{{label}} submenu",
     "main": {
       "home": "Home",
       "corporate": "Corporate",

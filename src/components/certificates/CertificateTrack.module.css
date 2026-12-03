@@ -11,7 +11,7 @@
   padding-block: var(--space-md) max(var(--space-md), env(safe-area-inset-bottom));
   overflow: hidden;
   color: var(--surface-fg);
-  background: var(--surface-bg);
+  background: var(--surface-texture, none), var(--surface-bg);
 }
 
 .track {
@@ -91,12 +91,14 @@
 /*
  * Başlıklar her kartta numaranın hemen altında başlar, açıklamalar düğmenin hemen üstünde biter: kartlar arasında
  * başlıkların ilk satırı da açıklamaların son satırı da aynı hizadadır. Kalan boşluk ikisinin arasında kalır.
+ * Bilgi sütunu en uzun metnin sığdığı en dar genişliğe iner (CertificateTrack ölçer); aradaki boşluk o kartta bile
+ * en az bu kadar kalır.
  */
 .copy {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-md);
 }
 
 .title {
@@ -251,6 +253,9 @@
     display: none;
   }
 
+  .copy {
+    gap: 0.5rem;
+  }
 }
 
 /*
@@ -305,6 +310,10 @@
   display: block;
   font-size: var(--text-certificate-number);
   line-height: 1;
+}
+
+.section[data-mode='list'] .copy {
+  gap: 0.5rem;
 }
 
 .section[data-mode='list'] .description {

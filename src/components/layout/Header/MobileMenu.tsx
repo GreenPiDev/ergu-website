@@ -47,6 +47,7 @@ function NavList({ nodes, level, onNavigate }: NavListProps) {
               className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
               to={localizePath(node.path, locale)}
               onClick={onNavigate}
+              end
             >
               {renderLabel(t(node.labelKey))}
             </NavLink>
@@ -80,6 +81,10 @@ function NavGroup({ node, level, isOpen, onToggle, onNavigate, label }: NavGroup
   const route = stripLocale(useLocation().pathname);
   const listId = useId();
   const isActive = groupContainsPath(node, route);
+  // Kendi sayfası olan grupta (Ürünlerimiz) o sayfa listenin ilk satırıdır.
+  const nodes: NavNode[] = node.path
+    ? [{ kind: 'link', id: `${node.id}-overview`, labelKey: 'nav.overview', path: node.path }, ...node.children]
+    : node.children;
 
   return (
     <li className={styles.item}>
@@ -94,7 +99,7 @@ function NavGroup({ node, level, isOpen, onToggle, onNavigate, label }: NavGroup
         <span className={styles.toggleIcon} data-open={isOpen} aria-hidden="true" />
       </button>
       <div id={listId} className={styles.subWrap} hidden={!isOpen}>
-        <NavList nodes={node.children} level={level + 1} onNavigate={onNavigate} />
+        <NavList nodes={nodes} level={level + 1} onNavigate={onNavigate} />
       </div>
     </li>
   );

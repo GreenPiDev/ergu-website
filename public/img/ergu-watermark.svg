@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 118">
+  <!-- Ergu dairesel ikonu, ergu-icon.png'den vektöre çizildi. Açık zemin filigranı. -->
+  <defs>
+    <mask id="ring-cut" maskUnits="userSpaceOnUse" x="-10" y="-10" width="129" height="138">
+      <rect x="-10" y="-10" width="129" height="138" fill="#fff" />
+      <!-- Halka, şimşeğin çevresinde eşit aralıkla kesilir. -->
+      <polygon points="74,1 22,71 46,75 36,117 88,47 61,51" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round" />
+    </mask>
+  </defs>
+  <g fill="#0b0c0d" opacity="0.05">
+    <circle cx="54.25" cy="59.75" r="49.3" fill="none" stroke="#0b0c0d" stroke-width="9.5" mask="url(#ring-cut)" />
+    <polygon points="74,1 22,71 46,75 36,117 88,47 61,51" />
+  </g>
+</svg>

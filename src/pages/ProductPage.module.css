@@ -1,0 +1,443 @@
+/*
+ * Ürün sayfası. Bölümler tam genişliktir; masaüstünde iki sütuna (5/7) oturur, telefonda ve dik tablette alt alta
+ * akar. Okunan metinler satır uzunluğu sınırlı kalır.
+ */
+
+.overview,
+.variants,
+.highlights,
+.faq,
+.next {
+  --measure: 62ch;
+
+  padding-inline: var(--gutter);
+  color: var(--surface-fg);
+  background: var(--surface-texture, none), var(--surface-bg);
+}
+
+/* Sayfada tek filigran olur, o da sonraki ürün bandının sağ altındadır; diğer bölümlerde doku kalır, filigran kalkar. */
+.overview,
+.variants,
+.highlights,
+.faq {
+  --pattern-watermark: none;
+}
+
+/*
+ * Beyaz tonda filigran normalde sol üsttedir; tek filigran olduğu için sağ alt köşeye döner.
+ * Seçici, ortak kuralı ([data-surface='light'][data-tone='white']) her durumda geçmek için üç parçalıdır.
+ */
+.next[data-surface][data-tone='white'] {
+  --pattern-watermark-position: right var(--pattern-watermark-overflow) bottom var(--pattern-watermark-overflow);
+}
+
+.overview,
+.variants,
+.highlights,
+.faq {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: calc(var(--space-lg) * 1.5) calc(var(--space-lg) * 2);
+}
+
+.sectionHeading {
+  max-inline-size: 22ch;
+  font-size: var(--text-kb-entry);
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+/* SplitText'in kelime maskesi satır kutusu kadardır, pay verilmezse harflerin altı kesilir. */
+.sectionHeading > * {
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+
+.text {
+  max-inline-size: var(--measure);
+  font-size: var(--text-kb-body);
+  line-height: 1.65;
+}
+
+.text + .text {
+  margin-block-start: var(--space-sm);
+}
+
+/* Tanıtım: görsel ve metin. */
+.media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--color-gallery-placeholder);
+}
+
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: start;
+}
+
+.introPart {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.introHeading {
+  font-size: var(--text-kb-entry);
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+}
+
+/* İlk paragraf ürünün tanımıdır, büyük yazılır; uzun tanımlarda da okunur kalsın diye ölçü sınırlıdır. */
+.lead {
+  max-inline-size: 48ch;
+  font-size: var(--text-kb-lead);
+  line-height: 1.5;
+}
+
+/* Çeşitler: ürünler dizinindeki satırlarla aynı dil. Bağlantı satırın tamamını kaplar. */
+.variantList {
+  border-block-start: 1px solid var(--surface-line);
+}
+
+.variant {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--touch-target);
+  gap: var(--space-md);
+  align-items: center;
+  padding-block: clamp(1.25rem, 0.9rem + 1.2vw, 2.25rem);
+  border-block-end: 1px solid var(--surface-line);
+}
+
+.variant::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.variantLink {
+  font-size: var(--text-products-name);
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  outline: none;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.variantLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.variantLink:focus-visible::after,
+.nextLink:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* Yuvarlak ok: fareyle üstüne gelince vurgu renginde dolar. */
+.arrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border: 1px solid var(--surface-line);
+  border-radius: 50%;
+}
+
+.arrow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: scale(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.arrow::after {
+  content: '';
+  position: relative;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-start: -0.15rem;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* Öne çıkanlar: koyu zemin. Başlık ve açıklama üstte, dört madde ince çizgilerle ayrılmış ızgarada. */
+.highlightsHead {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.highlightsLead .text {
+  color: var(--surface-muted);
+}
+
+.highlightList {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.highlight {
+  position: relative;
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--surface-line);
+}
+
+/* Her maddenin üst çizgisinin başında kısa vurgu. */
+.highlight::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: 2.5rem;
+  block-size: 2px;
+  background: var(--color-accent);
+}
+
+.highlightTitle {
+  font-size: var(--text-kb-lead);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.highlight .text {
+  color: var(--surface-muted);
+}
+
+/* Sık sorulan sorular: açılır satırlar. Yalnızca artı işareti ve yanıtın belirişi hareket eder. */
+.faq {
+  /* Sorunun ilk satırı artı düğmesinin ortasına hizalanır; başlık da bu paya göre konumlanır. */
+  --question-offset: calc((var(--touch-target) - var(--text-kb-lead) * 1.3) / 2);
+}
+
+.questions {
+  border-block-start: 1px solid var(--surface-line);
+}
+
+.question {
+  border-block-end: 1px solid var(--surface-line);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--touch-target);
+  gap: var(--space-md);
+  align-items: start;
+  min-block-size: var(--touch-target);
+  padding-block: var(--space-md);
+  font-size: var(--text-kb-lead);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.questionText {
+  padding-block-start: var(--question-offset);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Artı: yatay çizgi sabit, dikey çizgi açılınca döner ve eksiye dönüşür. */
+.toggle {
+  position: relative;
+  justify-self: end;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border: 1px solid var(--surface-line);
+  border-radius: 50%;
+}
+
+.toggle::before,
+.toggle::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0.875rem;
+  block-size: 1.5px;
+  margin: -0.75px 0 0 -0.4375rem;
+  background: currentColor;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.toggle::after {
+  transform: rotate(90deg);
+}
+
+.question[open] .toggle::after {
+  transform: rotate(0deg);
+}
+
+.answer {
+  padding-block-end: var(--space-md);
+  padding-inline-end: calc(var(--touch-target) + var(--space-md));
+}
+
+.answer .text {
+  color: var(--surface-muted);
+}
+
+.question[open] .answer {
+  animation: answer-in var(--duration-base) var(--ease-standard);
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* Sonraki ürün: tam genişlik bağlantı bandı. */
+.next {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--touch-target);
+  gap: var(--space-md);
+  align-items: end;
+  padding-block: calc(var(--space-lg) * 1.5);
+  border-block-start: 1px solid var(--surface-line);
+}
+
+.nextLink {
+  display: grid;
+  gap: var(--space-sm);
+  outline: none;
+}
+
+.nextLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.nextLabel {
+  font-size: var(--text-index-scope);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--surface-muted);
+}
+
+.nextName {
+  font-size: var(--text-kb-chapter);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+@media (min-width: 37.5rem) {
+  .highlightList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .overview,
+  .highlightsHead,
+  .faq {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 1rem + 3vw, 5rem);
+    align-items: start;
+  }
+
+  /* Tanıtımda görsel ile metin dikeyde ortalarından hizalanır; hangisi uzunsa diğeri onun ortasına gelir. */
+  .overview {
+    align-items: center;
+  }
+
+  .highlightList {
+    gap: var(--space-lg) clamp(2rem, 1rem + 3vw, 5rem);
+  }
+
+  /*
+   * Soru listesi uzayınca başlık yanında kalır. Başlığın ilk satırı ilk sorunun satırıyla aynı taban çizgisine
+   * oturur. Geist'te taban çizgisi satır kutusunun üstünden yazı boyutunun (satır yüksekliği / 2 + 0.355) katı
+   * aşağıdadır (ascent 1.005, descent 0.295). Soru tarafında listenin üst çizgisi, satırın üst boşluğu ve metnin
+   * düğmeye göre payı da eklenir.
+   */
+  .faqHeading {
+    margin-block-start: calc(
+      1px + var(--space-md) + var(--question-offset) + var(--text-kb-lead) * (1.3 / 2 + 0.355) -
+        var(--text-kb-entry) * (1.05 / 2 + 0.355)
+    );
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-lg));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .variant:hover::before {
+    transform: scaleX(1);
+  }
+
+  .variant:hover .variantLink,
+  .next:hover .nextName {
+    transform: translateX(0.15em);
+  }
+
+  .variant:hover .arrow::before,
+  .next:hover .arrow::before {
+    transform: scale(1);
+  }
+
+  .summary:hover .toggle {
+    border-color: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .variant::before,
+  .variantLink,
+  .arrow::before,
+  .toggle::before,
+  .toggle::after,
+  .nextName {
+    transition: none;
+  }
+
+  .question[open] .answer {
+    animation: none;
+  }
+
+  .variant:hover .variantLink,
+  .next:hover .nextName {
+    transform: none;
+  }
+}
