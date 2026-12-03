@@ -1935,6 +1935,19 @@ export class CameraDirector {
     return this.targetVector;
   }
 
+  /**
+   * Kamera ziyaretçinin eylemiyle hareket ediyor mu: sürükleme ve ataleti, tesise uçuş, yakınlaşma, görünüm sıfırlama,
+   * panel payı kayması. Otomatik yavaş dönüş ve imleç parallax'ı sayılmaz. Kare zamanlayıcısı (CityCanvas) bu sürede
+   * ekranın tam hızında çizer, boşta 60 kareyle sınırlar.
+   */
+  get isMoving() {
+    if (this.dragging || this.dragVelocity !== 0 || this.azimuthReturn) return true;
+    // Hız eşikleri birimlerine göre: metre/sn (konum, mesafe, kayma), radyan/sn (yükseklik), oran/sn (yakınlaşma, pay).
+    const meters = [this.tx, this.ty, this.tz, this.dist, ...this.pan];
+    const ratios = [this.zoom, this.el, ...this.frameShift];
+    return meters.some((state) => Math.abs(state.velocity) > 0.5) || ratios.some((state) => Math.abs(state.velocity) > 1e-3);
+  }
+
   /** Dik ekranda geri çekilme çarpanı. */
   private get pullback() {
     return this.aspect < 1 ? 1 + (1 - this.aspect) * PORTRAIT_PULLBACK : 1;

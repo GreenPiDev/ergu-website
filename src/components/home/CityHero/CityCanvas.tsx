@@ -42,6 +42,74 @@ function PostFx({ quality }: { quality: Quality }) {
   return null;
 }
 
+/** Sahne ile kare zamanlayıcısı arasındaki ortak durum (her karede okunur, React durumu değildir). */
+class LoopState {
+  /** Ziyaretçi kamerayı hareket ettiriyor: ekranın tam yenileme hızında çizilir. */
+  fullRate = false;
+  /** Shader'lar derlenirken çizim bekler: erken çizim derlemeyi ana iş parçacığında senkron bitirmeye zorlardı. */
+  paused = true;
+
+  setFullRate(value: boolean) {
+    this.fullRate = value;
+  }
+
+  setPaused(value: boolean) {
+    this.paused = value;
+  }
+}
+
+// Yenileme hızı tahmini: son karelerin aralıklarından düşük bir yüzdelik (takılan kareler tahmini bozmaz).
+const REFRESH_SAMPLES = 60;
+const REFRESH_PERCENTILE = 0.2;
+
+/**
+ * Kare zamanlayıcısı. Tuval `frameloop="never"` ile çalışır, çizimi bu döngü başlatır. Yüksek yenileme hızlı ekranlarda
+ * (120/144 Hz) boşta kareler ekran karesi sırasıyla atlanır, saniyede ~60 kare çizilir: dron dönüşü ve trafik yavaş,
+ * fazlası görünmez ama ekran kartının işini katlar. Atlama ekranın karelerine bölünerek yapılır, zaman eşiğiyle değil:
+ * aralıklar eşit kalır, takılma görünmez (144 Hz'de 72 kare). Kamera ziyaretçinin eylemiyle hareket ederken tam hız.
+ * Safari ProMotion'da da rAF'ı 60'ta tuttuğu için orada bir şey değişmez.
+ */
+function FrameScheduler({ active, loop }: { active: boolean; loop: LoopState }) {
+  const advance = useThree((state) => state.advance);
+  const get = useThree((state) => state.get);
+  useEffect(() => {
+    if (!active) return;
+    const deltas: number[] = [];
+    let interval = 1000 / 60;
+    let last = -1;
+    let sinceRender = Infinity;
+    let primed = false;
+    let raf = requestAnimationFrame(function tick(now) {
+      raf = requestAnimationFrame(tick);
+      if (last >= 0) {
+        const delta = now - last;
+        if (delta > 0 && delta < 100) deltas.push(delta);
+        if (deltas.length >= REFRESH_SAMPLES) {
+          deltas.sort((a, b) => a - b);
+          interval = deltas[Math.floor(deltas.length * REFRESH_PERCENTILE)];
+          deltas.length = 0;
+        }
+      }
+      last = now;
+      if (loop.paused) return;
+      // 60 Hz'in kaç katı: 120 Hz'de 2, 144 Hz'de 2, 240 Hz'de 4, 60 ve 90 Hz'de 1 (hiçbir zaman 60'ın altına inilmez).
+      const divisor = loop.fullRate ? 1 : Math.max(1, Math.floor(1000 / interval / 60 + 0.1));
+      if (++sinceRender < divisor) return;
+      sinceRender = 0;
+      const seconds = now / 1000;
+      if (!primed) {
+        // `never` modunda kare süresi saatin son değerinden hesaplanır: ilk karede sayfa açılışından beri geçen süre
+        // çıkmasın diye saat bir kare öncesine ayarlanır (çizim durup yeniden başlayınca da).
+        get().clock.elapsedTime = seconds - interval / 1000;
+        primed = true;
+      }
+      advance(seconds);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [active, advance, get, loop]);
+  return null;
+}
+
 export type FrameInset = { right: number; bottom: number };
 
 interface CitySceneProps {
@@ -62,6 +130,7 @@ interface CitySceneProps {
   onPickFacility: (facility: FacilityId | null) => void;
   /** Ekran kartı yetişemeyince (veya rahatlayınca) yeni çözünürlük seviyesi (RESOLUTION_SCALES indeksi). */
   onResolutionLevel: (level: number) => void;
+  loop: LoopState;
 }
 
 /** Perde rengi tesisin tasarım token'ından okunur (--color-facility-*). */
@@ -81,6 +150,7 @@ function CityScene({
   onHoverFacility,
   onPickFacility,
   onResolutionLevel,
+  loop,
 }: CitySceneProps) {
   const { gl, scene, camera, size } = useThree();
   const gltf = useLoader(GLTFLoader, MODEL_URL, (loader) => {
@@ -112,12 +182,34 @@ function CityScene({
     const heightField = bakeHeightField(gl, scene, gltf.scene, quality);
     const atmosphere = createAtmosphere(gl, scene, gltf.scene, { quality, timeOfDay: TIME_OF_DAY });
     atmosphereRef.current = atmosphere;
+
+    // Shader'lar ışıklar, sis ve ortam kurulduktan sonra paralel derlenir (KHR_parallel_shader_compile varsa ana iş
+    // parçacığını bloklamaz), bitene kadar çizim bekler. Mesafeye göre gizlenen nesneler (LOD) derleme anında geçici
+    // olarak görünür yapılır: yoksa ilk göründükleri uçuşta derlenip takılma yaparlardı. `compileAsync` nesneleri
+    // senkron toplar, görünürlük hemen geri alınır.
+    let cancelled = false;
+    loop.setPaused(true);
+    const shown: THREE.Object3D[] = [];
+    gltf.scene.traverse((object) => {
+      const data = object.userData as { lodMaxDistance?: number; lodMinDistance?: number };
+      if (!object.visible && (data.lodMaxDistance || data.lodMinDistance)) shown.push(object);
+    });
+    for (const object of shown) object.visible = true;
+    const compiled = gl.compileAsync(scene, camera);
+    for (const object of shown) object.visible = false;
+    compiled
+      .catch(() => undefined)
+      .then(() => {
+        if (!cancelled) loop.setPaused(false);
+      });
+
     return () => {
+      cancelled = true;
       atmosphere.dispose();
       heightField.dispose();
       atmosphereRef.current = null;
     };
-  }, [gl, scene, gltf, quality, city]);
+  }, [gl, scene, camera, gltf, quality, city, loop]);
 
   useEffect(() => {
     director.setAspect(size.width / size.height);
@@ -325,6 +417,7 @@ function CityScene({
     const atmosphere = atmosphereRef.current;
     if (!atmosphere) return;
     director.update(delta);
+    loop.setFullRate(director.isMoving);
     atmosphere.focusShadows(director.target, director.distance);
     city.update(reducedMotion ? 0 : delta, director.distance);
     highlight.update(Math.min(delta, 0.1), reducedMotion);
@@ -357,7 +450,7 @@ function CityScene({
   );
 }
 
-interface CityCanvasProps extends Omit<CitySceneProps, 'onResolutionLevel'> {
+interface CityCanvasProps extends Omit<CitySceneProps, 'onResolutionLevel' | 'loop'> {
   /** Sekme veya bölüm görünmüyorsa çizim durur. */
   active: boolean;
   ready: boolean;
@@ -383,12 +476,14 @@ export default function CityCanvas({
 }: CityCanvasProps) {
   // Çözünürlük üst sınırı, ekran kartı yetişemezse RESOLUTION_SCALES ile küçülür (cityResolution.ts).
   const [resolutionLevel, setResolutionLevel] = useState(0);
+  const loop = useMemo(() => new LoopState(), []);
   const dprCap = (CITY_DEBUG.highDpr ? Math.max(maxDpr, 1.25) : maxDpr) * RESOLUTION_SCALES[resolutionLevel];
   return (
     <Canvas
       className={className}
       data-ready={ready}
-      frameloop={active ? 'always' : 'never'}
+      // Çizimi FrameScheduler başlatır (yüksek yenileme hızında boşta 60 kare), görünmüyorsa döngü hiç çalışmaz.
+      frameloop="never"
       // Retina'da 1.75 piksel sayısını 2.6 katına çıkarıp kare süresini 30 ms üstüne taşıyordu. 1.25'te de imleç diğer
       // sayfalardaki kadar akıcı değildi, MSAA ile 1 (kullanıcı kararı). Telefonda daha yüksek, bkz. CityHero getMaxDpr.
       // Ekran kartı yetişemezse üst sınır %90'a iner (alt sınır da onunla birlikte, yoksa 1'in altına inilemezdi).
@@ -398,6 +493,8 @@ export default function CityCanvas({
       gl={{
         // Telefonda MSAA kapalı: 1.5 piksel oranında tırtıklar zaten az görünür, kazanç büyük.
         antialias: quality === 'high',
+        // Opak tuval: arka planı scene.background tamamen doldurur, tarayıcı her karede sayfayla saydamlık karışımı yapmaz.
+        alpha: false,
         powerPreference: 'high-performance',
         // Neutral: ACES beyaz cepheleri kremrengine kaydırıp patlatıyordu, Neutral beyazı beyaz bırakır.
         toneMapping: THREE.NeutralToneMapping,
@@ -406,6 +503,7 @@ export default function CityCanvas({
       camera={{ fov: CITY_CONFIG.hero.fov, near: 5, far: 20000, position: HERO_POSITION }}
       aria-hidden="true"
     >
+      <FrameScheduler active={active} loop={loop} />
       <Suspense fallback={null}>
         <CityScene
           quality={quality}
@@ -418,6 +516,7 @@ export default function CityCanvas({
           onHoverFacility={onHoverFacility}
           onPickFacility={onPickFacility}
           onResolutionLevel={setResolutionLevel}
+          loop={loop}
         />
       </Suspense>
     </Canvas>
