@@ -4,6 +4,7 @@ import { ArrowSquareOutIcon } from '@phosphor-icons/react/dist/csr/ArrowSquareOu
 import { BuildingsIcon } from '@phosphor-icons/react/dist/csr/Buildings';
 import { CertificateIcon } from '@phosphor-icons/react/dist/csr/Certificate';
 import { HandshakeIcon } from '@phosphor-icons/react/dist/csr/Handshake';
+import { MapPinAreaIcon } from '@phosphor-icons/react/dist/csr/MapPinArea';
 import { SignOutIcon } from '@phosphor-icons/react/dist/csr/SignOut';
 import { SquaresFourIcon } from '@phosphor-icons/react/dist/csr/SquaresFour';
 import type { Icon } from '@phosphor-icons/react';
@@ -22,6 +23,7 @@ const NAV_ICONS: Record<AdminNavItem['id'], Icon> = {
   certificates: CertificateIcon,
   projects: BuildingsIcon,
   references: HandshakeIcon,
+  productUsage: MapPinAreaIcon,
 };
 
 type AdminShellProps = {

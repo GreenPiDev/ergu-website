@@ -1,0 +1,544 @@
+/*
+ * Sektör sayfası. Bölümler tam genişliktir; masaüstünde bölüm rayı sağda durduğu için içerik ondan pay bırakır.
+ * Zemin sırası: koyu giriş, kâğıt yaklaşım, koyu galeri, beyaz sorular, vurgu renginde iletişim, fotoğraflı sonraki
+ * sektör bandı.
+ */
+
+.section {
+  --measure: 62ch;
+
+  display: grid;
+  gap: var(--space-lg);
+  padding: calc(var(--space-lg) * 1.5) var(--gutter) calc(var(--space-lg) * 2);
+  color: var(--surface-fg);
+  background: var(--surface-texture, none), var(--surface-bg);
+  --pattern-watermark: none;
+}
+
+.text {
+  max-inline-size: var(--measure);
+  font-size: var(--text-kb-body);
+  line-height: 1.65;
+  color: var(--surface-muted);
+}
+
+.sectionHeading {
+  max-inline-size: 22ch;
+  font-size: var(--text-kb-entry);
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+/* SplitText'in kelime maskesi satır kutusu kadardır, pay verilmezse harflerin altı kesilir. */
+.sectionHeading > *,
+.lead > *,
+.statement > *,
+.contactHeading > * {
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+
+.eyebrow,
+.position {
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-nav);
+  font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--surface-muted);
+}
+
+/* Giriş: sektörün tanımı büyük yazılır, altında kaydırdıkça yerine oturan kapak fotoğrafı. */
+.intro {
+  padding-block-end: 0;
+}
+
+.introText {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.position {
+  color: var(--color-accent);
+}
+
+.lead {
+  max-inline-size: 38ch;
+  font-size: var(--text-industry-lead);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+/* Telefonda kapak kenardan kenara uzanır. */
+.cover {
+  position: relative;
+  block-size: clamp(16rem, 62svh, 46rem);
+  margin-inline: calc(var(--gutter) * -1);
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.coverMedia,
+.coverPicture {
+  position: absolute;
+  inset: 0;
+}
+
+.coverPicture {
+  display: block;
+}
+
+.coverImage {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Yaklaşım: büyük cümle ve numaralı dört madde. */
+.approachHead {
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+}
+
+.statement {
+  max-inline-size: 34ch;
+  font-size: var(--text-kb-callout);
+  font-weight: var(--weight-display);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.pillars {
+  border-block-start: 1px solid var(--surface-line);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  padding-block: var(--space-md) var(--space-lg);
+  border-block-end: 1px solid var(--surface-line);
+}
+
+.pillarNumber {
+  min-inline-size: 2ch;
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-industry-pillar-number);
+  font-weight: var(--weight-heavy);
+  line-height: 0.85;
+  color: var(--color-accent);
+}
+
+.pillarBody {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.pillarTitle {
+  font-size: var(--text-kb-lead);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Galeri: başlık ve Saira ile fotoğraf sayısı aynı satırda. */
+.galleryHead {
+  display: flex;
+  gap: var(--space-md);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.galleryCount {
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-industry-pillar-number);
+  font-weight: var(--weight-heavy);
+  line-height: 0.85;
+  color: var(--surface-muted);
+}
+
+/* Sık sorulan sorular: numaralı açılır satırlar. */
+.faq {
+  --question-offset: calc((var(--touch-target) - var(--text-kb-lead) * 1.3) / 2);
+}
+
+.questions {
+  border-block-start: 1px solid var(--surface-line);
+}
+
+.question {
+  border-block-end: 1px solid var(--surface-line);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) var(--touch-target);
+  gap: var(--space-md);
+  align-items: start;
+  min-block-size: var(--touch-target);
+  padding-block: var(--space-md);
+  font-size: var(--text-kb-lead);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.questionNumber {
+  min-inline-size: 2ch;
+  padding-block-start: var(--question-offset);
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-heavy);
+  color: var(--color-accent);
+}
+
+.questionText {
+  padding-block-start: var(--question-offset);
+}
+
+/* Artı: dikey çizgi açılınca döner ve eksiye dönüşür. */
+.toggle {
+  position: relative;
+  justify-self: end;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border: 1px solid var(--surface-line);
+  border-radius: 50%;
+}
+
+.toggle::before,
+.toggle::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0.875rem;
+  block-size: 1.5px;
+  margin: -0.75px 0 0 -0.4375rem;
+  background: currentColor;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.toggle::after {
+  transform: rotate(90deg);
+}
+
+.question[open] .toggle::after {
+  transform: rotate(0deg);
+}
+
+/* Yanıt, numaranın değil sorunun hizasından başlar. */
+.answer {
+  padding-block-end: var(--space-md);
+  padding-inline: calc(2ch + var(--space-md)) calc(var(--touch-target) + var(--space-md));
+}
+
+.question[open] .answer {
+  animation: answer-in var(--duration-base) var(--ease-standard);
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/*
+ * İletişim: vurgu renginde bant, siyah yazı (kontrast ~6,5:1) ve siyah düğme. Fareyle üstüne gelince düğmeyi beyaz
+ * doldurur, yazı siyah kalır.
+ */
+.contact[data-surface] {
+  --surface-fg: var(--color-black);
+  --surface-muted: rgb(11 12 13 / 0.78);
+
+  background: var(--color-accent);
+}
+
+.contactText {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.contactHeading {
+  max-inline-size: 16ch;
+  font-size: var(--text-contact-section);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.contactLead {
+  max-inline-size: 42ch;
+  font-size: var(--text-kb-lead);
+  line-height: 1.45;
+  color: var(--surface-muted);
+}
+
+.contactLink {
+  position: relative;
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding: var(--space-md);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--text-submit);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-white);
+  isolation: isolate;
+  background: var(--color-black);
+  outline: none;
+  --roll-hover-color: var(--color-black);
+}
+
+.contactLink::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: var(--color-white);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.contactLink:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+/* Sonraki sektör: sıradaki sektörün kapağıyla tam genişlik bant, tamamı bağlantıdır. */
+.next {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--touch-target);
+  gap: var(--space-md);
+  align-items: end;
+  block-size: clamp(20rem, 60svh, 40rem);
+  padding: var(--space-lg) var(--gutter) calc(var(--space-lg) + env(safe-area-inset-bottom));
+  overflow: hidden;
+  color: var(--surface-fg);
+  isolation: isolate;
+  background: var(--surface-bg);
+}
+
+.nextMedia,
+.nextPicture,
+.nextVeil {
+  position: absolute;
+  inset: 0;
+}
+
+.nextMedia {
+  z-index: -2;
+}
+
+.nextPicture {
+  display: block;
+}
+
+.nextImage {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.nextVeil {
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-carbon) 40%, transparent) 0%,
+    color-mix(in srgb, var(--color-carbon) 85%, transparent) 100%
+  );
+}
+
+.nextContent {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.nextLabel {
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-nav);
+  font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-accent);
+}
+
+.nextLink {
+  max-inline-size: 18ch;
+  font-size: var(--text-industry-next);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  outline: none;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.nextLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.nextLink:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
+.nextArrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 50%;
+}
+
+.nextArrow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: scale(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.nextArrow::after {
+  content: '';
+  position: relative;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-start: -0.15rem;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+@media (min-width: 37.5rem) {
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+  }
+}
+
+/* Ray sağda durduğu için içerik ondan pay bırakır; kapak içerik genişliğinde kalır. */
+@media (min-width: 64rem) {
+  .section {
+    padding-inline-end: calc(var(--gutter) + var(--rail-width) + var(--space-md));
+  }
+
+  .introText {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: clamp(2rem, 1rem + 3vw, 5rem);
+    align-items: start;
+  }
+
+  .position {
+    padding-block-start: 0.6em;
+  }
+
+  .cover {
+    margin-inline: 0;
+  }
+
+  .approach,
+  .faq {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 1rem + 3vw, 5rem);
+    align-items: start;
+  }
+
+  .approachHead,
+  .faqHeading {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-lg));
+  }
+
+  /* Geniş ekranda maddeler alt alta, daha nefesli. */
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 1rem + 3vw, 5rem);
+    align-items: end;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .summary:hover .toggle {
+    border-color: var(--color-accent);
+  }
+
+  .contactLink:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .next:hover .nextImage {
+    transform: scale(1.05);
+  }
+
+  .next:hover .nextLink {
+    transform: translateX(0.1em);
+  }
+
+  .next:hover .nextArrow::before {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle::before,
+  .toggle::after,
+  .contactLink::before,
+  .nextImage,
+  .nextLink,
+  .nextArrow::before {
+    transition: none;
+  }
+
+  .question[open] .answer {
+    animation: none;
+  }
+
+  .next:hover .nextImage,
+  .next:hover .nextLink {
+    transform: none;
+  }
+}

@@ -41,6 +41,8 @@ function PostFx({ quality }: { quality: Quality }) {
   return null;
 }
 
+export type FrameInset = { right: number; bottom: number };
+
 interface CitySceneProps {
   quality: Quality;
   reducedMotion: boolean;
@@ -51,6 +53,8 @@ interface CitySceneProps {
   focus: FacilityId | null;
   /** Her artışta kamera ilk kadraja döner (görünümü sıfırla butonu). 0: hiç sıfırlanmadı. */
   resetSignal: number;
+  /** Ekranın sağdan ve alttan panelle kaplanan oranı (0..1); sahne kalan alanın ortasına kayar. */
+  frameInset: FrameInset;
   /** Fare şehirde bir tesisin üstüne gelince tesis, ayrılınca null (yalnızca fare). */
   onHoverFacility: (facility: FacilityId | null) => void;
   /** Şehre tıklanınca (dokunma dahil) altındaki tesis, boş yere tıklanınca null. */
@@ -70,6 +74,7 @@ function CityScene({
   facilities,
   focus,
   resetSignal,
+  frameInset,
   onHoverFacility,
   onPickFacility,
 }: CitySceneProps) {
@@ -135,6 +140,9 @@ function CityScene({
   useEffect(() => {
     if (resetSignal > 0) director.resetView(reducedMotion);
   }, [director, resetSignal, reducedMotion]);
+  useEffect(() => {
+    director.setFrameInset(frameInset.right, frameInset.bottom, reducedMotion);
+  }, [director, frameInset, reducedMotion]);
   const pointer = useRef({ ndc: new THREE.Vector2(), inside: false, mouse: false, moved: false });
   // Son tesis aramasındaki kamera: fare de kamera da kıpırdamadıysa arama tekrarlanmaz.
   const lastPickCamera = useRef(new THREE.Matrix4());
@@ -358,6 +366,7 @@ export default function CityCanvas({
   facilities,
   focus,
   resetSignal,
+  frameInset,
   onHoverFacility,
   onPickFacility,
 }: CityCanvasProps) {
@@ -390,6 +399,7 @@ export default function CityCanvas({
           facilities={facilities}
           focus={focus}
           resetSignal={resetSignal}
+          frameInset={frameInset}
           onHoverFacility={onHoverFacility}
           onPickFacility={onPickFacility}
         />

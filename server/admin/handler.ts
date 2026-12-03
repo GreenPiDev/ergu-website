@@ -1,6 +1,7 @@
 import { apiError as error, isSameOrigin, json, methodNotAllowed, readJsonBody } from '../http.js';
 import { AdminConfigError, readAdminConfig, type AdminConfig } from './config.js';
 import { COLLECTIONS } from '../imageCollection.js';
+import { handleAdminProductFacilities, PRODUCT_FACILITIES_NAME } from '../productFacilities.js';
 import { handleAdminStats } from '../stats/report.js';
 import { TEXT_COLLECTIONS } from '../textCollection.js';
 import { handleAdminCollection } from './collection.js';
@@ -26,6 +27,7 @@ import {
  *   (`collection.ts`), oturum gerekir
  * - `/api/admin/references/*` → görselsiz koleksiyonlar (`textCollection.ts`), oturum gerekir
  * - `GET  /api/admin/stats` → site istatistikleri (`stats/report.ts`), oturum gerekir
+ * - `GET|PUT /api/admin/product-facilities` → ürün ve lokasyon ilişkisi (`productFacilities.ts`), oturum gerekir
  */
 const BASE_PATH = '/api/admin';
 // Hatalı girişte yanıt geciktirilir: deneme yanılma yavaşlar, doğru ve yanlış e-posta aynı sürede döner.
@@ -102,6 +104,11 @@ export async function handleAdminRequest(request: Request): Promise<Response> {
   if (textCollection) {
     if (!currentSession(request, config)) return error('unauthorized', 401);
     return handleAdminTextCollection(request, textCollection, method, subPath(textCollection.name));
+  }
+
+  if (route === `${BASE_PATH}/${PRODUCT_FACILITIES_NAME}`) {
+    if (!currentSession(request, config)) return error('unauthorized', 401);
+    return handleAdminProductFacilities(request, method);
   }
 
   if (route === `${BASE_PATH}/stats`) {

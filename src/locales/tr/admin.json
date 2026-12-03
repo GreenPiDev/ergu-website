@@ -30,7 +30,8 @@
     "gallery": "Fotoğraf Galerisi",
     "certificates": "Sertifikalar",
     "projects": "Projeler",
-    "references": "Referanslar"
+    "references": "Referanslar",
+    "productUsage": "Ürün Kullanım Alanları"
   },
   "account": {
     "viewSite": "Siteyi aç",
@@ -346,6 +347,43 @@
       "unreadable": "Bu dosya okunamadı. JPEG, PNG veya WebP bir görsel deneyin.",
       "uploadIncomplete": "Yükleme tamamlanamadı. Lütfen tekrar deneyin.",
       "notFound": "Referans bulunamadı, başka bir oturumda silinmiş olabilir.",
+      "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    }
+  },
+  "productUsage": {
+    "eyebrow": "İçerik",
+    "title": "Ürün Kullanım Alanları",
+    "lead": "Ana sayfadaki 3D şehirde bir lokasyona tıklanınca açılan panelde hangi ürünlerin listeleneceğini buradan seçin. Alt ürünü olan ana ürünler (ör. Alçak Gerilim Dağıtım Panoları), alt ürünlerinden biri seçili olan lokasyonlarda kendiliğinden listelenir.",
+    "draftNotice": "Henüz kaydedilmedi: sitede sektöre göre hazırlanmış taslak eşleştirme görünüyor. Firmanın onayladığı hâle getirip kaydedin.",
+    "lastSaved": "Son kayıt: {{date}}",
+    "tableCaption": "Ürünlerin kullanıldığı lokasyonlar",
+    "productColumn": "Ürün",
+    "columnTotal": "Lokasyondaki ürün sayısı",
+    "cellLabel": "{{product}}: {{facility}}",
+    "facilityCount_one": "{{count}} lokasyon",
+    "facilityCount_other": "{{count}} lokasyon",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "revert": "Değişiklikleri geri al",
+    "loadDraft": "Taslağı yükle",
+    "status": {
+      "loading": "Eşleştirme yükleniyor…",
+      "retry": "Tekrar dene",
+      "dirty": "Kaydedilmemiş değişiklikler var.",
+      "saved": "Değişiklikler kaydedildi. Sitede bir dakika içinde görünür.",
+      "draftLoaded": "Taslak yüklendi. Sitede görünmesi için kaydedin.",
+      "reverted": "Değişiklikler geri alındı."
+    },
+    "leave": {
+      "title": "Kaydedilmemiş değişiklikler var",
+      "body": "Sayfadan çıkarsanız yaptığınız değişiklikler kaybolur.",
+      "stay": "Sayfada kal",
+      "confirm": "Kaydetmeden çık",
+      "close": "Kapat"
+    },
+    "errors": {
+      "storageNotConfigured": "Veri deposu henüz yapılandırılmadı. Site yöneticisiyle iletişime geçin.",
+      "sessionExpired": "Oturumunuzun süresi doldu. Sayfayı yenileyip yeniden giriş yapın.",
       "unknown": "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin."
     }
   },

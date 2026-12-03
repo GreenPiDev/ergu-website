@@ -1,10 +1,13 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type FacilityId, facilityColorToken } from '../../../content/facilities';
-import { usePageRevealHold } from '../../../animations/pageReveal';
+import { usePageCurtain, usePageRevealHold } from '../../../animations/pageReveal';
 import { useIsMobile, usePrefersReducedMotion } from '../../../hooks/useDevice';
 import { FacilityBar } from '../FacilityBar/FacilityBar';
+import { FacilityProducts } from '../FacilityProducts/FacilityProducts';
+import { useProductFacilities } from '../FacilityProducts/useProductFacilities';
 import { setCursorLabel } from '../../ui/CustomCursor/cursorEvents';
+import type { FrameInset } from './CityCanvas';
 import type { Quality } from './cityRuntime';
 import styles from './CityHero.module.css';
 
@@ -40,6 +43,13 @@ export function CityHero() {
   const [ready, setReady] = useState(false);
   // Perdeyle gelindiyse perde, şehrin ilk kareleri çizilene kadar kalkmaz (ikonun çevresindeki yaylar döner).
   usePageRevealHold(ready);
+  // Başka sayfaya gidilirken perde gelince şehir çizilmez: son kare ekranda kalır, ana iş parçacığı ve ekran kartı
+  // perdenin hareketine kalır. Açılışta ve ana sayfaya gelirken perde şehrin ilk karelerini bekler, o zaman çizim sürer:
+  // yalnızca şehir bir kez göründükten sonra gelen perde gidiş sayılır.
+  const isCurtainUp = usePageCurtain();
+  const [hasRevealed, setHasRevealed] = useState(false);
+  if (ready && !isCurtainUp && !hasRevealed) setHasRevealed(true);
+  const isLeaving = hasRevealed && isCurtainUp;
   const [onScreen, setOnScreen] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
   const [facility, setFacility] = useState<FacilityId | null>(null);
@@ -51,6 +61,18 @@ export function CityHero() {
     setFacility(null);
     setResetSignal((value) => value + 1);
   }, [setFacility, setResetSignal]);
+  // Seçili lokasyonun ürün paneli: ilişki şehir hazır olunca çekilir. Panelin kapladığı pay kameraya geçer, seçili
+  // tesis kalan alanın ortasına süzülür.
+  const productFacilities = useProductFacilities(ready);
+  const [frameInset, setFrameInset] = useState<FrameInset>({ right: 0, bottom: 0 });
+  const updateFrameInset = useCallback(
+    (next: FrameInset) =>
+      setFrameInset((current) =>
+        Math.abs(current.right - next.right) < 1e-3 && Math.abs(current.bottom - next.bottom) < 1e-3 ? current : next,
+      ),
+    [setFrameInset],
+  );
+  const closeProducts = useCallback(() => setFacility(null), [setFacility]);
   const { t } = useTranslation();
   // Şehirde fareyle tesisin üstüne gelince perde açılır ve imlecin yanında tesisin adı, tesisin renginde yazar.
   // Butonlarda etiket yok: adı zaten butonda yazıyor.
@@ -93,7 +115,7 @@ export function CityHero() {
       <Suspense fallback={null}>
         <CityCanvas
           className={styles.canvas}
-          active={onScreen && tabVisible}
+          active={onScreen && tabVisible && !isLeaving}
           ready={ready}
           quality={quality}
           maxDpr={getMaxDpr(isMobile, quality)}
@@ -102,10 +124,17 @@ export function CityHero() {
           facilities={shown}
           focus={facility}
           resetSignal={resetSignal}
+          frameInset={frameInset}
           onHoverFacility={hoverFromCity}
           onPickFacility={pickFromCity}
         />
       </Suspense>
+      <FacilityProducts
+        facility={facility}
+        data={productFacilities}
+        onClose={closeProducts}
+        onInsetChange={updateFrameInset}
+      />
       <FacilityBar selected={facility} onSelect={setFacility} onPreview={setPreview} onReset={resetView} />
     </div>
   );

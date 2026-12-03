@@ -1,0 +1,349 @@
+{
+  "solarPlants": {
+    "cover": {
+      "widths": [
+        800,
+        1400,
+        1500
+      ],
+      "width": 800,
+      "height": 1067
+    },
+    "gallery": [
+      {
+        "widths": [
+          640,
+          1200,
+          1536
+        ],
+        "width": 640,
+        "height": 853
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1536
+        ],
+        "width": 640,
+        "height": 853
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1536
+        ],
+        "width": 640,
+        "height": 853
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1536
+        ],
+        "width": 640,
+        "height": 853
+      },
+      {
+        "widths": [
+          640,
+          768
+        ],
+        "width": 640,
+        "height": 853
+      },
+      {
+        "widths": [
+          640,
+          768
+        ],
+        "width": 640,
+        "height": 853
+      }
+    ]
+  },
+  "biomassPlants": {
+    "cover": {
+      "widths": [
+        800,
+        1400,
+        2000
+      ],
+      "width": 800,
+      "height": 600
+    },
+    "gallery": [
+      {
+        "widths": [
+          640,
+          740
+        ],
+        "width": 640,
+        "height": 360
+      },
+      {
+        "widths": [
+          640,
+          906
+        ],
+        "width": 640,
+        "height": 254
+      },
+      {
+        "widths": [
+          640,
+          750
+        ],
+        "width": 640,
+        "height": 365
+      },
+      {
+        "widths": [
+          640,
+          850
+        ],
+        "width": 640,
+        "height": 282
+      },
+      {
+        "widths": [
+          640,
+          1024
+        ],
+        "width": 640,
+        "height": 360
+      }
+    ]
+  },
+  "industrialFacilities": {
+    "cover": {
+      "widths": [
+        800,
+        1336
+      ],
+      "width": 800,
+      "height": 1198
+    },
+    "gallery": [
+      {
+        "widths": [
+          640,
+          864
+        ],
+        "width": 640,
+        "height": 360
+      },
+      {
+        "widths": [
+          640,
+          696
+        ],
+        "width": 640,
+        "height": 354
+      },
+      {
+        "widths": [
+          640,
+          650
+        ],
+        "width": 640,
+        "height": 345
+      },
+      {
+        "widths": [
+          640,
+          1080
+        ],
+        "width": 640,
+        "height": 426
+      }
+    ]
+  },
+  "energyDistribution": {
+    "cover": {
+      "widths": [
+        800,
+        1400,
+        2048
+      ],
+      "width": 800,
+      "height": 800
+    },
+    "gallery": [
+      {
+        "widths": [
+          622
+        ],
+        "width": 622,
+        "height": 414
+      },
+      {
+        "widths": [
+          640,
+          820
+        ],
+        "width": 640,
+        "height": 359
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1800
+        ],
+        "width": 640,
+        "height": 480
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1280
+        ],
+        "width": 640,
+        "height": 426
+      },
+      {
+        "widths": [
+          640,
+          720
+        ],
+        "width": 640,
+        "height": 356
+      }
+    ]
+  },
+  "oilGas": {
+    "cover": {
+      "widths": [
+        800,
+        1400,
+        2000
+      ],
+      "width": 800,
+      "height": 533
+    },
+    "gallery": [
+      {
+        "widths": [
+          640,
+          1200,
+          1800
+        ],
+        "width": 640,
+        "height": 318
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1800
+        ],
+        "width": 640,
+        "height": 274
+      },
+      {
+        "widths": [
+          640,
+          683
+        ],
+        "width": 640,
+        "height": 369
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1280
+        ],
+        "width": 640,
+        "height": 360
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1500
+        ],
+        "width": 640,
+        "height": 358
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1800
+        ],
+        "width": 640,
+        "height": 340
+      }
+    ]
+  },
+  "waterSystems": {
+    "cover": {
+      "widths": [
+        800,
+        1400,
+        2048
+      ],
+      "width": 800,
+      "height": 800
+    },
+    "gallery": [
+      {
+        "widths": [
+          640,
+          700
+        ],
+        "width": 640,
+        "height": 359
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1360
+        ],
+        "width": 640,
+        "height": 360
+      },
+      {
+        "widths": [
+          640,
+          800
+        ],
+        "width": 640,
+        "height": 420
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1800
+        ],
+        "width": 640,
+        "height": 480
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1600
+        ],
+        "width": 640,
+        "height": 360
+      },
+      {
+        "widths": [
+          640,
+          1200,
+          1800
+        ],
+        "width": 640,
+        "height": 360
+      }
+    ]
+  }
+}

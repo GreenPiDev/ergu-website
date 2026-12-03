@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "i18n:check": "node scripts/check-i18n.mjs",
-    "catalogs:build": "node scripts/build-catalog-pages.mjs"
+    "catalogs:build": "node scripts/build-catalog-pages.mjs",
+    "industries:images": "node scripts/build-industry-images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

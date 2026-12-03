@@ -4,6 +4,7 @@ import { type DefaultValues, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import { z } from 'zod';
+import { getIndustryLink } from '../../content/industries';
 import { getProductLink } from '../../content/products';
 import { GenericCheckbox } from '../ui/GenericCheckbox/GenericCheckbox';
 import { RollArrow, RollText } from '../ui/RollText/RollText';
@@ -88,15 +89,22 @@ export function ContactForm() {
   const { t, i18n } = useTranslation('contact');
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<SendStatus>('idle');
-  // Ürün sayfasından gelindiyse (`?topic=quote&product=busbar`) konu seçili, mesaj ürün adıyla dolu açılır.
+  // Ürün veya sektör sayfasından gelindiyse (`?topic=quote&product=busbar`, `?topic=quote&industry=oilGas`) konu
+  // seçili, mesaj ürünün ya da sektörün adıyla dolu açılır.
   // Geçersiz parametreler yok sayılır. Değerler yalnızca ilk açılışta okunur.
   const [initialValues] = useState<DefaultValues<ContactInput>>(() => {
     const topic = searchParams.get('topic');
     const product = getProductLink(searchParams.get('product') ?? '');
+    const industry = getIndustryLink(searchParams.get('industry') ?? '');
+    const message = product
+      ? t('form.prefill.product', { product: t(product.labelKey, { ns: 'common' }) })
+      : industry
+        ? t('form.prefill.industry', { industry: t(industry.labelKey, { ns: 'common' }) })
+        : null;
     return {
       ...DEFAULT_VALUES,
       ...(isTopic(topic) && { topic }),
-      ...(product && { message: t('form.prefill.product', { product: t(product.labelKey, { ns: 'common' }) }) }),
+      ...(message && { message }),
     };
   });
   const {

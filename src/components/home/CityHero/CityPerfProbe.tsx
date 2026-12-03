@@ -6,6 +6,16 @@ import type * as THREE from 'three';
 
 const REPORT_INTERVAL = 2000;
 
+type PerfReport = { frame: number; cpu: number; gpu: number; calls: number };
+type PerfHandle = { reports: PerfReport[]; gl?: THREE.WebGLRenderer; scene?: THREE.Scene; camera?: THREE.Camera };
+
+/** Konsoldan deney için (`window.__cityPerf`): ölçümler ve renderer, sahne, kamera. Yalnızca geliştirmede kurulur. */
+function perfHandle(): PerfHandle {
+  const host = window as unknown as { __cityPerf?: PerfHandle };
+  host.__cityPerf ??= { reports: [] };
+  return host.__cityPerf;
+}
+
 /** EXT_disjoint_timer_query_webgl2 sabitleri (lib.dom'da tür yok). */
 interface TimerQueryExtension {
   TIME_ELAPSED_EXT: number;
@@ -92,6 +102,12 @@ class FrameMonitor {
         ` | ana iş ${percentile(this.cpu, 0.5).toFixed(1)} / ${percentile(this.cpu, 0.95).toFixed(1)} ms` +
         ` | GPU ${gpu} | çağrı ${percentile(this.calls, 0.5)} | üçgen ${Math.round(percentile(this.triangles, 0.5) / 1000)}k`,
     );
+    perfHandle().reports.push({
+      frame: percentile(this.frames, 0.5),
+      cpu: percentile(this.cpu, 0.5),
+      gpu: percentile(this.gpu, 0.5),
+      calls: percentile(this.calls, 0.5),
+    });
     for (const list of [this.frames, this.cpu, this.gpu, this.calls, this.triangles]) list.length = 0;
   }
 
@@ -106,8 +122,11 @@ class FrameMonitor {
 }
 
 export function CityPerfProbe() {
-  const { gl } = useThree();
+  const { gl, scene, camera } = useThree();
   const monitor = useRef<FrameMonitor | null>(null);
+  useEffect(() => {
+    Object.assign(perfHandle(), { gl, scene, camera });
+  }, [gl, scene, camera]);
   useEffect(() => {
     const created = new FrameMonitor(gl);
     monitor.current = created;

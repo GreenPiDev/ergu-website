@@ -38,6 +38,21 @@ export const CATALOG_PATH = '/e-catalog';
 export const PROJECTS_PATH = '/projects';
 export const REFERENCES_PATH = '/references';
 export const PRODUCTS_PATH = '/products';
+export const INDUSTRIES_PATH = '/industries';
+
+/** Endüstri: menüde açılır grup, `/industries` sayfasında sektör panelleri. Sıra, sayfalardaki sırayı da belirler. */
+export const INDUSTRIES_NAV: NavGroupNode = group(
+  'industries',
+  [
+    link('solarPlants', '/industries/solar-power-plants'),
+    link('biomassPlants', '/industries/biomass-power-plants'),
+    link('industrialFacilities', '/industries/industrial-facilities'),
+    link('energyDistribution', '/industries/energy-distribution'),
+    link('oilGas', '/industries/oil-and-gas'),
+    link('waterSystems', '/industries/water-and-wastewater'),
+  ],
+  INDUSTRIES_PATH,
+);
 
 /** Ürünlerimiz: menüde açılır grup, `/products` sayfasında kategori listesi. */
 export const PRODUCTS_NAV: NavGroupNode = group(
@@ -77,14 +92,7 @@ export const MAIN_NAV: NavNode[] = [
     link('gallery', GALLERY_PATH),
     link('certificates', CERTIFICATES_PATH),
   ]),
-  group('industries', [
-    link('solarPlants', '/industries/solar-power-plants'),
-    link('biomassPlants', '/industries/biomass-power-plants'),
-    link('industrialFacilities', '/industries/industrial-facilities'),
-    link('energyDistribution', '/industries/energy-distribution'),
-    link('oilGas', '/industries/oil-and-gas'),
-    link('waterSystems', '/industries/water-and-wastewater'),
-  ]),
+  INDUSTRIES_NAV,
   PRODUCTS_NAV,
   group('projects', [link('projectList', PROJECTS_PATH), link('references', REFERENCES_PATH)]),
   link('eCatalog', CATALOG_PATH),

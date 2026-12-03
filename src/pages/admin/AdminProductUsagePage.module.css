@@ -1,0 +1,286 @@
+/* Ürün kullanım alanları: masaüstünde ürün × lokasyon tablosu, dar ekranda ürün kartları. Lokasyon rengi
+   (--facility-color) yalnızca küçük işaret olarak kullanılır; açık zeminde yazı her zaman zeminin yazı rengindedir. */
+.body {
+  padding-block-end: 0;
+}
+
+.draft {
+  justify-self: start;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-admin-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.45;
+  color: var(--surface-fg);
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  border-inline-start: 3px solid var(--color-accent);
+}
+
+.dot {
+  flex: none;
+  display: inline-block;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background: var(--facility-color);
+  /* Açık renkli lokasyonlar (havalimanı) beyaz zeminde kaybolmasın. */
+  box-shadow: 0 0 0 1px rgb(11 12 13 / 0.28);
+}
+
+.parent {
+  display: block;
+  font-size: var(--text-admin-eyebrow);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--surface-muted);
+}
+
+/* Tablo: ilk sütun ve başlık satırı kayarken yerinde kalır. */
+.tableWrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  /* Kendi içinde kayar: başlık satırı görünür kalır. */
+  max-block-size: max(24rem, 68svh);
+  border: 1px solid var(--surface-line);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-admin-small);
+}
+
+.table th,
+.table td {
+  border-block-end: 1px solid var(--surface-line);
+}
+
+.productHead,
+.facilityHead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: var(--space-sm) var(--space-xs);
+  font-weight: var(--weight-medium);
+  text-align: center;
+  vertical-align: bottom;
+  background: var(--surface-bg);
+}
+
+.facilityHead {
+  min-inline-size: 5.5rem;
+  line-height: 1.25;
+}
+
+.facilityHead .dot {
+  display: block;
+  margin: 0 auto var(--space-xs);
+}
+
+.productHead {
+  inset-inline-start: 0;
+  z-index: 2;
+  text-align: start;
+  padding-inline: var(--space-sm);
+}
+
+.productCell {
+  position: sticky;
+  inset-inline-start: 0;
+  min-inline-size: 15rem;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-admin-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  text-align: start;
+  background: var(--surface-bg);
+  border-inline-end: 1px solid var(--surface-line);
+}
+
+.productCell[data-child] {
+  padding-inline-start: calc(var(--space-sm) + var(--space-md));
+}
+
+.checkCell {
+  padding: 0;
+  text-align: center;
+}
+
+/* Hücrenin tamamı tıklanır (en az 44 px). */
+.checkLabel {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--touch-target);
+  cursor: pointer;
+}
+
+.checkbox {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.totalCell {
+  padding: var(--space-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--surface-muted);
+}
+
+.table tfoot th,
+.table tfoot td {
+  border-block-end: 0;
+}
+
+/* Kartlar yalnızca dar ekranda. */
+.cards {
+  display: none;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--surface-line);
+}
+
+.cardHead {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  font-size: var(--text-admin-body);
+  font-weight: var(--weight-display);
+  line-height: 1.3;
+}
+
+.cardCount {
+  flex: none;
+  font-size: var(--text-admin-small);
+  color: var(--surface-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.chip {
+  display: inline-flex;
+  gap: var(--space-xs);
+  align-items: center;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-sm);
+  font-size: var(--text-admin-small);
+  color: var(--surface-muted);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-sm);
+}
+
+.chip[aria-pressed='true'] {
+  font-weight: var(--weight-medium);
+  color: var(--surface-fg);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Kaydetme çubuğu: sayfanın altına yapışık. */
+.actionBar {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+  justify-content: flex-end;
+  margin-inline: calc(var(--gutter) * -1) calc(max(var(--gutter), env(safe-area-inset-right)) * -1);
+  padding: var(--space-sm) max(var(--gutter), env(safe-area-inset-right))
+    calc(var(--space-sm) + env(safe-area-inset-bottom)) var(--gutter);
+  background: var(--surface-bg);
+  border-block-start: 1px solid var(--surface-line);
+}
+
+.actionStatus,
+.actionError {
+  flex: 1 1 14rem;
+  font-size: var(--text-admin-small);
+  font-weight: var(--weight-medium);
+}
+
+.actionStatus:empty,
+.actionError:empty {
+  display: none;
+}
+
+.actionError {
+  color: var(--color-error);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .checkCell:hover {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+
+  .chip:not(:disabled):hover {
+    border-color: var(--surface-fg);
+  }
+}
+
+/* Dar ekran: tablo yerine kartlar. */
+@media (max-width: 899.98px) {
+  .tableWrap {
+    display: none;
+  }
+
+  .cards {
+    display: grid;
+  }
+
+  .actions {
+    inline-size: 100%;
+  }
+
+  .actions button {
+    flex: 1 1 auto;
+  }
+}

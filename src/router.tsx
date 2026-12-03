@@ -4,6 +4,7 @@ import {
   ADMIN_BASE_PATH,
   ADMIN_CERTIFICATES_PATH,
   ADMIN_GALLERY_PATH,
+  ADMIN_PRODUCT_USAGE_PATH,
   ADMIN_PROJECTS_PATH,
   ADMIN_REFERENCES_PATH,
   ADMIN_STATS_PATH,
@@ -14,12 +15,14 @@ import {
   CONTACT_PATH,
   GALLERY_PATH,
   HOME_PATH,
+  INDUSTRIES_PATH,
   NAV_PAGES,
   PRODUCTS_PATH,
   PROJECTS_PATH,
   REFERENCES_PATH,
   SAMPLE_PAGES,
 } from './content/navigation';
+import { isIndustryId } from './content/industries';
 import { isProductId } from './content/products';
 import { localizePath } from './i18n/locale';
 import { HomePage } from './pages/HomePage';
@@ -67,6 +70,11 @@ async function loadAdminReferencesPage() {
   return { Component: AdminReferencesPage };
 }
 
+async function loadAdminProductUsagePage() {
+  const { AdminProductUsagePage } = await import('./pages/admin/AdminProductUsagePage');
+  return { Component: AdminProductUsagePage };
+}
+
 async function loadAdminStatsPage() {
   const { AdminStatsPage } = await import('./pages/admin/AdminStatsPage');
   return { Component: AdminStatsPage };
@@ -80,6 +88,7 @@ const adminRoutes: RouteObject[] = [
   { path: ADMIN_CERTIFICATES_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminCertificatesPage },
   { path: ADMIN_PROJECTS_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminProjectsPage },
   { path: ADMIN_REFERENCES_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminReferencesPage },
+  { path: ADMIN_PRODUCT_USAGE_PATH.slice(ADMIN_BASE_PATH.length + 1), lazy: loadAdminProductUsagePage },
   { path: '*', element: <Navigate to={ADMIN_BASE_PATH} replace /> },
 ];
 
@@ -113,6 +122,16 @@ async function loadProductPage() {
   return { Component: ProductPage };
 }
 
+async function loadIndustriesPage() {
+  const { IndustriesPage } = await import('./pages/IndustriesPage');
+  return { Component: IndustriesPage };
+}
+
+async function loadIndustryPage() {
+  const { IndustryPage } = await import('./pages/IndustryPage');
+  return { Component: IndustryPage };
+}
+
 async function loadCertificatesPage() {
   const { CertificatesPage } = await import('./pages/CertificatesPage');
   return { Component: CertificatesPage };
@@ -131,6 +150,8 @@ const pageRoutes: RouteObject[] = NAV_PAGES.map(({ id, path, labelKey }) => {
   if (path === REFERENCES_PATH) return { path: routePath, lazy: loadReferencesPage };
   if (path === PRODUCTS_PATH) return { path: routePath, lazy: loadProductsPage };
   if (isProductId(id)) return { path: routePath, lazy: loadProductPage };
+  if (path === INDUSTRIES_PATH) return { path: routePath, lazy: loadIndustriesPage };
+  if (isIndustryId(id)) return { path: routePath, lazy: loadIndustryPage };
   const sample = SAMPLE_PAGES.find((page) => page.path === path);
   if (sample?.key === 'knowledgeCenter') return { path: routePath, lazy: loadKnowledgePage };
   if (sample) return { path: routePath, element: <SectionPage navKey={sample.key} /> };

@@ -1,0 +1,239 @@
+{
+  "index": {
+    "label": "Sektörler",
+    "lead": "Enerji üretiminden sanayiye, sudan petrol ve gaza; her sektörün kendine özgü ihtiyaçlarına göre planlanan elektrik altyapıları.",
+    "countLabel": "sektör",
+    "explore": "İncele"
+  },
+  "rail": {
+    "intro": "Giriş",
+    "approach": "Yaklaşım",
+    "gallery": "Sahadan",
+    "faq": "S.S.S",
+    "contact": "İletişim"
+  },
+  "position": "Sektör {{current}} / {{total}}",
+  "approachLabel": "Yaklaşımımız",
+  "galleryHeading": "Sahadan kareler",
+  "photoAlt": "{{industry}}, {{index}}. fotoğraf",
+  "openPhoto": "{{index}}. fotoğrafı büyüt",
+  "faqHeading": "Sık sorulan sorular",
+  "contactCta": {
+    "heading": "Projenizi birlikte planlayalım",
+    "text": "Tesisinizi ve ihtiyacınızı anlatın, ekibimiz size dönsün.",
+    "action": "İletişime geçin"
+  },
+  "nextIndustry": "Sonraki Sektör",
+  "items": {
+    "solarPlants": {
+      "lead": "GES panoları, güneş enerjisi santrallerinin kalbidir. Ergu Enerji, güvenli elektrik akışı ve yüksek verimlilik için projelere özel tasarlanmış panolar sunar. Dayanıklı yapısı, uzun ömürlü kullanımı ve kolay entegrasyon özellikleriyle enerji yatırımlarınızın sürdürülebilirliğini garanti altına alır.",
+      "summary": "Güneş enerjisi sistemlerinin güvenli ve verimli çalışması için GES panoları.",
+      "approach": {
+        "paragraph": "Ergu Enerji, güneş enerjisi sistemlerinin güvenli ve verimli çalışması için yüksek kaliteli GES panoları üretir ve kurar.",
+        "items": [
+          { "title": "Güvenilir Altyapı", "text": "Elektrik akışını kontrol eden dayanıklı pano sistemleri." },
+          { "title": "Uzun Ömürlü Kullanım", "text": "Yüksek kaliteli malzeme ve mühendislik garantisi." },
+          { "title": "Maksimum Verim", "text": "Güneşten elde edilen enerjiyi en etkin şekilde dağıtır." },
+          { "title": "Kolay Entegrasyon", "text": "Farklı güç sistemleriyle uyumlu çözümler." }
+        ]
+      },
+      "faq": [
+        {
+          "question": "GES panosu nedir?",
+          "answer": "GES panosu, güneş panellerinden üretilen elektriği güvenli ve düzenli şekilde sisteme aktaran kontrol merkezidir."
+        },
+        {
+          "question": "GES panosu neden önemlidir?",
+          "answer": "Elektrik akışını düzenler, aşırı yüklenmeyi önler ve sistemin güvenli çalışmasını sağlar."
+        },
+        {
+          "question": "GES panoları hangi özelliklere sahip olmalı?",
+          "answer": "Yüksek kalite standartlarında üretilmiş, dayanıklı, güvenlik sertifikalı ve kolay bakım yapılabilir olmalıdır."
+        },
+        {
+          "question": "Ergu Enerji’nin farkı nedir?",
+          "answer": "Ergu Enerji, proje ihtiyaçlarına özel tasarlanmış, verimliliği artıran ve uzun ömürlü GES panoları sunar."
+        }
+      ]
+    },
+    "biomassPlants": {
+      "lead": "Biyokütle santralleri, biyolojik atıkları fiziksel olarak yakarak enerji elde eder; doğada çürüyerek yok olacak biyolojik atıkları enerjiye dönüştürür. Biyokütle, hem kentsel atıkların enerji üretiminde kullanılmasını sağlar hem de atıkların istiflenme sorununa çözüm getirir.",
+      "summary": "Organik atıkları enerjiye dönüştüren modern biyokütle santralleri.",
+      "approach": {
+        "paragraph": "Ergu Enerji, organik atıkları enerjiye dönüştüren modern biyokütle santralleri ile hem çevreyi korur hem de sürdürülebilir enerji üretir.",
+        "items": [
+          { "title": "Atıktan Enerji Üretimi", "text": "Tarım, gıda ve orman atıkları elektrik enerjisine dönüşür." },
+          { "title": "Sıfır Atık Yaklaşımı", "text": "Çevre dostu süreçlerle doğal kaynaklar korunur." },
+          { "title": "Yüksek Verimlilik", "text": "Modern teknolojilerle maksimum enerji dönüşümü." },
+          { "title": "Yerel Ekonomiye Katkı", "text": "Bölgesel atıkların değerlendirilmesiyle yeni değer yaratılır." }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Biyokütle enerjisi nedir?",
+          "answer": "Biyokütle; bitkisel ve hayvansal atıkların enerjiye dönüştürülmesiyle elde edilen yenilenebilir bir enerji kaynağıdır. Hem çevre dostudur hem de atıkları değerlendirir."
+        },
+        {
+          "question": "Biyokütle santralleri nasıl çalışır?",
+          "answer": "Organik atıklar özel tesislerde yakılır veya işlenir, bu süreçte ortaya çıkan ısıdan elektrik üretilir."
+        },
+        {
+          "question": "Biyokütle enerjisinin avantajları nelerdir?",
+          "answer": "Atıkları enerjiye dönüştürerek çevre kirliliğini azaltır, sürdürülebilir enerji sağlar ve yerel ekonomiye katkıda bulunur."
+        },
+        {
+          "question": "Hangi sektörler biyokütle enerjisinden faydalanabilir?",
+          "answer": "Tarım, hayvancılık, gıda ve orman ürünleri gibi organik atık üreten tüm sektörler biyokütle santralleri için uygundur."
+        },
+        {
+          "question": "Ergu Enerji bu alanda ne sunuyor?",
+          "answer": "Ergu Enerji, biyokütle santrallerinde modern teknoloji kullanarak yüksek verimlilik, düşük emisyon ve çevre dostu çözümler sağlar."
+        }
+      ]
+    },
+    "industrialFacilities": {
+      "lead": "Ergu Enerji, endüstriyel fabrikalara özel enerji çözümleri sunarak yüksek tüketim gereksinimlerini karşılar. Verimli, güvenilir ve sürdürülebilir sistemlerle işletmelerin maliyetlerini azaltırken kesintisiz üretim süreçlerine destek olur.",
+      "summary": "Sanayi tesisleri için özel tasarlanmış enerji çözümleri.",
+      "approach": {
+        "paragraph": "Sanayi tesisleri için özel tasarlanmış enerji çözümleriyle üretim süreçlerini güvence altına alıyoruz.",
+        "items": [
+          { "title": "Yüksek Kapasiteli Sistemler", "text": "Fabrika ölçeğine uygun enerji altyapıları." },
+          { "title": "Kesintisiz Üretim", "text": "Güvenilir enerji akışıyla duraksız operasyon." },
+          { "title": "Maliyet Optimizasyonu", "text": "Enerji giderlerini düşüren verimli çözümler." },
+          { "title": "Sürdürülebilirlik", "text": "Çevre dostu teknolojilerle uzun vadeli katkı." }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Endüstriyel fabrikalar için enerji çözümleri neden önemlidir?",
+          "answer": "Yüksek enerji tüketen tesislerde verimli ve güvenilir enerji altyapısı, üretim sürekliliği için kritik öneme sahiptir."
+        },
+        {
+          "question": "Ergu Enerji fabrikalara ne tür çözümler sunuyor?",
+          "answer": "Güneş enerjisi, biyokütle, akıllı dağıtım sistemleri ve özel projelendirilmiş enerji altyapılarıyla sanayiye yönelik çözümler sağlıyoruz."
+        },
+        {
+          "question": "Enerji maliyetlerini düşürmek mümkün mü?",
+          "answer": "Evet. Modern teknolojiler ve enerji verimliliği odaklı çözümler sayesinde işletme maliyetleri ciddi oranda azaltılır."
+        },
+        {
+          "question": "Çevreye katkısı var mı?",
+          "answer": "Kesinlikle. Yenilenebilir enerjiye dayalı sistemler hem karbon ayak izini küçültür hem de sürdürülebilir üretim sağlar."
+        }
+      ]
+    },
+    "energyDistribution": {
+      "lead": "Elektrik dağıtımı, elektriğin son kullanıcıya ulaştırılmasıdır. Bir dağıtım sisteminin şebekesi elektriği iletim sisteminden tüketiciye ulaştırır. Örnek olarak şebeke; trafo merkezleri, orta gerilim hatları, dağıtım merkezleri, dağıtım transformatörleri, alçak gerilim dağıtım hatları ve bazen ölçü devrelerini kapsar.",
+      "summary": "Güvenilir ve sürdürülebilir enerji dağıtım ve yönetim çözümleri.",
+      "approach": {
+        "paragraph": "Ergu Enerji, güvenilir ve sürdürülebilir enerji dağıtım çözümleri sunar. Müşterilerimizin ihtiyaçlarına özel planlamalarla kesintisiz ve verimli enerji akışını sağlıyoruz.",
+        "items": [
+          { "title": "Akıllı Dağıtım Sistemleri", "text": "Enerji verimliliğini artıran modern altyapı." },
+          { "title": "Kesintisiz Enerji Akışı", "text": "7/24 güvenilir enerji desteği." },
+          { "title": "Maliyet Avantajı", "text": "Daha düşük işletme giderleri için optimize çözümler." },
+          { "title": "Sürdürülebilirlik", "text": "Çevre dostu ve uzun ömürlü enerji yönetimi." }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Enerji dağıtımı nedir?",
+          "answer": "Enerji dağıtımı, üretilen elektriğin güvenli ve kesintisiz şekilde son kullanıcıya ulaştırılması sürecidir. Ergu Enerji bu alanda modern altyapı ve akıllı sistemler kullanır."
+        },
+        {
+          "question": "Kesintisiz enerji nasıl sağlanıyor?",
+          "answer": "Gelişmiş izleme ve yönetim sistemleri sayesinde olası arızalar önceden tespit edilir, böylece enerji akışı sürekli güvence altına alınır."
+        },
+        {
+          "question": "Ergu Enerji’nin dağıtım çözümleri kimlere hitap ediyor?",
+          "answer": "Hem bireysel kullanıcılar (ev ve konutlar) hem de işletmeler ve sanayi kuruluşları için ölçeklenebilir çözümler sunuyoruz."
+        },
+        {
+          "question": "Maliyetler nasıl düşürülüyor?",
+          "answer": "Enerji kayıplarını minimuma indiren teknolojiler ve verimli dağıtım planlaması sayesinde işletme maliyetleri azaltılır."
+        },
+        {
+          "question": "Çevreye katkısı var mı?",
+          "answer": "Evet. Ergu Enerji, yenilenebilir kaynaklarla entegre çalışan dağıtım altyapıları sayesinde hem doğayı korur hem de sürdürülebilir bir gelecek sağlar."
+        }
+      ]
+    },
+    "oilGas": {
+      "lead": "Ergu Enerji, petrol ve gaz sektörüne yönelik enerji çözümleriyle yüksek güvenlik, verimlilik ve kesintisiz güç akışı sağlar. Modern teknolojiler ve sürdürülebilir yaklaşımlarla sektörün zorlu ihtiyaçlarını karşılar.",
+      "summary": "Petrol ve gaz endüstrisi için güvenilir, güçlü ve dayanıklı enerji altyapıları.",
+      "approach": {
+        "paragraph": "Petrol ve gaz endüstrisi için güvenilir, güçlü ve dayanıklı enerji altyapıları sunuyoruz.",
+        "items": [
+          { "title": "Yüksek Güvenlik Standartları", "text": "Riskli ortamlara uygun güvenli sistemler." },
+          { "title": "Kesintisiz Enerji", "text": "Operasyon sürekliliğini garanti eden çözümler." },
+          { "title": "Verimlilik Artışı", "text": "Enerji kayıplarını en aza indiren modern teknolojiler." },
+          { "title": "Uzun Ömürlü Altyapı", "text": "Zorlu çalışma koşullarına dayanıklı tasarımlar." }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Petrol ve gaz sektöründe enerji çözümleri neden kritik?",
+          "answer": "Çünkü kesintisiz enerji, üretim güvenliği ve operasyon sürekliliği için hayati önem taşır."
+        },
+        {
+          "question": "Ergu Enerji bu sektöre nasıl katkı sağlıyor?",
+          "answer": "Yüksek güvenlik standartlarında tasarlanmış, dayanıklı ve verimli enerji altyapılarıyla faaliyetlerin sorunsuz işlemesine destek oluyoruz."
+        },
+        {
+          "question": "Petrol ve gaz için kullanılan sistemler diğer sektörlerden farklı mı?",
+          "answer": "Evet. Bu sektörde kullanılan çözümler yüksek risk faktörlerine karşı ekstra güvenlik ve dayanıklılık kriterlerine sahiptir."
+        },
+        {
+          "question": "Sürdürülebilirlik bu alanda mümkün mü?",
+          "answer": "Evet. Verimliliği artıran çözümler, emisyonları azaltır ve çevre dostu bir enerji yönetimine katkı sağlar."
+        }
+      ]
+    },
+    "waterSystems": {
+      "lead": "Atık su arıtma tesisleri, insanlar tarafından kullanılan suların, endüstriyel faaliyetler sonucu oluşan atık suların ve yağmur sularının toplanması, arıtılması ve tekrar kullanıma hazır hale getirilmesi için kullanılan tesislerdir.",
+      "summary": "Pompaj, arıtma ve dağıtım süreçleri için otomasyon ve elektrik altyapısı.",
+      "approach": {
+        "paragraph": "Belediyeler, endüstriyel tesisler ve tarımsal işletmeler için suyun verimli yönetimi hayati önem taşır. Ergu Enerji, su ve atık su sistemlerinizin pompaj, arıtma ve dağıtım süreçleri için özel otomasyon ve elektrik altyapı çözümleri sunar. Enerjinizi en verimli şekilde kullanarak su yönetimi operasyonlarınızı kesintisiz ve güvenilir hale getiriyoruz.",
+        "items": [
+          {
+            "title": "Pompa ve Motor Otomasyonu",
+            "text": "Su pompalarınız için geliştirdiğimiz akıllı sürücü (MCC) panoları ile enerji tüketiminizi optimize ediyor, arıza riskini azaltıyoruz."
+          },
+          {
+            "title": "SCADA ve Uzaktan İzleme",
+            "text": "Su seviyeleri, basınç ve akış gibi kritik verileri tek bir merkezden anlık olarak izlemenizi sağlayan SCADA sistemleri kuruyoruz."
+          },
+          {
+            "title": "Enerji Verimliliği Çözümleri",
+            "text": "Atık su arıtma tesisleriniz ve pompaj istasyonlarınız için enerji maliyetlerinizi düşüren, reaktif güç kontrolü sağlayan akıllı panolar tasarlıyoruz."
+          },
+          {
+            "title": "Kesintisiz ve Güvenilir Çalışma",
+            "text": "Olası elektrik kesintilerine karşı geliştirdiğimiz transfer panoları ve otomasyon senaryoları ile su yönetimi sistemlerinizin 7/24 çalışmasını garanti ediyoruz."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Mevcut pompa sistemimizi daha verimli hale getirebilir misiniz?",
+          "answer": "Evet. Uzman ekibimiz mevcut sisteminizi analiz ederek motor sürücülü (MCC) akıllı panolar ile modernizasyon yapar. Bu panolar, pompaların ihtiyaç duyulduğu kadar güç tüketmesini sağlayarak %30'a varan enerji tasarrufu elde etmenize ve ekipman ömrünü uzatmanıza olanak tanır."
+        },
+        {
+          "question": "SCADA sistemi kurmak bize ne gibi avantajlar sağlar?",
+          "answer": "SCADA (Merkezi Denetleme ve Veri Toplama) sistemi ile tüm su depolarınızın, pompa istasyonlarınızın ve arıtma tesislerinizin durumunu (su seviyesi, basınç, motor durumu, arıza bilgisi vb.) tek bir ekrandan anlık olarak izleyebilirsiniz. Bu sayede arızalara anında müdahale edebilir, personel ihtiyacını azaltabilir ve operasyonel verimliliği en üst düzeye çıkarabilirsiniz."
+        },
+        {
+          "question": "Elektrik kesintilerinde su sistemlerimizin çalışmaya devam etmesi mümkün mü?",
+          "answer": "Kesinlikle. Kurulumunu yaptığımız transfer (şebeke/jeneratör) panoları ve otomasyon senaryoları sayesinde, bir elektrik kesintisi anında jeneratörleriniz otomatik olarak devreye girer. Bu sistem, su temini veya atık su yönetimi gibi kritik operasyonlarınızın kesintiye uğramasını engeller."
+        },
+        {
+          "question": "Atık su arıtma tesislerinde enerji maliyetlerini nasıl düşürebiliriz?",
+          "answer": "Atık su arıtma tesisleri, genellikle yüksek enerji tüketen havalandırma (blower) ve pompa sistemlerine sahiptir. Bu sistemler için özel olarak tasarladığımız otomasyon ve kompanzasyon panoları, reaktif güç tüketimini kontrol altına alarak ceza ödemenizi engeller ve genel enerji giderlerinizi önemli ölçüde azaltır."
+        },
+        {
+          "question": "Projelendirme ve kurulum hizmetleriniz hangi bölgeleri kapsıyor?",
+          "answer": "Ergu Enerji olarak Türkiye'nin her bölgesindeki belediyelere, organize sanayi bölgelerine (OSB), endüstriyel tesislere ve tarımsal sulama birliklerine projelendirme, montaj ve devreye alma hizmetleri sunmaktayız. Keşif ve projelendirme için bizimle iletişime geçmeniz yeterlidir."
+        }
+      ]
+    }
+  }
+}

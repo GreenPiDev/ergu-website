@@ -18,7 +18,7 @@
       "biomassPlants": "Biyokütle Santralleri",
       "industrialFacilities": "Endüstriyel Fabrikalar",
       "energyDistribution": "Enerji Dağıtım",
-      "oilGas": "Petrol Gaz",
+      "oilGas": "Petrol & Gaz",
       "waterSystems": "Su ve Atık Su Sistemleri",
       "products": "Ürünlerimiz",
       "instrumentTransformers": "Akım ve Gerilim Trafosu",
@@ -118,6 +118,27 @@
         "scienceCenter": "Bilim Merkezi",
         "airport": "Havalimanı"
       }
+    },
+    "facilityProducts": {
+      "eyebrow": "Kullanılan ürünler",
+      "count_one": "{{count}} ürün",
+      "count_other": "{{count}} ürün",
+      "close": "Ürün panelini kapat",
+      "loading": "Ürünler yükleniyor…",
+      "empty": "Bu lokasyon için henüz ürün eklenmedi.",
+      "searchLabel": "Bu lokasyondaki ürünlerde ara",
+      "searchPlaceholder": "Ürün ara",
+      "categoriesLabel": "Kategoriye göre süz",
+      "categoryField": "Kategori",
+      "categoriesSelected_one": "{{count}} kategori seçili",
+      "categoriesSelected_other": "{{count}} kategori seçili",
+      "clearCategories": "Seçimi temizle",
+      "doneCategories": "Tamam",
+      "allCategories": "Tümü",
+      "results_one": "{{count}} ürün bulundu",
+      "results_other": "{{count}} ürün bulundu",
+      "noResults": "Seçiminizle eşleşen ürün bulunamadı.",
+      "clearFilters": "Filtreleri temizle"
     }
   },
   "placeholderPage": {

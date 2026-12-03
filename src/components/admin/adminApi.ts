@@ -51,8 +51,8 @@ export async function adminRequest<T>(path: string, init: RequestInit = {}): Pro
   return body as T;
 }
 
-/** JSON gövdeli istek: POST, PATCH, DELETE. */
-export function sendAdminJson<T>(method: 'POST' | 'PATCH' | 'DELETE', path: string, data?: unknown): Promise<T> {
+/** JSON gövdeli istek: POST, PUT, PATCH, DELETE. */
+export function sendAdminJson<T>(method: 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, data?: unknown): Promise<T> {
   return adminRequest<T>(path, {
     method,
     headers: { 'Content-Type': 'application/json' },

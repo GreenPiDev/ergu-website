@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 
 // Sayfa geçişi perdesi, yeni sayfadaki bekletmeler bitene kadar kalkmaz (ör. ana sayfadaki 3D şehir).
 const holds = new Set<symbol>();
@@ -49,4 +49,18 @@ export function usePageRevealHold(isReady: boolean, maxMs = MAX_HOLD_MS) {
       release();
     };
   }, [isReady, maxMs]);
+}
+
+// Perde ekrandayken `<html data-page-curtain>` taşır (PageTransition: gelirken, beklerken ve kalkarken).
+function subscribeCurtain(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-page-curtain'] });
+  return () => observer.disconnect();
+}
+
+const isCurtainUp = () => document.documentElement.dataset.pageCurtain === 'true';
+
+/** Sayfa geçişi perdesi ekranda mı. Ağır sahneler, başka sayfaya gidilirken perde gelince çizimi durdurur. */
+export function usePageCurtain(): boolean {
+  return useSyncExternalStore(subscribeCurtain, isCurtainUp);
 }

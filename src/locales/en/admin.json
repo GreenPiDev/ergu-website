@@ -30,7 +30,8 @@
     "gallery": "Photo Gallery",
     "certificates": "Certificates",
     "projects": "Projects",
-    "references": "References"
+    "references": "References",
+    "productUsage": "Product Usage Areas"
   },
   "account": {
     "viewSite": "Open site",
@@ -346,6 +347,43 @@
       "unreadable": "This file could not be read. Try a JPEG, PNG or WebP image.",
       "uploadIncomplete": "The upload could not be completed. Please try again.",
       "notFound": "Reference not found; it may have been deleted in another session.",
+      "unknown": "The action could not be completed. Check your connection and try again."
+    }
+  },
+  "productUsage": {
+    "eyebrow": "Content",
+    "title": "Product Usage Areas",
+    "lead": "Choose which products are listed in the panel that opens when a location is clicked in the 3D city on the home page. Parent products with sub-products (e.g. Low Voltage Distribution Panels) are listed automatically at locations where one of their sub-products is selected.",
+    "draftNotice": "Not saved yet: the site shows a draft mapping prepared from industry practice. Adjust it to the version approved by the company and save.",
+    "lastSaved": "Last saved: {{date}}",
+    "tableCaption": "Locations where products are used",
+    "productColumn": "Product",
+    "columnTotal": "Products at location",
+    "cellLabel": "{{product}}: {{facility}}",
+    "facilityCount_one": "{{count}} location",
+    "facilityCount_other": "{{count}} locations",
+    "save": "Save",
+    "saving": "Saving…",
+    "revert": "Discard changes",
+    "loadDraft": "Load draft",
+    "status": {
+      "loading": "Loading mapping…",
+      "retry": "Try again",
+      "dirty": "You have unsaved changes.",
+      "saved": "Changes saved. They appear on the site within a minute.",
+      "draftLoaded": "Draft loaded. Save to publish it on the site.",
+      "reverted": "Changes discarded."
+    },
+    "leave": {
+      "title": "You have unsaved changes",
+      "body": "If you leave this page, your changes will be lost.",
+      "stay": "Stay on page",
+      "confirm": "Leave without saving",
+      "close": "Close"
+    },
+    "errors": {
+      "storageNotConfigured": "Data storage is not configured yet. Contact the site administrator.",
+      "sessionExpired": "Your session has expired. Refresh the page and sign in again.",
       "unknown": "The action could not be completed. Check your connection and try again."
     }
   },

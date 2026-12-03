@@ -118,6 +118,27 @@
         "scienceCenter": "Science Centre",
         "airport": "Airport"
       }
+    },
+    "facilityProducts": {
+      "eyebrow": "Products in use",
+      "count_one": "{{count}} product",
+      "count_other": "{{count}} products",
+      "close": "Close product panel",
+      "loading": "Loading products…",
+      "empty": "No products have been added for this location yet.",
+      "searchLabel": "Search products at this location",
+      "searchPlaceholder": "Search products",
+      "categoriesLabel": "Filter by category",
+      "categoryField": "Category",
+      "categoriesSelected_one": "{{count}} category selected",
+      "categoriesSelected_other": "{{count}} categories selected",
+      "clearCategories": "Clear selection",
+      "doneCategories": "Done",
+      "allCategories": "All",
+      "results_one": "{{count}} product found",
+      "results_other": "{{count}} products found",
+      "noResults": "No products match your filters.",
+      "clearFilters": "Clear filters"
     }
   },
   "placeholderPage": {

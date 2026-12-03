@@ -13,6 +13,7 @@ export const STATS_PAGES = [
   '/e-catalog',
   '/projects',
   '/references',
+  '/industries',
   '/industries/solar-power-plants',
   '/industries/biomass-power-plants',
   '/industries/industrial-facilities',

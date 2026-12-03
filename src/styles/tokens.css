@@ -103,6 +103,14 @@
   --text-products-name: clamp(1.5rem, 1.05rem + 1.9vw, 3.25rem);
   /* Ürünler: hero'nun altındaki ince kategori şeridinde kategori adı (Saira, dar kesim, büyük harf). */
   --text-products-overview-name: clamp(0.9375rem, 0.86rem + 0.3vw, 1.1875rem);
+  /* Endüstri panelleri: sektör adı ve Saira ile sıra numarası; kısa ekranda da panele sığsın diye yüksekliğe bağlı. */
+  --text-industry-name: min(clamp(2.25rem, 1.2rem + 4.4vw, 6.5rem), 11svh);
+  --text-industry-number: min(clamp(3.5rem, 2rem + 6vw, 9rem), 15svh);
+  /* Sektör sayfası: giriş paragrafı ve yaklaşım cümlesi büyük yazılır. */
+  --text-industry-lead: clamp(1.375rem, 1rem + 1.6vw, 2.75rem);
+  /* Sektör sayfası: yaklaşım maddelerinin numarası (Saira) ve sonraki sektör bandındaki ad. */
+  --text-industry-pillar-number: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
+  --text-industry-next: min(clamp(2.5rem, 1.2rem + 5.4vw, 7.5rem), 14svh);
   /* Footer'daki imza ve ajans yazısı: Saira'nın dar kesimi, büyük harf. */
   --text-footer: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
   /* Telefonda imza ve ajans yan yana sığsın diye bir tık küçük. */
@@ -113,6 +121,10 @@
   /* Gönder düğmesi beyaz ve vurgu rengi arasında 3:1 kontrastlıdır; AA için en az 24 px (büyük metin). */
   --text-submit: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
   --text-facility: clamp(0.8125rem, 0.7rem + 0.28vw, 1.0625rem);
+  /* Ana sayfadaki lokasyon ürün paneli: lokasyon adı, ürün satırı ve küçük yazılar (kategori, sayı, çipler). */
+  --text-facility-panel-title: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
+  --text-facility-panel-item: clamp(1rem, 0.94rem + 0.22vw, 1.1875rem);
+  --text-facility-panel-small: clamp(0.8125rem, 0.78rem + 0.12vw, 0.9375rem);
   /* Yönetim paneli: sade, okunaklı bir çalışma arayüzü. */
   --text-admin-display: clamp(3rem, 1.6rem + 6vw, 8.5rem);
   --text-admin-title: clamp(2.25rem, 1.6rem + 2.6vw, 4.5rem);
@@ -133,6 +145,9 @@
   --space-lg: clamp(2rem, 1.5rem + 2vw, 4rem);
   --gutter: clamp(1rem, 2.4vw, 2.5rem);
   --header-height: clamp(4rem, 3.5rem + 1.5vw, 5.5rem);
+  /* Geniş düzende bandın altındaki e-posta ve telefon satırları (Header.module.css › .contact) ve alt kenarları. */
+  --header-contact-row: 1.75rem;
+  --header-contact-bottom: calc(var(--header-height) - var(--space-sm) + 2 * var(--header-contact-row));
   /*
    * Sayfa hero'su header'ın üstüne biner. Masaüstü ve tablette ekranın %27'si, telefonda biraz daha alçaktır. Arka plan
    * görseli her cihazda üçte birlik kutuda kadrajlanır, bantta yalnızca altı kesilir.
@@ -148,6 +163,11 @@
   --size-index-preview: clamp(15rem, 10rem + 9vw, 24rem);
   --size-index-thumb: clamp(4.5rem, 3.8rem + 2vw, 6rem);
   --rail-width: 4.5rem;
+  /* Ana sayfadaki lokasyon ürün paneli: yan panel genişliği, telefonda alttan açılan panelin yüksekliği ve satırdaki
+     küçük ürün görselinin genişliği (4:3). */
+  --facility-panel-width: min(28rem, max(21rem, 30vw));
+  --facility-panel-sheet-height: 60svh;
+  --facility-panel-thumb: clamp(3.75rem, 3.4rem + 1vw, 4.5rem);
   /* Galerinin alt şeridindeki küçük görsellerin yüksekliği. */
   --gallery-thumb-height: min(clamp(3.5rem, 2.9rem + 1.6vw, 5rem), max(var(--touch-target), 9svh));
   --gallery-arrow-size: clamp(3rem, 2.6rem + 1.2vw, 4rem);

@@ -28,7 +28,7 @@
  */
 .contact {
   /* Görünen satır yüksekliği; dokunma alanı aşağıdaki ::before ile 44 px'e tamamlanır. */
-  --contact-row: 1.75rem;
+  --contact-row: var(--header-contact-row);
 
   position: relative;
   z-index: 1;

@@ -240,21 +240,40 @@ export function createAtmosphere(
   }
 
   // Şehir durağandır, gölge haritası her karede değil yalnızca odak değişince yeniden çizilir (kare süresinde büyük kazanç).
+  // Uçuşta, yakınlaşmada ve kaydırmada odak her karede değişir. Bu yüzden gölge alanı basamaklarla ilerler: boyu
+  // SHADOW_SIZE_STEP oranlı basamaklarla (hep gereken boydan büyük), merkezi alanın SHADOW_SNAP payı kadar ızgarayla
+  // değişir. Harita da en fazla SHADOW_MIN_FRAMES karede bir yeniden çizilir. Masaüstünde 4096 px'lik haritanın tüm şehri
+  // yeniden çizmesi karenin en pahalı işiydi; uçuş boyunca bu artık her karede değil birkaç karede bir olur. Gölgeler
+  // dünyada sabittir, yalnızca kapsadıkları alan kayar: geniş tutulan alanda basamaklar görünmez.
+  const SHADOW_MIN_HALF = 260;
+  const SHADOW_MAX_HALF = 2600;
+  const SHADOW_SIZE_STEP = 1.12;
+  const SHADOW_SNAP = 0.1;
+  const SHADOW_MIN_FRAMES = 4;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   const shadowTarget = new THREE.Vector3();
-  const lastFocus = new THREE.Vector4(NaN);
+  const lastFocus = new THREE.Vector3(NaN);
+  let framesSinceShadow = Infinity;
   function focusShadows(target: THREE.Vector3, distance: number) {
     cityUniforms.uDpr.value = renderer.getPixelRatio();
     fog.density = fogK / distance;
     cityUniforms.uFogD.value = fog.density;
+    framesSinceShadow += 1;
     // Alçak kamerada kadraj hedefin çok ötesine uzanır, gölge alanı buna göre geniş tutulur.
-    const half = THREE.MathUtils.clamp(distance * 0.95, 260, 2600);
-    if (lastFocus.x === target.x && lastFocus.y === target.z && lastFocus.z === half) return;
-    lastFocus.set(target.x, target.z, half, 0);
+    const needed = THREE.MathUtils.clamp(distance * 0.95, SHADOW_MIN_HALF, SHADOW_MAX_HALF);
+    const steps = Math.ceil(Math.log(needed / SHADOW_MIN_HALF) / Math.log(SHADOW_SIZE_STEP) - 1e-6);
+    const half = Math.min(SHADOW_MIN_HALF * SHADOW_SIZE_STEP ** steps, SHADOW_MAX_HALF);
+    const snap = half * SHADOW_SNAP;
+    const x = Math.round(target.x / snap) * snap;
+    const z = Math.round(target.z / snap) * snap;
+    if (lastFocus.x === x && lastFocus.y === z && lastFocus.z === half) return;
+    // Değişiklik bekler, sonraki karelerde uygulanır (hareket durunca da son hal mutlaka çizilir).
+    if (framesSinceShadow < SHADOW_MIN_FRAMES) return;
+    framesSinceShadow = 0;
+    lastFocus.set(x, z, half);
     renderer.shadowMap.needsUpdate = true;
-    shadowTarget.copy(target);
-    shadowTarget.y = 0;
+    shadowTarget.set(x, 0, z);
     sun.target.position.copy(shadowTarget);
     sun.position.copy(shadowTarget).addScaledVector(sunDir, 4000);
     const camera = sun.shadow.camera;
@@ -1873,6 +1892,13 @@ export class CameraDirector {
   private azimuthReturn: { goal: number; velocity: number } | null = null;
   // Tesis kadrajının mesafesi ekran oranına bağlı: odak ya da oran değişince yeniden hesaplanır.
   private focusDistance = 0;
+  // Ekranın bir kenarını kaplayan panel (ana sayfadaki ürün paneli): sahne kalan alanın ortasına kayar. Değerler ekran
+  // oranıdır (x sağdan, y alttan kaplanan payın yarısı). Uçuşla aynı yumuşaklıkta süzülür.
+  private readonly frameShift: readonly [DampState, DampState] = [
+    { value: 0, velocity: 0 },
+    { value: 0, velocity: 0 },
+  ];
+  private readonly frameShiftGoal = new THREE.Vector2();
   private readonly probe = new THREE.PerspectiveCamera();
   private readonly targetVector = new THREE.Vector3();
   private aspect = POSTER_ASPECT;
@@ -1949,6 +1975,21 @@ export class CameraDirector {
         state.value = value;
         state.velocity = 0;
       }
+      this.apply();
+    }
+  }
+
+  /**
+   * Ekranın sağdan ve alttan panelle kaplanan oranı (0..1). Sahnenin merkezi, kalan alanın ortasına kayar: seçili tesis
+   * panelin altında kalmaz. Kaydırma izdüşümle yapılır (`setViewOffset`), kamera yerinden oynamaz, seçim ışınları da
+   * aynı izdüşümü kullandığı için doğru kalır. instant: süzülmeden.
+   */
+  setFrameInset(right: number, bottom: number, instant = false) {
+    this.frameShiftGoal.set(THREE.MathUtils.clamp(right, 0, 0.9) / 2, THREE.MathUtils.clamp(bottom, 0, 0.9) / 2);
+    if (instant) {
+      this.frameShift[0].value = this.frameShiftGoal.x;
+      this.frameShift[1].value = this.frameShiftGoal.y;
+      for (const state of this.frameShift) state.velocity = 0;
       this.apply();
     }
   }
@@ -2153,6 +2194,8 @@ export class CameraDirector {
     smoothDamp(this.pan[0], this.panGoal.x, ZOOM_SMOOTH, dt);
     smoothDamp(this.pan[1], this.panGoal.y, ZOOM_SMOOTH, dt);
     smoothDamp(this.pan[2], this.panGoal.z, ZOOM_SMOOTH, dt);
+    smoothDamp(this.frameShift[0], this.frameShiftGoal.x, FLIGHT_SMOOTH, dt);
+    smoothDamp(this.frameShift[1], this.frameShiftGoal.y, FLIGHT_SMOOTH, dt);
     this.apply();
   }
 
@@ -2180,6 +2223,14 @@ export class CameraDirector {
     camera.near = Math.max(1, dist * NEAR_RATIO * Math.min(1, dist / NEAR_FADE_DISTANCE));
     camera.far = dist + 14000;
     camera.lookAt(target);
+    // Panel payı: izdüşüm penceresi kaydırılır, pay yokken kapatılır. `setViewOffset` kameranın en-boy oranını
+    // `fullWidth / fullHeight` yapar: tam boy ekranın oranıyla verilir (yükseklik 1, genişlik oran), yoksa görüntü
+    // çarpılır. Oran her karede yeniden yazılır, pencere kapanınca da doğru kalır.
+    camera.aspect = this.aspect;
+    const [shiftX, shiftY] = [this.frameShift[0].value, this.frameShift[1].value];
+    if (Math.abs(shiftX) > 1e-5 || Math.abs(shiftY) > 1e-5) {
+      camera.setViewOffset(this.aspect, 1, shiftX * this.aspect, shiftY, this.aspect, 1);
+    } else if (camera.view?.enabled) camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
 }

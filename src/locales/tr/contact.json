@@ -105,7 +105,8 @@
       "consent": "Devam etmek için onay vermeniz gerekiyor."
     },
     "prefill": {
-      "product": "{{product}} hakkında teklif almak istiyorum."
+      "product": "{{product}} hakkında teklif almak istiyorum.",
+      "industry": "{{industry}} alanındaki projemiz için teklif almak istiyorum."
     }
   },
   "map": {

@@ -7,6 +7,12 @@
  * metnini, aşağıdaki listeye kimliğini, `PRODUCT_IMAGES` içine görselini ve `shared/stats.ts › STATS_PAGES` listesine yolunu ekle.
  */
 
+import {
+  type FacilityId,
+  type ProductFacilityMap,
+  USAGE_PRODUCT_IDS,
+  type UsageProductId,
+} from '../../shared/productFacilities';
 import type trProducts from '../locales/tr/products.json';
 import { type NavLabelKey, NAV_PAGES, type NavNode, PRODUCTS_NAV } from './navigation';
 
@@ -127,3 +133,48 @@ export function getNextProduct(id: ProductId): ProductLink {
 export function getProductLink(id: string): ProductLink | null {
   return PRODUCT_SEQUENCE.find((item) => item.id === id) ?? null;
 }
+
+/**
+ * Lokasyona bağlanan ürünler (`shared/productFacilities.ts`) ürün kimlikleriyle derlemede karşılaştırılır: listede
+ * olmayan kimlik hata verir, alt ürünü olan ana ürünler dışında listeye eklenmemiş ürün de hata verir.
+ */
+type ParentProductId = 'lowVoltagePanels';
+type AssertNever<T extends never> = T;
+export type UsageProductCoverage = AssertNever<
+  Exclude<UsageProductId, ProductId> | Exclude<ProductId, UsageProductId | ParentProductId>
+>;
+
+function isUsageProductId(id: ProductId): id is UsageProductId {
+  return (USAGE_PRODUCT_IDS as readonly ProductId[]).includes(id);
+}
+
+/** Lokasyonun ürün panelindeki satır: ürün ve bağlı olduğu kategori (kategori kendisi de olabilir). */
+export type FacilityProduct = ProductLink & { category: ProductLink };
+
+/**
+ * Lokasyonda kullanılan ürünler, menüdeki sırayla. Alt ürünü olan ana ürün, alt ürünlerinden biri orada kullanılıyorsa
+ * listeye girer; alt ürünler ana ürünün hemen ardından gelir.
+ */
+export function getFacilityProducts(map: ProductFacilityMap, facility: FacilityId): FacilityProduct[] {
+  const isUsedHere = (id: ProductId) => isUsageProductId(id) && map[id].includes(facility);
+  return PRODUCT_CATEGORIES.flatMap(({ children, ...category }) => {
+    const usedChildren = children.filter((child) => isUsedHere(child.id));
+    const isCategoryUsed = isUsageProductId(category.id) ? isUsedHere(category.id) : usedChildren.length > 0;
+    const items = isCategoryUsed ? [category, ...usedChildren] : usedChildren;
+    return items.map((item) => ({ ...item, category }));
+  });
+}
+
+/** Paneldeki düzenleme satırı: lokasyona bağlanan ürün ve alt ürünse ana ürünün etiketi. */
+export type UsageProductRow = { id: UsageProductId; labelKey: NavLabelKey; parentLabelKey: NavLabelKey | null };
+
+/** Yönetim panelindeki "Ürün Kullanım Alanları" tablosunun satırları, menüdeki sırayla. */
+export const USAGE_PRODUCT_ROWS: UsageProductRow[] = PRODUCT_CATEGORIES.flatMap((category) => {
+  const own: UsageProductRow[] = isUsageProductId(category.id)
+    ? [{ id: category.id, labelKey: category.labelKey, parentLabelKey: null }]
+    : [];
+  const children = category.children.flatMap((child): UsageProductRow[] =>
+    isUsageProductId(child.id) ? [{ id: child.id, labelKey: child.labelKey, parentLabelKey: category.labelKey }] : [],
+  );
+  return [...own, ...children];
+});

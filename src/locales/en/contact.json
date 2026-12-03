@@ -105,7 +105,8 @@
       "consent": "Your consent is required to continue."
     },
     "prefill": {
-      "product": "I would like to request a quote for {{product}}."
+      "product": "I would like to request a quote for {{product}}.",
+      "industry": "I would like to request a quote for our {{industry}} project."
     }
   },
   "map": {

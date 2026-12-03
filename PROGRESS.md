@@ -261,6 +261,25 @@
 - Sahte Redis ile sunucu akışı sınandı (kayıt, doğrulama, `Origin` ve bot kuralları, rapor); gerçek Redis'te ve tarayıcıda denenmedi.
 - **Yayın öncesi:** Vercel'e `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `STATS_PREFIX=ergu` ve yerel `.env.local`'e `STATS_PREFIX=ergu-dev` girilmeli. KVKK/aydınlatma metni yapılınca anonim sayaç cümlesi eklenmeli (firma onayı).
 
+### Şehirde lokasyon ürün paneli ve panelden yönetimi (2026-12-03)
+
+- **İlişki:** ürün ve lokasyon çoka çok, tek kaynak `shared/productFacilities.ts` (lokasyon kimlikleri, lokasyona bağlanan 16 ürün, taslak eşleştirme, okuma/doğrulama). Alt ürünü olan ana ürün (Alçak Gerilim Dağıtım Panoları) bağlanmaz, alt ürünlerinden biri bir lokasyondaysa orada listelenir. Ürün listesi `src/content/products.ts` içinde ürün kimlikleriyle derlemede karşılaştırılır (`UsageProductCoverage`).
+- **Taslak eşleştirme sektör mantığıyla yazıldı, firma onayı bekliyor.** Panelden kaydedilene kadar sitede taslak görünür (panelde uyarı çıkar).
+- **Sunucu:** R2 `product-facilities/index.json` (`server/productFacilities.ts`, ETag'li koşullu yazma). `GET /api/product-facilities` (herkese açık, 60 sn CDN; kayıt veya depo yoksa taslak), `GET|PUT /api/admin/product-facilities` (oturumlu, zod ile tam doğrulama).
+- **Panel:** `/admin-panel/product-usage` "Ürün Kullanım Alanları": masaüstünde ürün × lokasyon tablosu (yapışık başlık ve ürün sütunu, sütun toplamları), 900 px altında ürün kartları ve lokasyon çipleri. Kaydet, değişiklikleri geri al, taslağı yükle; kaydedilmemiş değişiklikte sekme kapatma uyarısı ve panel içi geçişte onay penceresi (`useBlocker`).
+- **Ana sayfa:** lokasyon seçilince (şehirde tıklama veya alttaki buton) `FacilityProducts` açılır: masaüstü/tablette sağda header ile butonlar arasında, dik telefonda alttan (60svh, butonların üstüne biner), yatay telefonda sağda tam boy. Lokasyon adı ve renk çizgisi, ürün sayısı, arama (aktif dilde, aksansız: "sac kosk" → Sac Köşk), birden fazla kategori varsa kategori çipleri, görselli ürün satırları (ürün sayfasına gider). Esc ve kapat düğmesi seçimi kaldırır, odak panele geçer ve kapanınca geri döner. Veri şehir hazır olunca çekilir, hata olursa taslağa düşer.
+- **Kamera:** panel açıkken sahne kalan alanın ortasına süzülür (`CameraDirector.setFrameInset`, `setViewOffset` ile izdüşüm kaydırması; seçim ışınları doğru kalır).
+- Tarayıcıda ve gerçek bucket'ta test edilmedi.
+
+### Endüstri sayfaları (2026-12-03)
+
+- **Menü:** "Endüstri" kendi sayfası olan grup oldu (`INDUSTRIES_NAV`, `/industries`): başlık sayfaya gider, ok alt menüyü açar; mobilde "Tümünü Gör" satırı çıkar. TR menü adı "Petrol Gaz" → "Petrol & Gaz".
+- **İçerik:** metinler eski sitenin 6 sektör sayfasından (TR ve EN) `locales/{tr,en}/industries.json`'a alındı; bariz hatalar düzeltildi (GES sayfasının başlığı, fabrikalar galerisindeki "Biokütle", "Water Waste", EN'de "solar panel" → "solar plant switchboard"). Liste sayfasının giriş cümlesi eski sitede yoktu, taslak olarak yazıldı. Tip ve yardımcılar `src/content/industries.ts`.
+- **Görseller:** `npm run industries:images` (`scripts/build-industry-images.mjs`, sistemde `cwebp`, `dwebp`, `webpinfo`, `avifenc` gerekir, npm bağımlılığı yok) özgün dosyaları indirir, kapakları 800/1400/2200, galeriyi 640/1200/1800 px genişlikte AVIF + WebP üretir (kaynaktan geniş üretmez), ölçüleri `src/content/industryImages.json`'a yazar. Kapak, eski `/endustri` kartlarındaki sektöre özgü görseldir. 600 px'ten dar galeri kaynakları alınmaz (4 dosya); stok `planning.jpg` ve tema demo görseli alınmadı.
+- **`/industries`:** kısa giriş (Saira ile sektör sayısı, büyük cümle), altında her sektör tam genişlik fotoğraflı panel: numara, ad, kısa açıklama, "İncele". Masaüstü ve yatay tablette (`useDevice`) paneller ekranı doldurur ve yapışık konumla üst üste biner (pin yok), geride kalan panel küçülüp kararır, gelen panelin fotoğrafı yerine oturur (scrub, yalnızca transform/opacity). Telefonda ve dik tablette paneller alt alta akar.
+- **`/industries/:slug`:** bölüm rayıyla beş bölüm: koyu giriş (sektör sırası, büyük tanım paragrafı, kaydırdıkça yerine oturan kapak; telefonda sabit), kâğıt zeminde yaklaşım cümlesi ve numaralı 4 madde (masaüstünde baş kısım yapışık), koyu galeri (geniş ekranda 7/5–5/7 dergi düzeni, telefonda yatay kaydırılan şerit, tıklayınca `Lightbox`), numaralı sorular, vurgu renginde iletişim bandı (`data-rail-solid`; form `?topic=quote&industry=<kimlik>` ile sektör adıyla ön doldurulur). En altta sıradaki sektörün kapağıyla tam genişlik geçiş bandı.
+- Tarayıcıda test edilmedi.
+
 ## Sıradaki Teknik İşler
 
 - Rota bazlı code splitting.
@@ -275,4 +294,6 @@
 - [ ] Panelde giriş denemesi sınırlaması (kalıcı sayaç deposu gerekir, ör. R2 veya KV).
 - [ ] Yayın ortamı
 - [ ] Projeler ve referanslar: İngilizce teknik metinler ve düzeltilen adlar firma onayından geçmeli (`scripts/seed-data/projects-and-references.json`, sonrasında panelden).
+- [ ] Ürün kullanım alanları: taslak eşleştirme firma onayından geçmeli, sonra panelden düzenlenip kaydedilmeli.
+- [ ] Endüstri sayfaları: İngilizce metinler, düzeltilen ifadeler ve `/industries` giriş cümlesi firma onayından geçmeli (`locales/{tr,en}/industries.json`). Bazı sektörlerde galeri 4–5 fotoğrafa düştü; firmadan daha yüksek çözünürlüklü saha fotoğrafı istenebilir.
 - [ ] Şehir hero'su dik telefonda ve tablette: tek kadraj 11 tesisi göstermiyor. Mobil için ayrı kadraj, tesisler arasında gezinme veya yalnızca seçili tesisler mi?
