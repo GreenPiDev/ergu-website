@@ -51,6 +51,8 @@ export function apiDevPlugin(): Plugin {
     name: 'ergu-api-dev',
     apply: 'serve',
     configureServer(server: ViteDevServer) {
+      // Ağ hatalarının kısa uyarıya dönüşmesi için (`server/devNetwork.ts › DEV_API_FLAG`).
+      process.env.ERGU_API_DEV = '1';
       server.middlewares.use(async (req, res, next) => {
         const url = req.url ?? '';
         if (!isApiPath(url)) return next();

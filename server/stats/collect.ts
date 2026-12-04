@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CONTACT_CHANNELS, ID_PATTERN, STATS_PAGES, type StatsEvent } from '../../shared/stats.js';
+import { handleDevNetworkError } from '../devNetwork.js';
 import { apiError, isSameOrigin, methodNotAllowed } from '../http.js';
 import { increment, readStatsConfig } from './store.js';
 
@@ -48,7 +49,7 @@ export async function handleStatsCollect(request: Request): Promise<Response> {
     try {
       await increment(config, [fieldOf(event)]);
     } catch (cause) {
-      console.error('İstatistik yazılamadı:', cause);
+      if (!handleDevNetworkError('İstatistik (Upstash)', cause)) console.error('İstatistik yazılamadı:', cause);
     }
   }
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });

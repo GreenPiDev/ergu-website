@@ -8,6 +8,7 @@ import {
   type ProductFacilitiesResponse,
   type ProductFacilityMap,
 } from '../shared/productFacilities.js';
+import { handleDevNetworkError } from './devNetwork.js';
 import { apiError, json, methodNotAllowed, readJsonBody } from './http.js';
 import { getStorage } from './imageCollection.js';
 import type { Storage } from './storage.js';
@@ -49,11 +50,21 @@ async function readState(storage: Storage): Promise<StoredState> {
   return { response: { products, isDefault: false, updatedAt: parsed.data.updatedAt }, etag: stored.etag };
 }
 
+/** Geliştirme sunucusunda R2'ye ulaşılamazsa istek düşmez, taslak döner. */
+async function readPublicResponse(storage: Storage): Promise<ProductFacilitiesResponse> {
+  try {
+    return (await readState(storage)).response;
+  } catch (cause) {
+    if (handleDevNetworkError('Ürün–tesis (R2)', cause)) return defaultResponse();
+    throw cause;
+  }
+}
+
 /** Herkese açık liste. Depo yapılandırılmadıysa da site çalışsın diye taslak döner. */
 export async function handlePublicProductFacilities(request: Request): Promise<Response> {
   if (request.method.toUpperCase() !== 'GET') return methodNotAllowed(['GET']);
   const storage = getStorage();
-  const response = storage ? (await readState(storage)).response : defaultResponse();
+  const response = storage ? await readPublicResponse(storage) : defaultResponse();
   return json(response, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=600' });
 }
 
