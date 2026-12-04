@@ -259,8 +259,9 @@
 }
 
 /*
- * Telefon (yatay dahil): belgeler alt alta satırlardır, solda belge, sağda bilgileri. Dik ekran kurallarını da
- * geçersiz kıldığı için onlardan sonra gelir.
+ * Telefon (yatay dahil): belgeler alt alta beyaz kartlardır. Belge kartın solunda tam yükseklikte durur, sağ tarafı
+ * kartın zeminine doğru silinir; bilgiler sağa yaslıdır. Dik ekran kurallarını da geçersiz kıldığı için onlardan
+ * sonra gelir.
  */
 .section[data-mode='list'] {
   display: block;
@@ -271,31 +272,40 @@
 
 .section[data-mode='list'] .track {
   flex-direction: column;
-  gap: 0;
+  gap: var(--certificate-card-gap);
   inline-size: auto;
+  padding-block-start: var(--space-md);
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 
+/* Kartın boyu metinden gelir; belge görünür kalsın diye en az bu kadar uzundur. */
 .section[data-mode='list'] .card {
   flex-direction: row;
-  align-items: flex-start;
-  gap: var(--space-md);
   inline-size: auto;
-  padding: var(--space-md) 0;
-  background: none;
-  border-block-end: 1px solid var(--surface-line);
+  min-block-size: var(--certificate-list-card-min-height);
+  padding: var(--certificate-card-padding);
+  overflow: hidden;
 }
 
+/* Belge kartın sol kenarından alta kadar uzanır, genişliği kendi oranından gelir. */
 .section[data-mode='list'] .media {
-  inline-size: min(32%, 10rem);
-  block-size: auto;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  max-inline-size: var(--certificate-list-media-max-width);
+  block-size: 100%;
 }
 
 .section[data-mode='list'] .image {
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--color-gallery-placeholder);
-  outline: 1px solid var(--surface-line);
+  inline-size: auto;
+  block-size: 100%;
+  max-inline-size: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  background: none;
+  outline: none;
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent);
+  mask-image: linear-gradient(to right, #000 35%, transparent);
 }
 
 .section[data-mode='list'] .info {
@@ -303,7 +313,9 @@
   gap: 0.5rem;
   inline-size: auto;
   min-inline-size: 0;
-  text-align: start;
+  /* Metin belgenin silinen kısmının üstüne taşabilir, belgenin dolu kısmına binmez. */
+  margin-inline-start: var(--certificate-list-info-offset);
+  text-align: end;
 }
 
 .section[data-mode='list'] .number {
@@ -318,10 +330,6 @@
 
 .section[data-mode='list'] .description {
   margin-block-start: 0;
-}
-
-.section[data-mode='list'] .open {
-  align-self: flex-start;
 }
 
 @media (prefers-reduced-motion: reduce) {

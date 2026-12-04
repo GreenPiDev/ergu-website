@@ -183,6 +183,9 @@
   --list-bar-height: calc(var(--text-list-bar) * 1.3);
   /* Dik ekranda kartın üstündeki belge görselinin yüksekliği. */
   --certificate-stacked-image-height: min(44svh, 30rem);
+  --certificate-list-card-min-height: 11rem;
+  --certificate-list-media-max-width: 60%;
+  --certificate-list-info-offset: 30%;
   --admin-sidebar-width: 17rem;
   /* E-katalog: masadaki kataloğun gölgesi, okuyucudaki küçük sayfa şeridinin yüksekliği ve sayfa çevirme derinliği. */
   --catalog-shadow: 0 1.75rem 3rem -1.25rem rgb(11 12 13 / 0.45), 0 0.25rem 0.75rem rgb(11 12 13 / 0.12);
