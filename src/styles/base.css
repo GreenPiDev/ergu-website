@@ -12,6 +12,14 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Android: alttaki sistem gezinme çubuğu (geri/ana ekran/son uygulamalar) kök arkaplanın rengini alır.
+   Koyu temalı dokunmatik cihazlarda kök koyu olur; body ve bölüm zeminleri değişmez. */
+@media (pointer: coarse) and (prefers-color-scheme: dark) {
+  html {
+    background: var(--color-carbon);
+  }
+}
+
 body {
   margin: 0;
   overflow-x: clip;
