@@ -2,16 +2,15 @@ import '../i18n/industries';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { gsap, useGSAP } from '../animations/gsap';
-import { revealUpOnScroll, revealWordsOnScroll } from '../animations/reveal';
+import { revealWordsOnScroll } from '../animations/reveal';
 import { PageHero } from '../components/layout/PageHero/PageHero';
-import { IndustryStack } from '../components/industries/IndustryStack';
+import { IndustryMosaic } from '../components/industries/IndustryMosaic';
 import { useIndustriesText } from '../components/industries/useIndustriesText';
-import { formatIndustryNumber, INDUSTRIES } from '../content/industries';
 import { INDUSTRIES_NAV } from '../content/navigation';
 import { usePrefersReducedMotion } from '../hooks/useDevice';
 import styles from './IndustriesPage.module.css';
 
-/** Sektörler: başlıklı hero, kısa giriş ve her sektörü kendi sayfasına bağlayan, üst üste binen paneller. */
+/** Sektörler: başlıklı hero, kısa giriş ve her sektörü kendi sayfasına bağlayan, farklı boylarda kartlardan oluşan mozaik. */
 export function IndustriesPage() {
   const { t, i18n } = useTranslation();
   const text = useIndustriesText();
@@ -22,28 +21,28 @@ export function IndustriesPage() {
     () => {
       if (prefersReducedMotion) return;
       gsap.utils.toArray<HTMLElement>('[data-reveal-words]').forEach(revealWordsOnScroll);
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(revealUpOnScroll);
     },
-    { scope: introRef, dependencies: [i18n.language, prefersReducedMotion], revertOnUpdate: true },
+    {
+      scope: introRef,
+      dependencies: [i18n.language, prefersReducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   return (
     <>
       <PageHero title={t(INDUSTRIES_NAV.labelKey).toLocaleUpperCase(i18n.language)} />
 
-      <section ref={introRef} className={styles.intro} data-surface="light" data-tone="white">
-        <p className={styles.count} data-reveal>
-          <span className={styles.countNumber}>{formatIndustryNumber(INDUSTRIES.length)}</span>
-          <span className={styles.countLabel}>
-            {text.index.countLabel.toLocaleUpperCase(i18n.language)}
-          </span>
-        </p>
-        <p className={styles.lead} data-reveal-words>
-          {text.index.lead}
-        </p>
-      </section>
+      {/* Giriş ve mozaik tek kâğıt zemini paylaşır: ızgara giriş metninden kartların arasına kesintisiz akar. */}
+      <div className={styles.backdrop} data-backdrop="light" data-tone="white">
+        <section ref={introRef} className={styles.intro} data-surface="light" data-tone="white">
+          <p className={styles.lead} data-reveal-words>
+            {text.index.lead}
+          </p>
+        </section>
 
-      <IndustryStack />
+        <IndustryMosaic />
+      </div>
     </>
   );
 }

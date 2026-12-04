@@ -103,9 +103,8 @@
   --text-products-name: clamp(1.5rem, 1.05rem + 1.9vw, 3.25rem);
   /* Ürünler: hero'nun altındaki ince kategori şeridinde kategori adı (Saira, dar kesim, büyük harf). */
   --text-products-overview-name: clamp(0.9375rem, 0.86rem + 0.3vw, 1.1875rem);
-  /* Endüstri panelleri: sektör adı ve Saira ile sıra numarası; kısa ekranda da panele sığsın diye yüksekliğe bağlı. */
-  --text-industry-name: min(clamp(2.25rem, 1.2rem + 4.4vw, 6.5rem), 11svh);
-  --text-industry-number: min(clamp(3.5rem, 2rem + 6vw, 9rem), 15svh);
+  /* Sektörler: mozaik kartındaki sektör adı. */
+  --text-industry-card: clamp(1.75rem, 1.25rem + 1.6vw, 3rem);
   /* Sektör sayfası: giriş paragrafı ve yaklaşım cümlesi büyük yazılır. */
   --text-industry-lead: clamp(1.375rem, 1rem + 1.6vw, 2.75rem);
   /* Sektör sayfası: yaklaşım maddelerinin numarası (Saira) ve sonraki sektör bandındaki ad. */
@@ -266,7 +265,12 @@
   --surface-texture: none;
 }
 
-[data-surface='light'] {
+/*
+ * `data-backdrop="light"`: birden çok bölümü (ör. açık giriş ve fotoğraflı koyu bölüm) tek, kesintisiz açık zeminde
+ * toplayan kapsayıcı. Header onu bölüm saymaz; içindeki bölümler kendi `data-surface`'ini taşır ve zemin boyamaz.
+ */
+[data-surface='light'],
+[data-backdrop='light'] {
   --surface-bg: var(--color-paper);
   --surface-fg: var(--color-black);
   --surface-line: rgb(11 12 13 / 0.16);
@@ -308,7 +312,8 @@
 }
 
 /* Açık zeminin beyaz tonu. Art arda gelen açık bölümler kâğıt ve beyaz arasında değişerek ayrışır. */
-[data-surface='light'][data-tone='white'] {
+[data-surface='light'][data-tone='white'],
+[data-backdrop='light'][data-tone='white'] {
   --surface-bg: var(--color-white);
   --pattern-watermark-position: left var(--pattern-watermark-overflow) top var(--pattern-watermark-overflow);
 }

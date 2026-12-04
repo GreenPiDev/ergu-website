@@ -1,32 +1,13 @@
-/* Sektörler sayfasının girişi: solda Saira ile sektör sayısı, sağda büyük giriş cümlesi. */
+/* Sektörler sayfasının girişi: sola yaslı büyük giriş cümlesi. */
 
 .intro {
-  display: grid;
-  gap: var(--space-md);
   padding: calc(var(--space-lg) * 1.5) var(--gutter) calc(var(--space-lg) * 2);
   color: var(--surface-fg);
+}
+
+/* Giriş ve mozaiğin ortak zemini; bölümler kendileri zemin boyamaz. */
+.backdrop {
   background: var(--surface-texture, none), var(--surface-bg);
-}
-
-.count {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: baseline;
-  font-family: var(--font-transition);
-  font-stretch: var(--stretch-transition);
-  font-weight: var(--weight-heavy);
-  line-height: 0.85;
-}
-
-.countNumber {
-  font-size: var(--text-industry-number);
-  color: var(--color-accent);
-}
-
-.countLabel {
-  font-size: var(--text-nav);
-  letter-spacing: var(--tracking-eyebrow);
-  color: var(--surface-muted);
 }
 
 .lead {
@@ -44,10 +25,3 @@
   margin-block: -0.15em;
 }
 
-@media (min-width: 64rem) {
-  .intro {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: clamp(2rem, 1rem + 3vw, 5rem);
-    align-items: end;
-  }
-}

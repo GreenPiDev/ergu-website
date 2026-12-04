@@ -1,9 +1,7 @@
 {
   "index": {
     "label": "Sektörler",
-    "lead": "Enerji üretiminden sanayiye, sudan petrol ve gaza; her sektörün kendine özgü ihtiyaçlarına göre planlanan elektrik altyapıları.",
-    "countLabel": "sektör",
-    "explore": "İncele"
+    "lead": "Enerji üretiminden sanayiye, sudan petrol ve gaza; her sektörün kendine özgü ihtiyaçlarına göre planlanan elektrik altyapıları."
   },
   "rail": {
     "intro": "Giriş",

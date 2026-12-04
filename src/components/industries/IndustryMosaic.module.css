@@ -1,0 +1,145 @@
+/*
+ * Sektör mozaiği: bitişik, farklı boylarda fotoğraflı kartlar, tüm genişlik. Sütun sayısı `useDevice`'tan gelir
+ * (masaüstü ve yatay tablet 3, dik tablet 2, telefon 1). Sütunların kaydırmadaki kayması kenarları düzensiz
+ * gösterir.
+ */
+
+.mosaic {
+  --mosaic-pad: clamp(1rem, 1.1vw, 1.25rem);
+  --mosaic-lift: 1.5cqw;
+
+  container-type: inline-size;
+  /* Dikey pay yoktur: bölümün kenarı kartların kenarıdır, header kartlara gelince açığa döner. Sütun kaymasının
+     taşan kısmı kırpılır, açtığı boşluklarda ortak zemin görünür. */
+  overflow: clip;
+  color: var(--surface-fg);
+  /* Zemin boyanmaz: sayfanın ortak kâğıt zemini (`data-backdrop`) sütun kaymasının açtığı boşluklarda görünür.
+     Kartlar fotoğraflı olduğu için yazı ve header rengi koyu zemine (`data-surface="dark"`) göre kalır. */
+}
+
+.grid {
+  display: grid;
+  align-items: start;
+  transition: grid-template-columns var(--duration-slow) var(--ease-out);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Telefonda kart oranı genişlikten gelir, kısa ekranda taşmasın diye sınırlıdır. */
+.card {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1 / var(--card-ratio);
+  max-block-size: 82svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: inherit;
+  background: var(--color-black);
+  outline: none;
+}
+
+/*
+ * Birden çok sütunda boy, eşit sütun genişliğinden hesaplanır: fareyle sütun genişleyince kart boyu zıplamaz.
+ * Aktif kart uzar, aynı sütundaki kardeşler farkı paylaşarak kısalır; sütun boyu sabit kalır.
+ */
+.mosaic[data-multi-column] .card {
+  --card-height: calc(var(--card-ratio) * 100cqw / var(--mosaic-columns));
+
+  aspect-ratio: auto;
+  max-block-size: none;
+  block-size: var(--card-height);
+  transition: block-size var(--duration-slow) var(--ease-out);
+}
+
+.mosaic[data-multi-column] .card[data-state='active'] {
+  block-size: calc(var(--card-height) + var(--mosaic-lift));
+}
+
+.mosaic[data-multi-column] .card[data-state='sibling'] {
+  block-size: calc(var(--card-height) - var(--mosaic-lift) / 2);
+}
+
+.visual,
+.media,
+.picture {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: filter var(--duration-slow) var(--ease-out);
+}
+
+/* Yazının okunması için görsel karartılır. */
+.visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-carbon) 38%, transparent);
+}
+
+.text {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+  inline-size: calc(100% - var(--mosaic-pad) * 4);
+  text-align: center;
+  translate: -50% -50%;
+}
+
+.title {
+  font-size: var(--text-industry-card);
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.summary {
+  max-inline-size: 34ch;
+  font-size: var(--text-index-scope);
+  line-height: 1.45;
+  color: var(--surface-muted);
+  text-wrap: balance;
+}
+
+/* Alt kenarda kademeli bulanıklık. */
+.blur {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  block-size: 22%;
+  backdrop-filter: blur(18px);
+  mask-image: linear-gradient(to bottom, transparent, #000 90%);
+  pointer-events: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .image {
+    filter: saturate(1.25) brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid,
+  .mosaic .card,
+  .image {
+    transition: none !important;
+  }
+}
