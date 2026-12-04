@@ -36,9 +36,7 @@ type ManifestEntry = { cover: ManifestImage; gallery: ManifestImage[] };
 const MANIFEST: Record<IndustryId, ManifestEntry> = IMAGE_MANIFEST;
 
 export type IndustryImage = {
-  /** `<source type="image/avif">` için. */
-  avifSrcSet: string;
-  /** WebP yedeği; `img` bunu taşır. */
+  /** Ekran genişliğine göre seçilen WebP'ler; `img` bunu taşır. */
   webpSrcSet: string;
   /** `srcSet` desteklenmezse kullanılan en küçük WebP. */
   src: string;
@@ -50,10 +48,9 @@ export type IndustryImage = {
 };
 
 function toImage(base: string, image: ManifestImage): IndustryImage {
-  const srcSet = (format: string) => image.widths.map((width) => `${base}-${width}.${format} ${width}w`).join(', ');
+  const webpSrcSet = image.widths.map((width) => `${base}-${width}.webp ${width}w`).join(', ');
   return {
-    avifSrcSet: srcSet('avif'),
-    webpSrcSet: srcSet('webp'),
+    webpSrcSet,
     src: `${base}-${image.widths[0]}.webp`,
     largeSrc: `${base}-${image.widths[image.widths.length - 1]}.webp`,
     width: image.width,

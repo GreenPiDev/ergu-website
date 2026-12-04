@@ -1,9 +1,8 @@
 // Endüstri sayfalarının görselleri: firmanın eski sitesindeki özgün dosyaları indirir, her birini birkaç genişlikte
-// AVIF ve WebP olarak `public/img/industries/<kimlik>/` altına yazar, ölçüleri `src/content/industryImages.json`'a kaydeder.
+// WebP olarak `public/img/industries/<kimlik>/` altına yazar, ölçüleri `src/content/industryImages.json`'a kaydeder.
 //
 // Kullanım: `npm run industries:images`. İndirilen dosyalar geçici klasörde önbelleğe alınır, tekrar çalıştırınca
-// yeniden indirilmez. Gerekenler (sistem aracı, npm bağımlılığı değildir): libwebp (`cwebp`, `dwebp`, `webpinfo`)
-// ve libavif (`avifenc`).
+// yeniden indirilmez. Gerekenler (sistem aracı, npm bağımlılığı değildir): libwebp (`cwebp`, `dwebp`, `webpinfo`).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,9 +19,9 @@ const UPLOADS = 'https://erguenerji.com/wp-content/uploads';
 const WIDTHS = { cover: [800, 1400, 2200], gallery: [640, 1200, 1800] };
 // Bundan dar galeri kaynağı büyük gösterilince bulanık görüneceği için alınmaz (eski sitede 264–518 px'lik birkaç dosya var).
 const MIN_GALLERY_WIDTH = 600;
-// Görsel kalite ile dosya boyutu dengesi: AVIF aynı görünüşte WebP'nin yaklaşık yarısıdır.
-const AVIF_QUALITY = '52';
-const WEBP_QUALITY = '72';
+// Yalnızca WebP üretilir. Kaynakların çoğu yapay zekâyla büyütülmüş olduğu için düşük kalitede sıkıştırma ince
+// ayrıntıyı daha da yumuşatır; kalite, dosya boyutunu makul tutarken ayrıntıyı koruyacak düzeydedir.
+const WEBP_QUALITY = '82';
 
 /**
  * Kaynaklar. Kapak, eski sitenin `/endustri` kartlarındaki sektöre özgü görseldir (sayfaların kendi ana görselleri
@@ -109,7 +108,7 @@ function sourceSize(file, work) {
   return webpSize(probe);
 }
 
-/** Bir görseli verilen genişliklerde AVIF ve WebP olarak yazar; üretilen genişlikleri ve oranı döndürür. */
+/** Bir görseli verilen genişliklerde WebP olarak yazar; üretilen genişlikleri ve oranı döndürür. */
 function encode(file, outBase, widths, work) {
   const readable = toReadable(file);
   const source = sourceSize(readable, work);
@@ -119,15 +118,8 @@ function encode(file, outBase, widths, work) {
 
   for (const width of targets) {
     const webp = `${outBase}-${width}.webp`;
-    const avif = `${outBase}-${width}.avif`;
     const resize = width === source.width ? [] : ['-resize', String(width), '0'];
     run('cwebp', ['-quiet', '-q', WEBP_QUALITY, '-m', '6', '-sharp_yuv', '-metadata', 'none', ...resize, readable, '-o', webp]);
-    // AVIF için ölçeklenmiş kayıpsız ara görsel PNG'ye açılır, avifenc onu sıkıştırır.
-    const lossless = join(work, 'scaled.webp');
-    const png = join(work, 'scaled.png');
-    run('cwebp', ['-quiet', '-z', '0', '-lossless', ...resize, readable, '-o', lossless]);
-    run('dwebp', [lossless, '-o', png]);
-    run('avifenc', ['-q', AVIF_QUALITY, '-s', '4', '-y', '420', '--ignore-exif', '--ignore-xmp', png, avif]);
   }
 
   const height = Math.round((source.height * targets[0]) / source.width);

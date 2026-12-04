@@ -19,6 +19,22 @@
   text-wrap: balance;
 }
 
+/* Satır sonları yalnızca en uzun satırın sığdığı geniş ekranda uygulanır. */
+.lineBreak {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .lead {
+    max-inline-size: 40ch;
+    text-wrap: wrap;
+  }
+
+  .lineBreak {
+    display: inline;
+  }
+}
+
 /* SplitText'in kelime maskesi satır kutusu kadardır, pay verilmezse harflerin altı kesilir. */
 .lead > * {
   padding-block: 0.15em;

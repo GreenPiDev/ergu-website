@@ -1,6 +1,6 @@
 import '../i18n/industries';
 import { useRef } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { gsap, useGSAP } from '../animations/gsap';
 import { revealWordsOnScroll } from '../animations/reveal';
 import { PageHero } from '../components/layout/PageHero/PageHero';
@@ -37,7 +37,12 @@ export function IndustriesPage() {
       <div className={styles.backdrop} data-backdrop="light" data-tone="white">
         <section ref={introRef} className={styles.intro} data-surface="light" data-tone="white">
           <p className={styles.lead} data-reveal-words>
-            {text.index.lead}
+            {/* Metindeki `<br/>`'ler geniş ekranda satır sonlarını sabitler, dar ekranda gizlenir ve metin kendiliğinden akar. */}
+            <Trans
+              ns="industries"
+              defaults={text.index.lead}
+              components={{ br: <br className={styles.lineBreak} /> }}
+            />
           </p>
         </section>
 

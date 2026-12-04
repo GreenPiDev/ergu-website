@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 import { gsap, useGSAP } from '../../animations/gsap';
-import { getIndustryCover, INDUSTRIES, type IndustryId } from '../../content/industries';
+import { getIndustryCover, INDUSTRIES, type IndustryId, type IndustryImage } from '../../content/industries';
 import { useDevice, useHasFinePointer, usePrefersReducedMotion, type Device } from '../../hooks/useDevice';
 import { getLocaleFromPathname, localizePath } from '../../i18n/locale';
 import { IndustryPicture } from './IndustryPicture';
@@ -35,6 +35,18 @@ const PARALLAX = 10;
 const HOVER_GROW = 0.08;
 
 type ActiveCard = { column: number; id: IndustryId };
+
+/**
+ * Tarayıcının doğru genişlikte dosya seçmesi için görselin ekranda çizildiği gerçek genişlik (vw). Görsel kartı
+ * `object-fit: cover` ile doldurur: dikey kartta yatay fotoğraf, kart genişliğinin (kart boyu × fotoğraf oranı) katı
+ * kadar geniş çizilir. Paralaks payı da büyüttüğü için eklenir; "nefes" ölçeği yalnızca giriş ve çıkışta büyüttüğü
+ * için hesaba katılmaz.
+ */
+function getCoverSizes(image: IndustryImage, columns: number, cardRatio: number, hasParallax: boolean): string {
+  const coverScale = Math.max(1, cardRatio * (image.width / image.height));
+  const parallaxScale = hasParallax ? 1 + (PARALLAX * 2.2) / 100 : 1;
+  return `${Math.round((100 / columns) * coverScale * parallaxScale)}vw`;
+}
 
 /**
  * Sektör mozaiği: farklı boylarda, bitişik fotoğraflı kartlar. İlk satırın üst kenarı hizalıdır; bölüm ekranın
@@ -136,13 +148,15 @@ export function IndustryMosaic() {
                 if (canGrow) setActive({ column, id: industry.id });
               };
               const leave = () => setActive(null);
+              const cardRatio = heights[index % heights.length];
+              const cover = getIndustryCover(industry.id);
 
               return (
                 <Link
                   key={industry.id}
                   className={styles.card}
                   to={localizePath(industry.path, locale)}
-                  style={{ '--card-ratio': heights[index % heights.length] } as CSSProperties}
+                  style={{ '--card-ratio': cardRatio } as CSSProperties}
                   data-card
                   data-state={state}
                   onPointerEnter={enter}
@@ -154,8 +168,8 @@ export function IndustryMosaic() {
                     <div className={styles.media} data-media>
                       {/* Sektörün adı kartta yazdığı için fotoğraf dekoratiftir. */}
                       <IndustryPicture
-                        image={getIndustryCover(industry.id)}
-                        sizes={columns > 1 ? `${Math.round(100 / columns + 5)}vw` : '100vw'}
+                        image={cover}
+                        sizes={getCoverSizes(cover, columns, cardRatio, !isMobile)}
                         className={styles.picture}
                         imageClassName={styles.image}
                         isPriority={index === 0}

@@ -12,7 +12,7 @@ type IndustryPictureProps = {
   onSettle?: (event: SyntheticEvent<HTMLImageElement>) => void;
 };
 
-/** AVIF, desteklenmezse WebP; tarayıcı ekrana uygun genişliği `sizes` ile seçer. */
+/** WebP; tarayıcı ekrana uygun genişliği `sizes` ile seçer. */
 export function IndustryPicture({
   image,
   sizes,
@@ -24,7 +24,6 @@ export function IndustryPicture({
 }: IndustryPictureProps) {
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={image.avifSrcSet} sizes={sizes} />
       <img
         className={imageClassName}
         src={image.src}
