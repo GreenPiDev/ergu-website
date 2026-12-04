@@ -26,6 +26,11 @@
   display: none;
 }
 
+/* Düz renkli kopya yalnızca masaüstünde, vurgu renkli bölümlerin üstünde görünür. */
+.solidLayer {
+  display: none;
+}
+
 .rail {
   position: relative;
 }
@@ -83,28 +88,45 @@
   transform-origin: 0 50%;
 }
 
-/* Masaüstünde sağda dikey ray. Beyaz çizilir, altındaki zeminin negatifi olarak görünür. */
+/* Masaüstünde sağda dikey ray, vurgu renginde çizilir. */
 @media (min-width: 64rem) {
   .root {
     inset-block: 50% auto;
     inset-inline: auto var(--gutter);
-    display: grid;
-    gap: var(--space-sm);
-    justify-items: end;
     padding-block-end: 0;
+    color: var(--color-accent);
     background: none;
     transform: translate(200%, -50%);
-    mix-blend-mode: difference;
   }
 
   .visible {
     transform: translateY(-50%);
   }
 
-  /* Doygun zeminin negatifi palet dışı bir renk verir, orada düz renk kullanılır. */
-  .solid {
+  /* Kaydırma durunca sağa çekilir; fare üstündeyken veya klavye odağı içindeyken açık kalır. */
+  .visible.idle:not(:hover, :focus-within) {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(200%, -50%);
+  }
+
+  .layer {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: end;
+  }
+
+  /* Vurgu renkli zeminde turuncu ray kaybolur. Üstteki düz renkli kopya JS ile o zeminle örtüşen aralığa kırpılır. */
+  .solidLayer {
+    position: absolute;
+    inset: 0;
     color: var(--rail-solid-color);
-    mix-blend-mode: normal;
+    pointer-events: none;
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .solidLayer .label {
+    display: none;
   }
 
   .counter {
@@ -191,17 +213,18 @@
   }
 }
 
+/* Fare yalnızca etkileşimli katmana değer; `.hovered` aynı durumu düz renkli kopyaya da taşır. */
 @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
-  .item:hover {
+  .hovered {
     --item-opacity: 1;
   }
 
-  .item:hover .label {
+  .hovered .label {
     opacity: 1;
     transform: none;
   }
 
-  .item:hover .tick {
+  .hovered .tick {
     transform: none;
   }
 }

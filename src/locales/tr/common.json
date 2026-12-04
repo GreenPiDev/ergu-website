@@ -72,7 +72,9 @@
     "homeLink": "Ana sayfa",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "close": "Kapat"
+    "close": "Kapat",
+    "previousPhoto": "Önceki fotoğraf",
+    "nextPhoto": "Sonraki fotoğraf"
   },
   "footer": {
     "copyright": "{{name}} © {{year}}",

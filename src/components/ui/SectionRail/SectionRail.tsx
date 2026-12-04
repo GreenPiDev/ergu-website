@@ -1,4 +1,4 @@
-import { type RefObject, useRef, useState } from 'react';
+import { type RefObject, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollTrigger, useGSAP } from '../../../animations/gsap';
 import { useSmoothScroll } from '../../../hooks/useSmoothScroll';
@@ -7,9 +7,8 @@ import styles from './SectionRail.module.css';
 // Bir bölüm, üst kenarı ekranın bu yüksekliğine gelince etkin sayılır.
 const ACTIVE_LINE_PERCENT = 55;
 
-// Rayın ekranda kapladığı dikey aralığın alt ve üst sınırları.
-const SOLID_ENTER_PERCENT = 78;
-const SOLID_LEAVE_PERCENT = 22;
+// Kaydırma durduktan bu kadar sonra ray masaüstünde sağa çekilir.
+const IDLE_DELAY_MS = 1200;
 
 function formatNumber(value: number) {
   return String(value).padStart(2, '0');
@@ -31,25 +30,47 @@ type SectionRailProps = {
  * Uzun sayfalarda hangi bölümde olunduğunu ve ne kadar kaldığını gösterir, istenen bölüme atlatır.
  * Masaüstünde sağda dikey ray, mobilde ve dikey tablette altta şerittir.
  *
- * Masaüstünde ray zeminin negatifi olarak görünür. Vurgu rengi gibi doygun zeminlerin negatifi
- * palet dışı bir renk verdiği için o bölümler `data-rail-solid` taşır ve ray üstlerinde düz renge geçer.
+ * Masaüstünde ray vurgu renginde çizilir. Vurgu renkli zeminlerde kaybolacağı için o bölümler
+ * `data-rail-solid` taşır. Rayın üstünde düz renkli bir kopyası durur ve yalnızca bu bölümlerle örtüşen kısmı
+ * görünecek şekilde kırpılır; renk, bölüm sınırı rayın üstünden geçtikçe satır satır değişir.
  * Ray içeriğin üstüne binmesin diye bölümlerin sağında masaüstünde `--rail-width` kadar yer bırakılır.
+ * Masaüstünde ray yalnızca kaydırılırken sağdan gelir, kaydırma durunca kısa süre sonra geri çekilir;
+ * fare üstündeyken veya klavye odağı içindeyken açık kalır.
  */
 export function SectionRail({ sequenceRef, items }: SectionRailProps) {
   const { t, i18n } = useTranslation();
   const lenisRef = useSmoothScroll();
   const rootRef = useRef<HTMLElement>(null);
+  const solidLayerRef = useRef<HTMLDivElement>(null);
   const triggersRef = useRef<ScrollTrigger[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [isSolid, setIsSolid] = useState(false);
+  const [isIdle, setIsIdle] = useState(true);
+
+  // Kaydırma sürdükçe ray açık kalır, son kaydırmadan sonra bekleyip boşta sayılır. Gizleme masaüstüne özeldir (CSS).
+  useEffect(() => {
+    let timer = 0;
+    const onScroll = () => {
+      setIsIdle(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setIsIdle(true), IDLE_DELAY_MS);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   // Hareket içermez, hareket azaltma tercihinde de konum bilgisi çalışır.
   useGSAP(
     () => {
       const sequence = sequenceRef.current;
       const root = rootRef.current;
-      if (!sequence || !root) return;
+      const solidLayer = solidLayerRef.current;
+      if (!sequence || !root || !solidLayer) return;
 
       const sections = Array.from(sequence.children);
 
@@ -71,24 +92,25 @@ export function SectionRail({ sequenceRef, items }: SectionRailProps) {
         onToggle: (self) => setIsVisible(self.isActive),
       });
 
-      // Doygun bölüm rayın altına girdiği andan bir sonraki bölüm rayı geçene kadar ray düz renkte kalır.
-      const solidTriggers: ScrollTrigger[] = [];
-      const updateSolid = () => setIsSolid(solidTriggers.some((trigger) => trigger.isActive));
+      // Düz renkli kopya, rayın doygun bölümlerle örtüşen dikey aralığına kırpılır. Ray yalnızca dikeyde
+      // ötelendiği için ekrandaki ölçüler kopyanın kendi koordinatlarıyla aynıdır.
+      const solidSections = sections.filter((section) => section.hasAttribute('data-rail-solid'));
+      const updateSolidClip = () => {
+        const rail = root.getBoundingClientRect();
+        let top = Infinity;
+        let bottom = -Infinity;
+        for (const section of solidSections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.bottom <= rail.top || rect.top >= rail.bottom) continue;
+          top = Math.min(top, rect.top);
+          bottom = Math.max(bottom, rect.bottom);
+        }
 
-      sections.forEach((section, index) => {
-        if (!section.hasAttribute('data-rail-solid')) return;
-
-        const next = sections[index + 1];
-        solidTriggers.push(
-          ScrollTrigger.create({
-            trigger: section,
-            start: `top ${SOLID_ENTER_PERCENT}%`,
-            endTrigger: next ?? sequence,
-            end: next ? `top ${SOLID_LEAVE_PERCENT}%` : `bottom ${ACTIVE_LINE_PERCENT}%`,
-            onToggle: updateSolid,
-          }),
-        );
-      });
+        solidLayer.style.clipPath =
+          top === Infinity
+            ? 'inset(100% 0 0 0)'
+            : `inset(${Math.max(top - rail.top, 0)}px 0 ${Math.max(rail.bottom - bottom, 0)}px 0)`;
+      };
 
       ScrollTrigger.create({
         trigger: sequence,
@@ -97,12 +119,16 @@ export function SectionRail({ sequenceRef, items }: SectionRailProps) {
         onUpdate: (self) => root.style.setProperty('--progress', String(self.progress)),
       });
 
+      if (solidSections.length > 0) {
+        ScrollTrigger.create({ start: 0, end: 'max', onUpdate: updateSolidClip, onRefresh: updateSolidClip });
+      }
+
       // Yapışık bölümlerin konumu ancak sayfa başından doğru ölçülür, dil değişimi sayfanın ortasında olabilir.
       ScrollTrigger.refresh();
       const scroll = window.scrollY;
       setActiveIndex(Math.max(triggers.findLastIndex((trigger) => scroll >= trigger.start), 0));
       setIsVisible(visibility.isActive);
-      updateSolid();
+      updateSolidClip();
 
       return () => {
         triggersRef.current = [];
@@ -120,12 +146,9 @@ export function SectionRail({ sequenceRef, items }: SectionRailProps) {
     else window.scrollTo(0, target);
   };
 
-  return (
-    <nav
-      ref={rootRef}
-      className={`${styles.root} ${isVisible ? styles.visible : ''} ${isSolid ? styles.solid : ''}`}
-      aria-label={t('sectionRail.label')}
-    >
+  // Ray iki katman olarak çizilir: etkileşimli vurgu renkli katman ve üstünde kırpılan, düz renkli, etkisiz kopya.
+  const renderLayer = (isSolidLayer: boolean) => (
+    <>
       <p className={styles.counter} aria-hidden="true">
         {formatNumber(activeIndex + 1)}
         <span className={styles.counterTotal}>/{formatNumber(items.length)}</span>
@@ -139,11 +162,14 @@ export function SectionRail({ sequenceRef, items }: SectionRailProps) {
             return (
               <li key={key}>
                 <button
-                  className={`${styles.item} ${isActive ? styles.active : ''}`}
+                  className={`${styles.item} ${isActive ? styles.active : ''} ${index === hoveredIndex ? styles.hovered : ''}`}
                   type="button"
-                  aria-label={label}
-                  aria-current={isActive ? 'true' : undefined}
-                  onClick={() => jumpTo(index)}
+                  aria-label={isSolidLayer ? undefined : label}
+                  aria-current={isActive && !isSolidLayer ? 'true' : undefined}
+                  tabIndex={isSolidLayer ? -1 : undefined}
+                  onClick={isSolidLayer ? undefined : () => jumpTo(index)}
+                  onPointerEnter={isSolidLayer ? undefined : () => setHoveredIndex(index)}
+                  onPointerLeave={isSolidLayer ? undefined : () => setHoveredIndex(null)}
                 >
                   <span className={styles.label} aria-hidden="true">
                     {label}
@@ -161,6 +187,19 @@ export function SectionRail({ sequenceRef, items }: SectionRailProps) {
         <span className={styles.track} aria-hidden="true">
           <span className={styles.fill} />
         </span>
+      </div>
+    </>
+  );
+
+  return (
+    <nav
+      ref={rootRef}
+      className={`${styles.root} ${isVisible ? styles.visible : ''} ${isIdle ? styles.idle : ''}`}
+      aria-label={t('sectionRail.label')}
+    >
+      <div className={styles.layer}>{renderLayer(false)}</div>
+      <div ref={solidLayerRef} className={`${styles.layer} ${styles.solidLayer}`} aria-hidden="true" inert>
+        {renderLayer(true)}
       </div>
     </nav>
   );

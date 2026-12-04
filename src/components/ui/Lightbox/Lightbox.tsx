@@ -1,4 +1,4 @@
-import { type MouseEvent, type ReactNode, useCallback, useEffect, useRef } from 'react';
+import { type MouseEvent, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { gsap, MOTION, useGSAP } from '../../../animations/gsap';
@@ -8,6 +8,9 @@ import styles from './Lightbox.module.css';
 
 const CLOSE_TIME_SCALE = 1.5;
 
+// Fotoğraf değişirken eskisi gidilen yönün tersine kayıp kaybolur, yenisi gidilen yönden gelir.
+const SWAP_OFFSET_PX = 48;
+
 type LightboxProps = {
   src: string;
   alt: string;
@@ -16,19 +19,29 @@ type LightboxProps = {
   isDocument?: boolean;
   /** Görselin altında gösterilen bilgi (ör. proje adı ve kapsamı). */
   caption?: ReactNode;
+  /** Verilirse görselin altında önceki/sonraki düğmeleri çıkar, sol/sağ ok tuşları da aynı işi yapar. */
+  onPrevious?: () => void;
+  onNext?: () => void;
 };
 
 /**
  * Görseli tam ekran gösterir. Yapışık bölümlerdeki transform'lardan etkilenmemesi için `body` altına kurulur.
  * Yerel `dialog` kullanılmaz, üst katmana çıkıp özel imlecin altında kalırdı.
  */
-export function Lightbox({ src, alt, onClose, isDocument = false, caption }: LightboxProps) {
+export function Lightbox({ src, alt, onClose, isDocument = false, caption, onPrevious, onNext }: LightboxProps) {
   const { t } = useTranslation();
   const prefersReducedMotion = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const captionRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const hasNavigation = Boolean(onPrevious && onNext);
+  // Ekrandaki görsel; yeni görsel inip eskisi çıkana kadar eskisi kalır.
+  const [shownSrc, setShownSrc] = useState(src);
+  // 1: sonraki (sağdan gelir), -1: önceki (soldan gelir).
+  const directionRef = useRef(1);
+  const isSwappingRef = useRef(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -48,9 +61,71 @@ export function Lightbox({ src, alt, onClose, isDocument = false, caption }: Lig
       if (captionRef.current) {
         timelineRef.current.from(captionRef.current, { y: 24, autoAlpha: 0 }, MOTION.stagger * 4);
       }
+      if (navRef.current) {
+        timelineRef.current.from(navRef.current.querySelectorAll('button'), { opacity: 0 }, MOTION.stagger * 4);
+      }
     },
     { scope: rootRef },
   );
+
+  // Yeni görsel önceden indirilir; eski görselin çıkışı ve indirme bitince görsel değişir.
+  useEffect(() => {
+    if (src === shownSrc) return;
+    const imageElement = imageRef.current;
+    const preload = new Image();
+    preload.src = src;
+    const loaded = preload.decode().catch(() => undefined);
+    let isCancelled = false;
+
+    const leave =
+      prefersReducedMotion || !imageElement
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            gsap.killTweensOf(imageElement);
+            gsap.to(imageElement, {
+              x: -directionRef.current * SWAP_OFFSET_PX,
+              autoAlpha: 0,
+              duration: MOTION.fast,
+              ease: 'power2.in',
+              onComplete: resolve,
+              onInterrupt: resolve,
+            });
+          });
+
+    void Promise.all([leave, loaded]).then(() => {
+      if (isCancelled) return;
+      isSwappingRef.current = true;
+      setShownSrc(src);
+    });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [src, shownSrc, prefersReducedMotion]);
+
+  // Yeni görsel ekrana yazıldığı anda gidilen yönden gelir.
+  useLayoutEffect(() => {
+    const imageElement = imageRef.current;
+    if (!isSwappingRef.current || !imageElement) return;
+    isSwappingRef.current = false;
+    if (prefersReducedMotion) return;
+
+    gsap.fromTo(
+      imageElement,
+      { x: directionRef.current * SWAP_OFFSET_PX, autoAlpha: 0 },
+      { x: 0, autoAlpha: 1, duration: MOTION.base, ease: MOTION.ease },
+    );
+  }, [shownSrc, prefersReducedMotion]);
+
+  const showPrevious = useCallback(() => {
+    directionRef.current = -1;
+    onPrevious?.();
+  }, [onPrevious]);
+
+  const showNext = useCallback(() => {
+    directionRef.current = 1;
+    onNext?.();
+  }, [onNext]);
 
   const close = useCallback(() => {
     const timeline = timelineRef.current;
@@ -62,7 +137,7 @@ export function Lightbox({ src, alt, onClose, isDocument = false, caption }: Lig
     timeline.eventCallback('onReverseComplete', onClose).timeScale(CLOSE_TIME_SCALE).reverse();
   }, [onClose]);
 
-  // Tek odaklanılabilir öğe kapatma düğmesi olduğu için Tab burada sabitlenir.
+  // Odak kapatma düğmesiyle açılır; Tab yalnızca pencerenin düğmeleri arasında döner.
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     closeButtonRef.current?.focus({ preventScroll: true });
@@ -75,23 +150,33 @@ export function Lightbox({ src, alt, onClose, isDocument = false, caption }: Lig
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close();
-      if (event.key === 'Tab') event.preventDefault();
+      if (event.key === 'ArrowLeft' && onPrevious) showPrevious();
+      if (event.key === 'ArrowRight' && onNext) showNext();
+      if (event.key !== 'Tab') return;
+
+      event.preventDefault();
+      const buttons = Array.from(rootRef.current?.querySelectorAll('button') ?? []);
+      if (buttons.length === 0) return;
+      const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      const step = event.shiftKey ? -1 : 1;
+      buttons[(current + step + buttons.length) % buttons.length].focus({ preventScroll: true });
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [close]);
+  }, [close, onPrevious, onNext, showPrevious, showNext]);
 
-  // Görselin ve alt yazının kendisine tıklamak kapatmaz, çevresindeki zemine tıklamak kapatır.
+  // Görsele, alt yazıya ve gezinme düğmelerine tıklamak kapatmaz, çevresindeki zemine tıklamak kapatır.
   const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
     const target = event.target;
     if (target === imageRef.current) return;
     if (target instanceof Node && captionRef.current?.contains(target)) return;
+    if (target instanceof Node && navRef.current?.contains(target)) return;
     close();
   };
 
   const image = (
-    <img ref={imageRef} className={`${styles.image} ${isDocument ? styles.documentImage : ''}`} src={src} alt={alt} />
+    <img ref={imageRef} className={`${styles.image} ${isDocument ? styles.documentImage : ''}`} src={shownSrc} alt={alt} />
   );
 
   return createPortal(
@@ -103,12 +188,34 @@ export function Lightbox({ src, alt, onClose, isDocument = false, caption }: Lig
         onClick={handleBackdropClick}
         data-lenis-prevent={isDocument ? true : undefined}
       >
-        {caption ? (
+        {caption || hasNavigation ? (
           <figure className={styles.figure}>
             {image}
-            <figcaption ref={captionRef} className={styles.caption}>
-              {caption}
-            </figcaption>
+            {caption && (
+              <figcaption ref={captionRef} className={styles.caption}>
+                {caption}
+              </figcaption>
+            )}
+            {hasNavigation && (
+              <div ref={navRef} className={styles.nav}>
+                <button
+                  className={`${styles.navButton} ${styles.previous}`}
+                  type="button"
+                  aria-label={t('a11y.previousPhoto')}
+                  onClick={showPrevious}
+                >
+                  <span className={styles.navMark} aria-hidden="true" />
+                </button>
+                <button
+                  className={`${styles.navButton} ${styles.next}`}
+                  type="button"
+                  aria-label={t('a11y.nextPhoto')}
+                  onClick={showNext}
+                >
+                  <span className={styles.navMark} aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </figure>
         ) : (
           image

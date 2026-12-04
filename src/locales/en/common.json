@@ -72,7 +72,9 @@
     "homeLink": "Home page",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "close": "Close"
+    "close": "Close",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "footer": {
     "copyright": "{{name}} © {{year}}",

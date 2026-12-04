@@ -10,7 +10,6 @@
     "faq": "S.S.S",
     "contact": "İletişim"
   },
-  "position": "Sektör {{current}} / {{total}}",
   "approachLabel": "Yaklaşımımız",
   "galleryHeading": "Sahadan kareler",
   "photoAlt": "{{industry}}, {{index}}. fotoğraf",

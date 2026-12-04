@@ -15,9 +15,7 @@ import {
   getIndustryCover,
   getIndustryGallery,
   getIndustryPage,
-  getIndustryPosition,
   getNextIndustry,
-  INDUSTRIES,
 } from '../content/industries';
 import { CONTACT_PATH, INDUSTRIES_PATH } from '../content/navigation';
 import { useIsMobile, usePrefersReducedMotion } from '../hooks/useDevice';
@@ -31,7 +29,7 @@ const COVER_START_SCALE = 1.18;
 const RAIL_KEYS = ['intro', 'approach', 'gallery', 'faq', 'contact'] as const;
 
 /**
- * Sektör sayfası. Bölümler sırayla: koyu zeminde büyük giriş paragrafı ve kaydırdıkça yerine oturan kapak
+ * Sektör sayfası. Bölümler sırayla: kâğıt zeminde büyük giriş paragrafı ve kaydırdıkça yerine oturan kapak
  * fotoğrafı, numaralı yaklaşım maddeleri, sahadan fotoğraflar, sık sorulan sorular, vurgu renginde iletişime
  * yönlendirme. En altta sıradaki sektörün fotoğraflı bandı vardır. Bölüm rayı konumu gösterir.
  */
@@ -90,19 +88,10 @@ export function IndustryPage() {
 
       <div ref={rootRef}>
         <div ref={sequenceRef}>
-          <section className={`${styles.section} ${styles.intro}`} data-surface="dark">
-            <div className={styles.introText}>
-              <p className={styles.position} data-reveal>
-                {t('position', {
-                  ns: 'industries',
-                  current: formatIndustryNumber(getIndustryPosition(page.id)),
-                  total: formatIndustryNumber(INDUSTRIES.length),
-                }).toLocaleUpperCase(i18n.language)}
-              </p>
-              <p className={styles.lead} data-reveal-words>
-                {lead}
-              </p>
-            </div>
+          <section className={`${styles.section} ${styles.intro}`} data-surface="light">
+            <p className={styles.lead} data-reveal-words>
+              {lead}
+            </p>
             <div className={styles.cover}>
               <div className={styles.coverMedia} data-scrub-scale>
                 {/* Sektörün adı hero'da yazdığı için kapak dekoratiftir. */}
@@ -116,7 +105,7 @@ export function IndustryPage() {
             </div>
           </section>
 
-          <section className={`${styles.section} ${styles.approach}`} data-surface="light">
+          <section className={`${styles.section} ${styles.approach}`} data-surface="light" data-tone="white">
             <div className={styles.approachHead}>
               <p className={styles.eyebrow}>{text.approachLabel.toLocaleUpperCase(i18n.language)}</p>
               <p className={styles.statement} data-reveal-words>
@@ -138,15 +127,10 @@ export function IndustryPage() {
             </ol>
           </section>
 
-          <section className={`${styles.section} ${styles.gallery}`} data-surface="dark">
-            <div className={styles.galleryHead}>
-              <h2 className={styles.sectionHeading} data-reveal-words>
-                {text.galleryHeading}
-              </h2>
-              <span className={styles.galleryCount} aria-hidden="true">
-                {formatIndustryNumber(gallery.length)}
-              </span>
-            </div>
+          <section className={`${styles.section} ${styles.gallery}`} data-surface="light">
+            <h2 className={styles.sectionHeading} data-reveal-words>
+              {text.galleryHeading}
+            </h2>
             <IndustryGallery industryName={name} images={gallery} />
           </section>
 

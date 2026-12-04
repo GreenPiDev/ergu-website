@@ -10,7 +10,6 @@
     "faq": "FAQ",
     "contact": "Contact"
   },
-  "position": "Industry {{current}} / {{total}}",
   "approachLabel": "Our approach",
   "galleryHeading": "From the field",
   "photoAlt": "{{industry}}, photo {{index}}",

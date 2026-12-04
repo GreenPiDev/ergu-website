@@ -1,12 +1,17 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatIndustryNumber, type IndustryImage } from '../../content/industries';
 import { Lightbox } from '../ui/Lightbox/Lightbox';
 import styles from './IndustryGallery.module.css';
 import { IndustryPicture } from './IndustryPicture';
 
-// Geniş ekranda geniş kare satırın ~%60'ı, dar kare ~%40'ıdır; telefonda şeritteki kare ekranın ~%80'i.
-const IMAGE_SIZES = '(max-width: 47.99rem) 80vw, (max-width: 63.99rem) 60vw, 55vw';
+// Satırın ekran genişliğine oranı (kenar boşlukları ve ray payı düşülmüş, yukarı yuvarlanmış).
+const ROW_VIEWPORT_PERCENT = 92;
+
+/** Telefonda şeritteki kare ekranın ~%80'i; geniş ekranda fotoğraf satırdan oranı kadar pay alır. */
+function getImageSizes(share: number) {
+  return `(max-width: 47.99rem) 80vw, ${Math.ceil(share * ROW_VIEWPORT_PERCENT)}vw`;
+}
 
 type IndustryGalleryProps = {
   industryName: string;
@@ -14,25 +19,29 @@ type IndustryGalleryProps = {
 };
 
 /**
- * Sahadan fotoğraflar. Geniş ekranda iki fotoğraflı satırlar geniş/dar ve dar/geniş diye sırayla değişir, tek kalan
- * fotoğraf satırı doldurur; telefonda yatay kaydırılan şerittir. Fotoğrafa tıklayınca tam ekran açılır.
+ * Sahadan fotoğraflar. Geniş ekranda fotoğraf sayısı ne olursa olsun hepsi tek satıra sığar: aynı yükseklikte,
+ * kırpılmadan, her biri en-boy oranı kadar genişlikte. Telefonda yatay kaydırılan şerittir. Fotoğrafa tıklayınca tam
+ * ekran açılır.
  */
 export function IndustryGallery({ industryName, images }: IndustryGalleryProps) {
   const { t } = useTranslation('industries');
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const total = formatIndustryNumber(images.length);
   const opened = openIndex === null ? null : images[openIndex];
+  const ratioSum = images.reduce((sum, image) => sum + image.width / image.height, 0);
 
   return (
     <>
       <ul className={styles.grid}>
         {images.map((image, index) => {
-          const isLone = index === images.length - 1 && index % 2 === 0;
-          // Satır sırası: 0-1 geniş/dar, 2-3 dar/geniş, sonra tekrar.
-          const isWide = isLone || (index % 4 === 0 || index % 4 === 3);
-          const shape = isLone ? styles.lone : isWide ? styles.wide : styles.narrow;
+          const ratio = image.width / image.height;
           return (
-            <li key={image.src} className={`${styles.item} ${shape}`} data-reveal-batch>
+            <li
+              key={image.src}
+              className={styles.item}
+              style={{ '--ratio': ratio } as CSSProperties}
+              data-reveal-batch
+            >
               <button
                 type="button"
                 className={styles.button}
@@ -41,7 +50,7 @@ export function IndustryGallery({ industryName, images }: IndustryGalleryProps) 
               >
                 <IndustryPicture
                   image={image}
-                  sizes={IMAGE_SIZES}
+                  sizes={getImageSizes(ratio / ratioSum)}
                   className={styles.picture}
                   imageClassName={styles.image}
                   alt={t('photoAlt', { industry: industryName, index: index + 1 })}
@@ -61,6 +70,9 @@ export function IndustryGallery({ industryName, images }: IndustryGalleryProps) 
           alt={t('photoAlt', { industry: industryName, index: openIndex + 1 })}
           caption={`${industryName} · ${formatIndustryNumber(openIndex + 1)} / ${total}`}
           onClose={() => setOpenIndex(null)}
+          // Son fotoğraftan sonra ilkine, ilkinden önce sonuncuya geçer.
+          onPrevious={() => setOpenIndex((openIndex - 1 + images.length) % images.length)}
+          onNext={() => setOpenIndex((openIndex + 1) % images.length)}
         />
       )}
     </>

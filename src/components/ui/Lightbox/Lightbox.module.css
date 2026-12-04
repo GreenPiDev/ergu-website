@@ -52,6 +52,56 @@
   text-align: center;
 }
 
+/* Gezinme: alt yazının altında, ortalı iki düğme. */
+.nav {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+/* Şeffaf yuvarlak düğme, turuncu çerçeve ve ok. Fareyle üstüne gelince turuncu dolar, ok siyaha döner. */
+.navButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
+  isolation: isolate;
+}
+
+.navButton::before {
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  content: '';
+  background: var(--color-accent);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.navMark {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+.previous .navMark {
+  margin-inline-start: 0.2rem;
+  transform: rotate(-135deg);
+}
+
+.next .navMark {
+  margin-inline-end: 0.2rem;
+  transform: rotate(45deg);
+}
+
 /* Taşan içerik ortalanırsa üst ve sol kenarı erişilemez olur, ortalama margin ile yapılır. */
 .documentStage {
   align-items: flex-start;
@@ -111,10 +161,29 @@
   .close:hover .closeMark {
     transform: rotate(90deg);
   }
+
+  .navButton:hover {
+    color: var(--color-black);
+  }
+
+  .navButton:hover::before {
+    transform: scale(1);
+  }
+
+  /* Ok gittiği yöne doğru kayar. */
+  .previous:hover .navMark {
+    translate: -0.2rem 0;
+  }
+
+  .next:hover .navMark {
+    translate: 0.2rem 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .closeMark {
+  .closeMark,
+  .navMark,
+  .navButton::before {
     transition: none;
   }
 }

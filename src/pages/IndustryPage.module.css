@@ -1,7 +1,7 @@
 /*
  * Sektör sayfası. Bölümler tam genişliktir; masaüstünde bölüm rayı sağda durduğu için içerik ondan pay bırakır.
- * Zemin sırası: koyu giriş, kâğıt yaklaşım, koyu galeri, beyaz sorular, vurgu renginde iletişim, fotoğraflı sonraki
- * sektör bandı.
+ * Zemin sırası: kâğıt giriş, beyaz yaklaşım, kâğıt galeri, beyaz sorular, vurgu renginde iletişim, fotoğraflı sonraki
+ * sektör bandı. Açık bölümler kâğıt ve beyaz arasında değişerek ayrışır; düz koyu zeminli bölüm yoktur.
  */
 
 .section {
@@ -12,7 +12,19 @@
   padding: calc(var(--space-lg) * 1.5) var(--gutter) calc(var(--space-lg) * 2);
   color: var(--surface-fg);
   background: var(--surface-texture, none), var(--surface-bg);
+}
+
+/* Sayfada tek filigran olur, o da soruların sağ altındadır; diğer bölümlerde doku kalır, filigran kalkar. */
+.section:not(.faq) {
   --pattern-watermark: none;
+}
+
+/*
+ * Beyaz tonda filigran normalde sol üsttedir; seçici, ortak kuralı ([data-surface='light'][data-tone='white'])
+ * geçmek için üç parçalıdır.
+ */
+.faq[data-surface][data-tone='white'] {
+  --pattern-watermark-position: right var(--pattern-watermark-overflow) bottom var(--pattern-watermark-overflow);
 }
 
 .text {
@@ -40,8 +52,7 @@
   margin-block: -0.15em;
 }
 
-.eyebrow,
-.position {
+.eyebrow {
   font-family: var(--font-transition);
   font-stretch: var(--stretch-transition);
   font-size: var(--text-nav);
@@ -50,22 +61,12 @@
   color: var(--surface-muted);
 }
 
-/* Giriş: sektörün tanımı büyük yazılır, altında kaydırdıkça yerine oturan kapak fotoğrafı. */
+/* Giriş: sektörün tanımı bölümün tüm genişliğinde yazılır, altında kaydırdıkça yerine oturan kapak fotoğrafı. */
 .intro {
   padding-block-end: 0;
 }
 
-.introText {
-  display: grid;
-  gap: var(--space-md);
-}
-
-.position {
-  color: var(--color-accent);
-}
-
 .lead {
-  max-inline-size: 38ch;
   font-size: var(--text-industry-lead);
   font-weight: var(--weight-medium);
   line-height: 1.3;
@@ -98,7 +99,7 @@
   object-fit: cover;
 }
 
-/* Yaklaşım: büyük cümle ve numaralı dört madde. */
+/* Yaklaşım: tüm genişlikte büyük cümle, altında numaralı dört madde (600 px üstünde 2×2). */
 .approachHead {
   display: grid;
   gap: var(--space-md);
@@ -106,7 +107,6 @@
 }
 
 .statement {
-  max-inline-size: 34ch;
   font-size: var(--text-kb-callout);
   font-weight: var(--weight-display);
   line-height: 1.25;
@@ -147,23 +147,6 @@
   font-weight: var(--weight-display);
   line-height: 1.2;
   letter-spacing: -0.015em;
-}
-
-/* Galeri: başlık ve Saira ile fotoğraf sayısı aynı satırda. */
-.galleryHead {
-  display: flex;
-  gap: var(--space-md);
-  align-items: end;
-  justify-content: space-between;
-}
-
-.galleryCount {
-  font-family: var(--font-transition);
-  font-stretch: var(--stretch-transition);
-  font-size: var(--text-industry-pillar-number);
-  font-weight: var(--weight-heavy);
-  line-height: 0.85;
-  color: var(--surface-muted);
 }
 
 /* Sık sorulan sorular: numaralı açılır satırlar. */
@@ -265,8 +248,8 @@
 }
 
 /*
- * İletişim: vurgu renginde bant, siyah yazı (kontrast ~6,5:1) ve siyah düğme. Fareyle üstüne gelince düğmeyi beyaz
- * doldurur, yazı siyah kalır.
+ * İletişim: vurgu renginde bant, solda beyaz başlık ve açıklama, sağda siyah düğme. Fareyle üstüne gelince düğmeyi
+ * beyaz doldurur, yazı vurgu rengine döner. Masaüstünde yazı bloğu ve düğme dikeyde ortalanır.
  */
 .contact[data-surface] {
   --surface-fg: var(--color-black);
@@ -278,6 +261,7 @@
 .contactText {
   display: grid;
   gap: var(--space-md);
+  color: var(--color-white);
 }
 
 .contactHeading {
@@ -293,7 +277,6 @@
   max-inline-size: 42ch;
   font-size: var(--text-kb-lead);
   line-height: 1.45;
-  color: var(--surface-muted);
 }
 
 .contactLink {
@@ -315,7 +298,7 @@
   isolation: isolate;
   background: var(--color-black);
   outline: none;
-  --roll-hover-color: var(--color-black);
+  --roll-hover-color: var(--color-accent);
 }
 
 .contactLink::before {
@@ -334,14 +317,13 @@
   outline-offset: 3px;
 }
 
-/* Sonraki sektör: sıradaki sektörün kapağıyla tam genişlik bant, tamamı bağlantıdır. */
+/* Sonraki sektör: sıradaki sektörün kapağıyla tam genişlik bant, tamamı bağlantıdır. Yüksekliği içeriği kadardır. */
 .next {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--touch-target);
   gap: var(--space-md);
   align-items: end;
-  block-size: clamp(20rem, 60svh, 40rem);
   padding: var(--space-lg) var(--gutter) calc(var(--space-lg) + env(safe-area-inset-bottom));
   overflow: hidden;
   color: var(--surface-fg);
@@ -461,42 +443,29 @@
     padding-inline-end: calc(var(--gutter) + var(--rail-width) + var(--space-md));
   }
 
-  .introText {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    gap: clamp(2rem, 1rem + 3vw, 5rem);
-    align-items: start;
-  }
-
-  .position {
-    padding-block-start: 0.6em;
-  }
-
   .cover {
     margin-inline: 0;
   }
 
-  .approach,
   .faq {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(2rem, 1rem + 3vw, 5rem);
     align-items: start;
   }
 
-  .approachHead,
   .faqHeading {
     position: sticky;
     inset-block-start: calc(var(--header-height) + var(--space-lg));
   }
 
-  /* Geniş ekranda maddeler alt alta, daha nefesli. */
   .pillars {
-    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(2rem, 1rem + 3vw, 5rem);
   }
 
   .contact {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(2rem, 1rem + 3vw, 5rem);
-    align-items: end;
+    align-items: center;
   }
 }
 

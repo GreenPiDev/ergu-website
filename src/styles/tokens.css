@@ -21,8 +21,8 @@
   --color-facility-cultural-center: #c66bff;
   --color-facility-science-center: #4f7dff;
   --color-facility-airport: #e8eef8;
-  /* Bölüm rayının vurgu renkli zeminlerdeki rengi. Vurgu rengi koyuysa beyaz yapılır. */
-  --rail-solid-color: var(--color-black);
+  /* Bölüm rayının ve imleç halkasının vurgu renkli zeminlerdeki rengi. */
+  --rail-solid-color: var(--color-white);
 
   /* Tipografi */
   --font-sans: 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -106,7 +106,7 @@
   /* Sektörler: mozaik kartındaki sektör adı. */
   --text-industry-card: clamp(1.75rem, 1.25rem + 1.6vw, 3rem);
   /* Sektör sayfası: giriş paragrafı ve yaklaşım cümlesi büyük yazılır. */
-  --text-industry-lead: clamp(1.375rem, 1rem + 1.6vw, 2.75rem);
+  --text-industry-lead: clamp(1.25rem, 0.95rem + 1.15vw, 2.125rem);
   /* Sektör sayfası: yaklaşım maddelerinin numarası (Saira) ve sonraki sektör bandındaki ad. */
   --text-industry-pillar-number: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
   --text-industry-next: min(clamp(2.5rem, 1.2rem + 5.4vw, 7.5rem), 14svh);

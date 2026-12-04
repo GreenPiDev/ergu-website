@@ -80,11 +80,6 @@ export function getIndustryPage(route: string): IndustryLink | null {
   return INDUSTRIES.find((item) => item.id === page.id) ?? null;
 }
 
-/** Sektörün sırası, 1'den başlar. */
-export function getIndustryPosition(id: IndustryId): number {
-  return INDUSTRIES.findIndex((item) => item.id === id) + 1;
-}
-
 /** Sayfanın sonundaki "Sonraki Sektör": menüdeki bir sonraki sektör, sonuncudan sonra ilki. */
 export function getNextIndustry(id: IndustryId): IndustryLink {
   const index = INDUSTRIES.findIndex((item) => item.id === id);
