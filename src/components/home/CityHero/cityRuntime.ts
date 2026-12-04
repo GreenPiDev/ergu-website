@@ -50,9 +50,10 @@ const HERO_AZIMUTH_OFFSET = Math.PI * 1.5;
 const HERO_DISTANCE_SCALE = 0.58;
 // Dikey görüş açısı (derece, 16:9 için). Paketteki 30° geniş açılı, perspektifi abartıyordu.
 const HERO_FOV = 22;
-// Kameranın ufuktan yüksekliği (derece). Paketteki 34° harita gibi tepeden bakıyordu. 30° ile binaların cepheleri ve
-// arkadaki sisli derinlik görünür, kadrajın üst kenarı ufkun ~7° altında kalır (gökyüzü kadraja girmez).
-const HERO_ELEVATION = 30 * DEG;
+// Kameranın ufuktan yüksekliği (derece). Paketteki 34° harita gibi tepeden bakıyordu. Başlangıç, sürüklemenin izin
+// verdiği en alçak bakışa (DRAG_MIN_ELEVATION, 22°) eşittir: binaların cepheleri ve arkadaki sisli derinlik öne çıkar.
+// Bu açıdan yalnızca aşağı sürükleyerek daha tepeden bakılabilir.
+const HERO_ELEVATION = 22 * DEG;
 // Dik ekranda yatay görüş daralır, kamera en-boy oranı düştükçe geri çekilir (0.46 oranında ~1.3 kat). Daha fazlası
 // telefonda şehri küçültüp ön plana boş nehir şeridini sokuyordu.
 const PORTRAIT_PULLBACK = 0.6;

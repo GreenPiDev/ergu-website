@@ -54,11 +54,16 @@
   border: 1px solid color-mix(in srgb, var(--color-white) 26%, transparent);
   border-radius: 0;
   background: color-mix(in srgb, var(--color-carbon) 35%, transparent);
-  color: color-mix(in srgb, var(--color-white) 74%, transparent);
-  font-family: var(--font-facility);
-  font-size: var(--text-facility);
-  font-weight: 400;
-  letter-spacing: var(--tracking-facility);
+  color: color-mix(in srgb, var(--color-white) 82%, transparent);
+  /* Sayfa başlıkları ve numaralarla aynı dar kesim Saira: büyük harf ve açık harf aralığıyla şehrin üstünde net okunur.
+     Büyük harfe çevirme <html lang>'e göre yapılır (i → İ). */
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-facility-bar);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: var(--tracking-facility-bar);
+  text-transform: uppercase;
   cursor: pointer;
   pointer-events: auto;
   transition:
@@ -71,7 +76,7 @@
   border-color: var(--facility-color, var(--color-accent));
   background: color-mix(in srgb, var(--facility-color, var(--color-accent)) 16%, transparent);
   color: var(--color-white);
-  font-weight: 500;
+  font-weight: var(--weight-display);
 }
 
 /* Görünümü sıfırla: yalnızca ikon, kare (dokunma alanı kadar). Lokasyon butonlarıyla aynı çerçeve, hover'da vurgu rengi.

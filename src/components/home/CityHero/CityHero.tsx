@@ -53,8 +53,13 @@ export function CityHero() {
   const [onScreen, setOnScreen] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
   const [facility, setFacility] = useState<FacilityId | null>(null);
-  // Fareyle üstünde durulan buton: perdesi seçili perdeyle birlikte açılır, seçimi değiştirmez.
-  const [preview, setPreview] = useState<FacilityId | null>(null);
+  // Fareyle üstünde durulan lokasyon: perdesi seçili perdeyle birlikte açılır, seçimi değiştirmez. Butondan ve şehirden
+  // gelen önizleme ayrı tutulur, buton önceliklidir. Tek durumda şehrin tuvali butonun önizlemesini siliyordu: tuvalden
+  // butona geçerken React butonun onPointerEnter'ını pointerout sırasında çalıştırır, tuvalin yerel pointerleave'i
+  // ondan sonra gelir. Tuval o an bir tesisin üstündeyse null yazıp butonun perdesini kapatıyordu.
+  const [barPreview, setBarPreview] = useState<FacilityId | null>(null);
+  const [cityPreview, setCityPreview] = useState<FacilityId | null>(null);
+  const preview = barPreview ?? cityPreview;
   // Görünümü sıfırla: seçim kalkar, kamera ilk kadraja döner (yakınlaşma, sürükleme ve yörünge açısı sıfırlanır).
   const [resetSignal, setResetSignal] = useState(0);
   const resetView = useCallback(() => {
@@ -78,12 +83,12 @@ export function CityHero() {
   // Butonlarda etiket yok: adı zaten butonda yazıyor.
   const hoverFromCity = useCallback(
     (hovered: FacilityId | null) => {
-      setPreview(hovered);
+      setCityPreview(hovered);
       setCursorLabel(
         hovered ? { text: t(`home.facilities.items.${hovered}`), color: `var(${facilityColorToken(hovered)})` } : null,
       );
     },
-    [t, setPreview],
+    [t, setCityPreview],
   );
   // Şehirde tesise tıklamak butonla aynı: seçer, seçili olana yeniden tıklamak veya boş yere tıklamak seçimi kaldırır.
   const pickFromCity = useCallback(
@@ -135,7 +140,7 @@ export function CityHero() {
         onClose={closeProducts}
         onInsetChange={updateFrameInset}
       />
-      <FacilityBar selected={facility} onSelect={setFacility} onPreview={setPreview} onReset={resetView} />
+      <FacilityBar selected={facility} onSelect={setFacility} onPreview={setBarPreview} onReset={resetView} />
     </div>
   );
 }
