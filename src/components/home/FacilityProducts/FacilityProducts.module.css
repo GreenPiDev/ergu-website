@@ -200,6 +200,11 @@
 }
 
 .item {
+  inline-size: 100%;
+  text-align: start;
+  background: none;
+  border: 0;
+  cursor: pointer;
   display: grid;
   grid-template-columns: var(--facility-panel-thumb) minmax(0, 1fr) auto;
   gap: var(--space-sm);
@@ -339,5 +344,214 @@
   .item,
   .itemArrow {
     transition: none;
+  }
+}
+
+/* Liste görünümü: özet açıkken gizlenir (arama, seçim ve kaydırma konumu korunur). */
+.view {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* Ürün özeti: listenin yerine sağdan kayarak gelir. Düğme altta sabit, yalnızca içerik kayar. */
+.summary {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  outline: none;
+  animation: summary-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes summary-in {
+  from {
+    opacity: 0;
+    transform: translate3d(1.5rem, 0, 0);
+  }
+}
+
+.summaryBar {
+  flex: none;
+  padding: var(--space-xs) var(--space-md);
+  border-block-end: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+}
+
+.back {
+  display: inline-flex;
+  gap: var(--space-xs);
+  align-items: center;
+  min-block-size: var(--touch-target);
+  font-size: var(--text-facility-panel-small);
+  color: color-mix(in srgb, var(--color-white) 78%, transparent);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.back:focus-visible,
+.goto:focus-visible {
+  outline: 2px solid var(--facility-color, var(--color-accent));
+  outline-offset: 2px;
+}
+
+.summaryScroll {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-white) 28%, transparent) transparent;
+}
+
+/* Görsel şerit: ürün fotoğrafı alçak bir bantta, ad ve kategori alttan koyu geçişle üstüne biner. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.summaryImage {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(9rem, 22svh, 13rem);
+  object-fit: cover;
+  background: color-mix(in srgb, var(--color-white) 8%, transparent);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-carbon) 94%, transparent) 4%, transparent 72%);
+  pointer-events: none;
+}
+
+.heroText {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--space-md);
+}
+
+.heroCategory {
+  font-size: var(--text-facility-panel-small);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--facility-color, var(--color-accent));
+}
+
+.summaryTitle {
+  font-family: var(--font-transition);
+  font-size: var(--text-facility-panel-title);
+  font-stretch: var(--stretch-transition);
+  font-weight: var(--weight-display);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.summaryBody {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+}
+
+.summaryLead {
+  font-size: var(--text-facility-panel-item);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-white) 78%, transparent);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.points {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-facility-panel-item);
+  line-height: 1.35;
+}
+
+.points li {
+  padding-inline-start: var(--space-sm);
+  border-inline-start: 2px solid var(--facility-color, var(--color-accent));
+}
+
+.summaryFooter {
+  flex: none;
+  padding: var(--space-sm) var(--space-md);
+  border-block-start: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+}
+
+.goto {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-sm);
+  font-family: var(--font-facility);
+  font-size: var(--text-facility-panel-small);
+  letter-spacing: var(--tracking-facility);
+  color: var(--color-white);
+  text-decoration: none;
+  background: var(--facility-color, var(--color-accent));
+}
+
+/* Telefon (dik): sheet alçak olduğu için görsel şerit küçük bir önizlemeye iner, ad yanında durur. */
+@media (max-width: 599.98px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: end;
+    padding: var(--space-sm) var(--space-md) 0;
+    overflow: visible;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .summaryImage {
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .heroText {
+    position: static;
+    padding: 0;
+  }
+
+  .summaryTitle {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+  }
+
+  .summaryLead {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    color: var(--color-white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary {
+    animation: none;
   }
 }
