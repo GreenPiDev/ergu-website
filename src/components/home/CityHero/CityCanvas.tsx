@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type RefObject, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -120,14 +120,15 @@ interface CitySceneProps {
   facilities: readonly FacilityId[];
   /** Kameranın uçup çevresinde döndüğü seçili tesis (null: şehrin geneli). */
   focus: FacilityId | null;
-  /** Her artışta kamera ilk kadraja döner (görünümü sıfırla butonu). 0: hiç sıfırlanmadı. */
-  resetSignal: number;
   /** Ekranın sağdan ve alttan panelle kaplanan oranı (0..1); sahne kalan alanın ortasına kayar. */
   frameInset: FrameInset;
   /** Fare şehirde bir tesisin üstüne gelince tesis, ayrılınca null (yalnızca fare). */
   onHoverFacility: (facility: FacilityId | null) => void;
   /** Şehre tıklanınca (dokunma dahil) altındaki tesis, boş yere tıklanınca null. */
   onPickFacility: (facility: FacilityId | null) => void;
+  /** Adı tesisin üstünde gösterilen lokasyon (telefondaki tur) ve adın yazıldığı öğe: konumu her karede --x/--y ile verilir. */
+  labelFacility: FacilityId | null;
+  labelRef: RefObject<HTMLElement | null>;
   /** Ekran kartı yetişemeyince (veya rahatlayınca) yeni çözünürlük seviyesi (RESOLUTION_SCALES indeksi). */
   onResolutionLevel: (level: number) => void;
   loop: LoopState;
@@ -145,8 +146,9 @@ function CityScene({
   onReady,
   facilities,
   focus,
-  resetSignal,
   frameInset,
+  labelFacility,
+  labelRef,
   onHoverFacility,
   onPickFacility,
   onResolutionLevel,
@@ -233,9 +235,6 @@ function CityScene({
   useEffect(() => {
     director.setFocus(focus ? (focusTargets.get(focus) ?? null) : null, reducedMotion);
   }, [director, focus, focusTargets, reducedMotion]);
-  useEffect(() => {
-    if (resetSignal > 0) director.resetView(reducedMotion);
-  }, [director, resetSignal, reducedMotion]);
   useEffect(() => {
     director.setFrameInset(frameInset.right, frameInset.bottom, reducedMotion);
   }, [director, frameInset, reducedMotion]);
@@ -412,6 +411,7 @@ function CityScene({
   }, [director, reducedMotion]);
 
   const frames = useRef(0);
+  const labelPoint = useMemo(() => new THREE.Vector3(), []);
   // Öncelik verilmez: çizimi R3F yapar, burada yalnızca kamera ve sahne güncellenir.
   useFrame((_, delta) => {
     const atmosphere = atmosphereRef.current;
@@ -421,6 +421,16 @@ function CityScene({
     atmosphere.focusShadows(director.target, director.distance);
     city.update(reducedMotion ? 0 : delta, director.distance);
     highlight.update(Math.min(delta, 0.1), reducedMotion);
+    // Tesis adı: ışık perdesinin tepe noktası ekrana izdüşürülür, öğe oraya taşınır (yalnızca transform).
+    const label = labelRef.current;
+    if (label && labelFacility) {
+      const rect = FACILITY_RECTS[labelFacility];
+      labelPoint.set((rect.x0 + rect.x1) / 2, curtainHeight(rect), (rect.z0 + rect.z1) / 2).project(camera);
+      const x = THREE.MathUtils.clamp((labelPoint.x * 0.5 + 0.5) * size.width, 72, size.width - 72);
+      const y = Math.max((0.5 - labelPoint.y * 0.5) * size.height, 96);
+      label.style.setProperty('--x', `${x.toFixed(1)}px`);
+      label.style.setProperty('--y', `${y.toFixed(1)}px`);
+    }
     // Kamera süzülürken fare dursa da altındaki tesis değişebilir: fare veya kamera kıpırdadığı her karede yeniden bakılır
     // (11 tesis, birkaç kutu). Sürüklerken tesis vurgulanmaz, etiket çıkmaz.
     const cameraMoved = !lastPickCamera.current.equals(camera.matrixWorld);
@@ -469,8 +479,9 @@ export default function CityCanvas({
   onReady,
   facilities,
   focus,
-  resetSignal,
   frameInset,
+  labelFacility,
+  labelRef,
   onHoverFacility,
   onPickFacility,
 }: CityCanvasProps) {
@@ -491,8 +502,9 @@ export default function CityCanvas({
       // Telefonda (medium) yumuşak gölge yerine tek örneklemeli PCF: piksel başına örnek sayısı birkaç kat azalır.
       shadows={quality === 'high' ? 'soft' : quality === 'medium' ? 'percentage' : false}
       gl={{
-        // Telefonda MSAA kapalı: 1.5 piksel oranında tırtıklar zaten az görünür, kazanç büyük.
-        antialias: quality === 'high',
+        // Telefonda yalnızca zayıf cihazlarda (low) MSAA kapalı: tile tabanlı mobil GPU'larda MSAA ucuzdur ve bulanıklık
+        // hissini veren kenarları düzeltir.
+        antialias: quality !== 'low',
         // Opak tuval: arka planı scene.background tamamen doldurur, tarayıcı her karede sayfayla saydamlık karışımı yapmaz.
         alpha: false,
         powerPreference: 'high-performance',
@@ -511,8 +523,9 @@ export default function CityCanvas({
           onReady={onReady}
           facilities={facilities}
           focus={focus}
-          resetSignal={resetSignal}
           frameInset={frameInset}
+          labelFacility={labelFacility}
+          labelRef={labelRef}
           onHoverFacility={onHoverFacility}
           onPickFacility={onPickFacility}
           onResolutionLevel={setResolutionLevel}

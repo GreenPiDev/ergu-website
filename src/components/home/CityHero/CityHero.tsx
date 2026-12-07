@@ -1,6 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type FacilityId, facilityColorToken } from '../../../content/facilities';
+import { FACILITY_IDS, type FacilityId, facilityColorToken } from '../../../content/facilities';
 import { usePageCurtain, usePageRevealHold } from '../../../animations/pageReveal';
 import { useIsMobile, usePrefersReducedMotion } from '../../../hooks/useDevice';
 import { FacilityBar } from '../FacilityBar/FacilityBar';
@@ -27,12 +27,19 @@ function getQuality(isMobile: boolean): Quality {
 /**
  * Çözünürlük üst sınırı. Masaüstünde 1 (imleç akıcılığı için kullanıcı kararı). Telefonların piksel oranı 3 olduğundan
  * 1'de sahne ekranın üçte biri çözünürlükte çizilip büyütülüyor ve bulanık görünüyordu. 2 net ama takılıyordu, 1.5
- * netlik ile akıcılık arasındaki denge (kullanıcı geri bildirimi). Zayıf cihazlarda 1.25.
+ * netlik ile akıcılık arasındaki denge (kullanıcı geri bildirimi). Kenarları MSAA düzelttiği için 1.75'e çıkarıldı, yetişemezse
+ * ResolutionGovernor %90'a indirir. Zayıf cihazlarda 1.25.
  */
 function getMaxDpr(isMobile: boolean, quality: Quality): number {
   if (!isMobile) return 1;
-  return quality === 'low' ? 1.25 : 1.5;
+  return quality === 'low' ? 1.25 : 1.75;
 }
+
+/** Telefondaki lokasyon turu (ms): ilk vurgudan önce bekleme, bir lokasyonun yanık kalışı, iki vurgu arası boşluk, dokunmadan sonra tura dönmeden önce bekleme. */
+const TOUR_START_MS = 2500;
+const TOUR_ON_MS = 2200;
+const TOUR_GAP_MS = 500;
+const TOUR_IDLE_MS = 6000;
 
 /** Tam ekran 3D şehir. Poster yok: sahne hemen yüklenir, ilk kareler hazır olunca koyu zeminden solarak gelir. */
 export function CityHero() {
@@ -59,13 +66,12 @@ export function CityHero() {
   // ondan sonra gelir. Tuval o an bir tesisin üstündeyse null yazıp butonun perdesini kapatıyordu.
   const [barPreview, setBarPreview] = useState<FacilityId | null>(null);
   const [cityPreview, setCityPreview] = useState<FacilityId | null>(null);
-  const preview = barPreview ?? cityPreview;
-  // Görünümü sıfırla: seçim kalkar, kamera ilk kadraja döner (yakınlaşma, sürükleme ve yörünge açısı sıfırlanır).
-  const [resetSignal, setResetSignal] = useState(0);
-  const resetView = useCallback(() => {
-    setFacility(null);
-    setResetSignal((value) => value + 1);
-  }, [setFacility, setResetSignal]);
+  // Telefonda hover yok: haritanın etkileşimli olduğunu hissettirmek için lokasyonlar sırayla kendiliğinden vurgulanır
+  // (aşağıdaki tur). Gerçek önizleme (fare, buton) her zaman önceliklidir.
+  const [tourPreview, setTourPreview] = useState<FacilityId | null>(null);
+  // Turdaki adın solarken de okunması için son vurgulanan lokasyon ayrıca tutulur.
+  const [tourLabel, setTourLabel] = useState<FacilityId | null>(null);
+  const preview = barPreview ?? cityPreview ?? tourPreview;
   // Seçili lokasyonun ürün paneli: ilişki şehir hazır olunca çekilir. Panelin kapladığı pay kameraya geçer, seçili
   // tesis kalan alanın ortasına süzülür.
   const productFacilities = useProductFacilities(ready);
@@ -78,7 +84,7 @@ export function CityHero() {
     [setFrameInset],
   );
   const closeProducts = useCallback(() => setFacility(null), [setFacility]);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Şehirde fareyle tesisin üstüne gelince perde açılır ve imlecin yanında tesisin adı, tesisin renginde yazar.
   // Butonlarda etiket yok: adı zaten butonda yazıyor.
   const hoverFromCity = useCallback(
@@ -100,6 +106,40 @@ export function CityHero() {
     [facility, preview],
   );
 
+  // Tur: seçili lokasyon yokken, ekrandayken ve kullanıcı dokunmuyorken her lokasyon sırayla bir süre yanar, kısa bir
+  // aradan sonra sıradaki yanar. Kullanıcı şehre dokununca veya bir lokasyon seçince durur, boşta kalınca sürer.
+  const labelRef = useRef<HTMLParagraphElement>(null);
+  const [touching, setTouching] = useState(false);
+  const touchTimer = useRef<number>(0);
+  const pauseTour = useCallback(() => {
+    setTouching(true);
+    window.clearTimeout(touchTimer.current);
+    touchTimer.current = window.setTimeout(() => setTouching(false), TOUR_IDLE_MS);
+  }, []);
+  useEffect(() => () => window.clearTimeout(touchTimer.current), []);
+  const tourActive = isMobile && !reducedMotion && ready && onScreen && tabVisible && !isLeaving && !facility && !touching;
+  useEffect(() => {
+    if (!tourActive) return;
+    let index = 0;
+    let timer = 0;
+    const show = () => {
+      const id = FACILITY_IDS[index % FACILITY_IDS.length];
+      setTourPreview(id);
+      setTourLabel(id);
+      index += 1;
+      timer = window.setTimeout(hide, TOUR_ON_MS);
+    };
+    const hide = () => {
+      setTourPreview(null);
+      timer = window.setTimeout(show, TOUR_GAP_MS);
+    };
+    timer = window.setTimeout(show, TOUR_START_MS);
+    return () => {
+      window.clearTimeout(timer);
+      setTourPreview(null);
+    };
+  }, [tourActive]);
+
   // Yalnızca ekranda ve sekme açıkken çizilir.
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -116,7 +156,7 @@ export function CityHero() {
 
   return (
     // Hero'da özel imleç karışımsız çizilir: 3D tuvalin üstündeki karışım kareyi uzatıyordu (CustomCursor).
-    <div ref={wrapRef} className={styles.root} data-cursor-blend="off">
+    <div ref={wrapRef} className={styles.root} data-cursor-blend="off" onPointerDown={pauseTour}>
       <Suspense fallback={null}>
         <CityCanvas
           className={styles.canvas}
@@ -128,8 +168,9 @@ export function CityHero() {
           onReady={() => setReady(true)}
           facilities={shown}
           focus={facility}
-          resetSignal={resetSignal}
           frameInset={frameInset}
+          labelFacility={tourLabel}
+          labelRef={labelRef}
           onHoverFacility={hoverFromCity}
           onPickFacility={pickFromCity}
         />
@@ -140,7 +181,19 @@ export function CityHero() {
         onClose={closeProducts}
         onInsetChange={updateFrameInset}
       />
-      <FacilityBar selected={facility} onSelect={setFacility} onPreview={setBarPreview} onReset={resetView} />
+      {/* Telefonda turun vurguladığı lokasyonun adı, tesisin üstünde durur (fareli cihazda ad imlecin yanında yazar). Süs: butonlar zaten adlı. */}
+      {tourLabel && (
+        <p
+          ref={labelRef}
+          className={styles.tourLabel}
+          data-visible={tourPreview !== null}
+          style={{ '--facility-color': `var(${facilityColorToken(tourLabel)})` } as CSSProperties}
+          aria-hidden="true"
+        >
+          {t(`home.facilities.items.${tourLabel}`).toLocaleUpperCase(i18n.language)}
+        </p>
+      )}
+      <FacilityBar selected={facility} onSelect={setFacility} onPreview={setBarPreview} />
     </div>
   );
 }

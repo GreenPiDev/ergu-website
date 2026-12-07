@@ -2066,35 +2066,6 @@ export class CameraDirector {
     this.azimuthReturn = null;
   }
 
-  /**
-   * İlk kadraja dönüş: yakınlaşma ve bakış yüksekliği sıfırlanır, kamera en kısa yönden hero açısına süzülür, sonra
-   * otomatik dönüş yeniden yavaşça başlar. Odak (seçili tesis) ayrıca kaldırılır (setFocus). instant: süzülmeden.
-   */
-  resetView(instant = false) {
-    this.zoomGoal = 1;
-    this.panGoal.set(0, 0, 0);
-    this.elevationOffset = 0;
-    this.dragVelocity = 0;
-    this.dragPending = 0;
-    this.orbitSpeed = 0;
-    this.elapsed = 0;
-    const turn = Math.PI * 2;
-    const goal = this.hero.az + Math.round((this.az - this.hero.az) / turn) * turn;
-    if (instant) {
-      this.az = goal;
-      this.azimuthReturn = null;
-      this.zoom.value = 1;
-      this.zoom.velocity = 0;
-      for (const state of this.pan) {
-        state.value = 0;
-        state.velocity = 0;
-      }
-      this.apply();
-    } else {
-      this.azimuthReturn = { goal, velocity: 0 };
-    }
-  }
-
   /** Sürükleme hareketi (piksel). Sağa sürüklemek şehri sağa, aşağı sürüklemek kamerayı yukarı taşır (dünyayı tutup çevirmek gibi). */
   dragBy(dx: number, dy: number) {
     this.dragPending -= dx * DRAG_AZIMUTH_SPEED;

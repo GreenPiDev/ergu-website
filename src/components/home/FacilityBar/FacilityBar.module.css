@@ -1,8 +1,9 @@
-/* Hero'nun altında, şehrin üstünde tek satır: solda görünümü sıfırla, sağa yaslı lokasyonlar. Altta koyulaşan bant
+/* Hero'nun altında, şehrin üstünde tek satır: sağa yaslı lokasyonlar. Altta koyulaşan bant
    yazıyı okunaklı tutar. */
 .root {
   display: flex;
   align-items: center;
+  --bar-gap: clamp(0.375rem, 0.5vw, 0.625rem);
   gap: clamp(0.75rem, 1.5vw, 2rem);
   position: absolute;
   inset-inline: 0;
@@ -25,7 +26,7 @@
   display: flex;
   /* safe: satır sığmazsa sağa yaslama soldaki butonları ekran dışına itmez, satır kayar. */
   justify-content: safe flex-end;
-  gap: clamp(0.375rem, 0.5vw, 0.625rem);
+  gap: var(--bar-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -79,20 +80,6 @@
   font-weight: var(--weight-display);
 }
 
-/* Görünümü sıfırla: yalnızca ikon, kare (dokunma alanı kadar). Lokasyon butonlarıyla aynı çerçeve, hover'da vurgu rengi.
-   Dar ekranda solda sabit kalır, satır yanında kayar. */
-.reset {
-  flex: none;
-  justify-content: center;
-  inline-size: var(--touch-target);
-  padding-inline: 0;
-}
-
-.icon {
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
     border-color: var(--facility-color, var(--color-accent));
@@ -114,5 +101,45 @@
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
+  }
+}
+
+/* Telefonda bant: iki kopya yan yana, GSAP iz öğesini sola kaydırır. Bant sağ kenara kadar uzanır (gutter'ın dışına),
+   iki ucu soluklaşır. Kopyaların sonundaki boşluk dikişte de aynı aralığı verir. */
+.marquee {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  margin-inline-end: calc(-1 * (var(--gutter) + env(safe-area-inset-right)));
+  pointer-events: auto;
+  touch-action: pan-y;
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--space-md), #000 calc(100% - var(--space-md)), transparent 100%);
+}
+
+.track {
+  display: flex;
+  inline-size: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  gap: var(--bar-gap);
+  margin: 0;
+  padding: 0 var(--bar-gap) 0 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.group > li {
+  flex: none;
+}
+
+/* Hareketi azaltma tercihinde bant yok: satır sağ kenara taşan, parmakla kayan eski haliyle kalır. */
+@media (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .list {
+    margin-inline-end: calc(-1 * (var(--gutter) + env(safe-area-inset-right)));
+    padding-inline: 0 var(--gutter);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--space-lg)), transparent 100%);
   }
 }
