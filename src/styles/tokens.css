@@ -181,6 +181,9 @@
   /* Telefon listesinde alttaki ilerleme şeridinin yüksekliği: yazı boyutu, harf kuyrukları kesilmeyecek payla. */
   /* Telefonda uzun listelerin altındaki ilerleme şeridi (ListProgressBar). */
   --list-bar-height: calc(var(--text-list-bar) * 1.3);
+  /* Şerit her zaman beyazdır; koyu bölümde de renkleri bölümden değil buradan gelir. */
+  --list-bar-track: rgb(11 12 13 / 0.16);
+  --list-bar-muted: rgb(11 12 13 / 0.68);
   /* Dik ekranda kartın üstündeki belge görselinin yüksekliği. */
   --certificate-stacked-image-height: min(44svh, 30rem);
   --certificate-list-card-min-height: 11rem;
@@ -212,6 +215,9 @@
   --duration-ring-inner: 1.05s;
 
   /* Katmanlar */
+  /* Telefondaki liste ilerleme şeridi footer'ın altında kalır: sayfa sonunda footer onun üstünden geçer. */
+  --z-list-bar: 1;
+  --z-footer: 2;
   --z-section-rail: 90;
   /* Projeler dizinindeki fotoğraf önizlemesi: içeriğin üstünde, header'ın altında. */
   --z-index-preview: 95;

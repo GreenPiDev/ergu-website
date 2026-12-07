@@ -6,8 +6,10 @@ import { revealWordsOnScroll } from '../animations/reveal';
 import { PageHero } from '../components/layout/PageHero/PageHero';
 import { IndustryMosaic } from '../components/industries/IndustryMosaic';
 import { useIndustriesText } from '../components/industries/useIndustriesText';
+import { ListProgressBar } from '../components/ui/ListProgressBar/ListProgressBar';
+import { INDUSTRIES } from '../content/industries';
 import { INDUSTRIES_NAV } from '../content/navigation';
-import { usePrefersReducedMotion } from '../hooks/useDevice';
+import { useIsMobile, usePrefersReducedMotion } from '../hooks/useDevice';
 import styles from './IndustriesPage.module.css';
 
 /** Sektörler: başlıklı hero, kısa giriş ve her sektörü kendi sayfasına bağlayan, farklı boylarda kartlardan oluşan mozaik. */
@@ -15,6 +17,8 @@ export function IndustriesPage() {
   const { t, i18n } = useTranslation();
   const text = useIndustriesText();
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isMobile = useIsMobile();
+  const numberFormat = new Intl.NumberFormat(i18n.language, { minimumIntegerDigits: 2 });
   const introRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -47,6 +51,20 @@ export function IndustriesPage() {
         </section>
 
         <IndustryMosaic />
+
+        {/* Telefonda tek sütunlu mozaiğin ilerleme şeridi. Mozaiğin içine konmaz: oradaki `container-type` sabit
+            konumlu şeridi ekrana değil bölüme bağlardı. Kapsayıcı mozaikle bittiği için şerit de onunla biter. */}
+        {isMobile && (
+          <ListProgressBar
+            itemSelector="[data-card]"
+            items={INDUSTRIES.map((industry, index) => ({
+              number: numberFormat.format(index + 1),
+              label: t(industry.labelKey),
+            }))}
+            total={numberFormat.format(INDUSTRIES.length)}
+            refreshKey={i18n.language}
+          />
+        )}
       </div>
     </>
   );

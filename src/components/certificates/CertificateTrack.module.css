@@ -70,9 +70,13 @@
   outline-offset: -1px;
 }
 
-/* Numara, başlık, açıklama ve düğme kartın sağ kenarına yaslıdır. */
+/*
+ * Numara, başlık, açıklama ve düğme kartın sağ kenarına yaslıdır. Sütun daralmaz: ölçüm anında kart yüksekliği
+ * henüz yokken yüklenmemiş (lazy) görseller kartı sıkıştırır, sütun verilen genişliği almazsa ölçüm yanlış çıkar.
+ */
 .info {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: var(--space-sm);
   text-align: end;

@@ -21,8 +21,8 @@ type ListProgressBarProps = {
 
 /**
  * Telefonda uzun listelerin altındaki sabit şerit: solda sayaç, sağda bakılan öğenin kısa adı. Kaydırdıkça vurgu
- * rengindeki dolgu soldan dolar. Sayfanın en üstünden listenin sonu ekrana gelene kadar dolar; liste ekrandan çıkarken
- * veya zaten ekrana sığıyorsa gizlenir. Bilgi amaçlıdır, ekran okuyucudan gizlidir.
+ * rengindeki dolgu soldan dolar. Sayfanın en üstünden listenin sonu ekrana gelene kadar dolar. Liste ekrana sığıyorsa
+ * gizlenir; sayfa sonunda footer'ın arkasında kalır (z-index, CSS). Bilgi amaçlıdır, ekran okuyucudan gizlidir.
  *
  * İlerlemesi gösterilen bölümün doğrudan içine konur, bölüm şeridin üst öğesinden bulunur. Bölümün ref'i dışarıdan
  * verilmez: React alt bileşenin efektlerini üst öğenin ref'i bağlanmadan önce çalıştırır, kurulumda ref boş kalırdı.
@@ -57,7 +57,6 @@ export function ListProgressBar({ itemSelector, items, total, refreshKey = '' }:
         setCurrentIndex(Math.max(0, elements.findLastIndex((element) => top(element) <= line)));
       };
 
-      const hide = (isHidden: boolean) => bar.toggleAttribute('data-hidden', isHidden);
       show(0);
       ScrollTrigger.create({
         trigger: target,
@@ -69,16 +68,8 @@ export function ListProgressBar({ itemSelector, items, total, refreshKey = '' }:
           bar.toggleAttribute('data-static', self.end <= self.start);
         },
       });
-      ScrollTrigger.create({
-        trigger: target,
-        start: 'bottom 60%',
-        end: 'max',
-        onToggle: (self) => hide(self.isActive),
-        onRefresh: (self) => hide(self.isActive),
-      });
 
       return () => {
-        bar.removeAttribute('data-hidden');
         bar.removeAttribute('data-static');
       };
     },

@@ -1,9 +1,12 @@
-/* Telefonda listenin altındaki sabit ilerleme şeridi (sertifikalar, projeler, referanslar). */
+/*
+ * Telefonda listenin altındaki sabit ilerleme şeridi (sertifikalar, projeler, referanslar, sektörler). Sayfa sonunda footer
+ * şeridin üstünden geçip onu örter, yukarı kaydırınca şerit footer'ın arkasından yeniden görünür.
+ */
 .bar {
   position: fixed;
   inset-block-end: 0;
   inset-inline: 0;
-  z-index: var(--z-section-rail);
+  z-index: var(--z-list-bar);
   box-sizing: content-box;
   block-size: var(--list-bar-height);
   padding-block-end: env(safe-area-inset-bottom);
@@ -18,7 +21,6 @@
     visibility var(--duration-base);
 }
 
-.bar[data-hidden],
 .bar[data-static] {
   visibility: hidden;
   transform: translateY(100%);
@@ -34,7 +36,7 @@
   block-size: var(--list-bar-height);
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   color: var(--color-black);
-  background: var(--surface-line);
+  background: var(--list-bar-track);
 }
 
 .counter {
@@ -45,7 +47,7 @@
 }
 
 .total {
-  color: var(--surface-muted);
+  color: var(--list-bar-muted);
 }
 
 .name {

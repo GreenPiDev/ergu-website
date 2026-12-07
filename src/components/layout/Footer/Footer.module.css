@@ -1,5 +1,6 @@
 .root {
   position: relative;
+  z-index: var(--z-footer);
   padding-block-end: max(var(--space-xs), env(safe-area-inset-bottom));
   color: var(--surface-fg);
   background: var(--surface-bg);
