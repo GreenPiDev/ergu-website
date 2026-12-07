@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties, type MutableRefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../../../animations/gsap';
@@ -15,10 +15,14 @@ interface FacilityBarProps {
   onSelect: (facility: FacilityId | null) => void;
   /** Fareyle butonun üstüne gelince lokasyon, ayrılınca null. Yalnızca fare: dokunmada tıklama yeterli. */
   onPreview: (facility: FacilityId | null) => void;
+  /** Telefondaki turun o an vurguladığı lokasyon: butonu da aynı renkte yanar. */
+  tourFacility: FacilityId | null;
+  /** Bant açıkken lokasyonları, bantta görünür ve sağdan girmekte olandan başlayarak sıralayan işlev (tur sırayı buradan alır). */
+  rankRef: MutableRefObject<(() => FacilityId[]) | null>;
 }
 
 /** Şehir hero'sunun altında, sağa yaslı tek satır lokasyon butonları (Barlow). Dar ekranda satır yatay kayar. */
-export function FacilityBar({ selected, onSelect, onPreview }: FacilityBarProps) {
+export function FacilityBar({ selected, onSelect, onPreview, tourFacility, rankRef }: FacilityBarProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const reducedMotion = usePrefersReducedMotion();
@@ -52,6 +56,31 @@ export function FacilityBar({ selected, onSelect, onPreview }: FacilityBarProps)
     { scope: trackRef, dependencies: [isMarquee] },
   );
 
+  // Tur sırası bantla eşlenir: bandın %65'ine en yakın buton önce gelir. O nokta bandın sağ yarısıdır, buton yanarken sola
+  // kayıp çıkana kadar bir süre görünür kalır. Bantta olmayan (görünmeyen) lokasyonlar sona gider.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!isMarquee || !track) return;
+    rankRef.current = () => {
+      const view = track.parentElement?.getBoundingClientRect();
+      if (!view) return [...FACILITY_IDS];
+      const anchor = view.left + view.width * 0.65;
+      const distances = new Map<FacilityId, number>();
+      track.querySelectorAll<HTMLElement>('button[data-facility]').forEach((button) => {
+        const box = button.getBoundingClientRect();
+        // Ekranın içinde tam görünmeyen buton adaydır ama sona kalır.
+        const hidden = box.left < view.left || box.right > view.right ? 1e4 : 0;
+        const distance = Math.abs(box.left + box.width / 2 - anchor) + hidden;
+        const id = button.dataset.facility as FacilityId;
+        distances.set(id, Math.min(distances.get(id) ?? Infinity, distance));
+      });
+      return [...distances.entries()].sort((a, b) => a[1] - b[1]).map(([id]) => id);
+    };
+    return () => {
+      rankRef.current = null;
+    };
+  }, [isMarquee, rankRef]);
+
   const renderItems = (hidden: boolean) =>
     FACILITY_IDS.map((id) => (
       <li key={id}>
@@ -61,6 +90,8 @@ export function FacilityBar({ selected, onSelect, onPreview }: FacilityBarProps)
           // Seçili ve hover çerçevesi perdeyle aynı renkte: lokasyonun token'ı.
           style={{ '--facility-color': `var(${facilityColorToken(id)})` } as CSSProperties}
           aria-pressed={selected === id}
+          data-facility={id}
+          data-tour={tourFacility === id}
           // Bantın ikinci kopyası yalnızca görsel devamdır: ekran okuyucu ve klavye için tek set yeter.
           tabIndex={hidden ? -1 : undefined}
           onClick={() => onSelect(selected === id ? null : id)}

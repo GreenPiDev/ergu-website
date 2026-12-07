@@ -35,11 +35,12 @@ function getMaxDpr(isMobile: boolean, quality: Quality): number {
   return quality === 'low' ? 1.25 : 1.75;
 }
 
-/** Telefondaki lokasyon turu (ms): ilk vurgudan önce bekleme, bir lokasyonun yanık kalışı, iki vurgu arası boşluk, dokunmadan sonra tura dönmeden önce bekleme. */
+/** Telefondaki lokasyon turu (ms): ilk vurgudan önce bekleme, bir lokasyonun yanık kalışı, iki vurgu arası boşluk, parmak çekildikten sonra tura dönmeden önce bekleme, dönüşte ilk vurgudan önce bekleme. */
 const TOUR_START_MS = 2500;
 const TOUR_ON_MS = 2200;
 const TOUR_GAP_MS = 500;
-const TOUR_IDLE_MS = 6000;
+const TOUR_IDLE_MS = 1500;
+const TOUR_RESUME_MS = 500;
 
 /** Tam ekran 3D şehir. Poster yok: sahne hemen yüklenir, ilk kareler hazır olunca koyu zeminden solarak gelir. */
 export function CityHero() {
@@ -108,32 +109,50 @@ export function CityHero() {
 
   // Tur: seçili lokasyon yokken, ekrandayken ve kullanıcı dokunmuyorken her lokasyon sırayla bir süre yanar, kısa bir
   // aradan sonra sıradaki yanar. Kullanıcı şehre dokununca veya bir lokasyon seçince durur, boşta kalınca sürer.
+  const rankRef = useRef<(() => FacilityId[]) | null>(null);
   const labelRef = useRef<HTMLParagraphElement>(null);
   const [touching, setTouching] = useState(false);
   const touchTimer = useRef<number>(0);
+  // Parmak basılıyken (sürükleme dahil) tur durur. Boşta kalma süresi parmak çekildiği andan sayılır: sürükleme ne kadar
+  // uzarsa uzasın bıraktıktan kısa süre sonra tur kendiliğinden devam eder.
   const pauseTour = useCallback(() => {
-    setTouching(true);
     window.clearTimeout(touchTimer.current);
-    touchTimer.current = window.setTimeout(() => setTouching(false), TOUR_IDLE_MS);
+    setTouching(true);
   }, []);
-  useEffect(() => () => window.clearTimeout(touchTimer.current), []);
+  useEffect(() => {
+    const release = () => {
+      window.clearTimeout(touchTimer.current);
+      touchTimer.current = window.setTimeout(() => setTouching(false), TOUR_IDLE_MS);
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    return () => {
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
+      window.clearTimeout(touchTimer.current);
+    };
+  }, []);
+  const hasToured = useRef(false);
   const tourActive = isMobile && !reducedMotion && ready && onScreen && tabVisible && !isLeaving && !facility && !touching;
   useEffect(() => {
     if (!tourActive) return;
-    let index = 0;
+    let last: FacilityId | null = null;
     let timer = 0;
     const show = () => {
-      const id = FACILITY_IDS[index % FACILITY_IDS.length];
+      // Sıra bandın akışından gelir: bantta görünür ve sağdan girmekte olan lokasyon yanar, art arda aynısı olmaz.
+      const ranked = rankRef.current?.() ?? [...FACILITY_IDS];
+      const id = ranked.find((candidate) => candidate !== last) ?? FACILITY_IDS[0];
+      last = id;
       setTourPreview(id);
       setTourLabel(id);
-      index += 1;
       timer = window.setTimeout(hide, TOUR_ON_MS);
     };
     const hide = () => {
       setTourPreview(null);
       timer = window.setTimeout(show, TOUR_GAP_MS);
     };
-    timer = window.setTimeout(show, TOUR_START_MS);
+    timer = window.setTimeout(show, hasToured.current ? TOUR_RESUME_MS : TOUR_START_MS);
+    hasToured.current = true;
     return () => {
       window.clearTimeout(timer);
       setTourPreview(null);
@@ -193,7 +212,13 @@ export function CityHero() {
           {t(`home.facilities.items.${tourLabel}`).toLocaleUpperCase(i18n.language)}
         </p>
       )}
-      <FacilityBar selected={facility} onSelect={setFacility} onPreview={setBarPreview} />
+      <FacilityBar
+        selected={facility}
+        onSelect={setFacility}
+        onPreview={setBarPreview}
+        tourFacility={tourPreview}
+        rankRef={rankRef}
+      />
     </div>
   );
 }

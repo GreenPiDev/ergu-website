@@ -73,7 +73,8 @@
     background-color var(--duration-base) var(--ease-standard);
 }
 
-.button[aria-pressed='true'] {
+.button[aria-pressed='true'],
+.button[data-tour='true'] {
   border-color: var(--facility-color, var(--color-accent));
   background: color-mix(in srgb, var(--facility-color, var(--color-accent)) 16%, transparent);
   color: var(--color-white);
