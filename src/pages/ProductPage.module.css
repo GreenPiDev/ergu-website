@@ -439,8 +439,20 @@
   }
 
   /* Tanıtımda görsel ile metin dikeyde ortalarından hizalanır; hangisi uzunsa diğeri onun ortasına gelir. */
+  /*
+   * İlk ekrana sığar: hero'nun altındaki alan tam ekran olur, görselin yüksekliği bu alandan bölümün dikey boşlukları
+   * düşülerek sınırlanır. Kısa ekranlarda görsel 4:3'ten taşmaz, object-fit ile kırpılır.
+   */
   .overview {
+    --overview-padding: clamp(1.5rem, 6svh, 4.5rem);
+
     align-items: center;
+    min-block-size: calc(100svh - var(--page-hero-block-size));
+    padding-block: var(--overview-padding);
+  }
+
+  .media {
+    max-block-size: calc(100svh - var(--page-hero-block-size) - 2 * var(--overview-padding));
   }
 
   .highlightList {
