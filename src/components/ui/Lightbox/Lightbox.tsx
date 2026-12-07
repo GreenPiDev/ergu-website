@@ -22,13 +22,15 @@ type LightboxProps = {
   /** Verilirse görselin altında önceki/sonraki düğmeleri çıkar, sol/sağ ok tuşları da aynı işi yapar. */
   onPrevious?: () => void;
   onNext?: () => void;
+  /** Düğmelerin yeri: `below` alt yazının altı, `sides` geniş ekranda görselin iki yanı (dar ekranda altta kalır). */
+  navPlacement?: 'below' | 'sides';
 };
 
 /**
  * Görseli tam ekran gösterir. Yapışık bölümlerdeki transform'lardan etkilenmemesi için `body` altına kurulur.
  * Yerel `dialog` kullanılmaz, üst katmana çıkıp özel imlecin altında kalırdı.
  */
-export function Lightbox({ src, alt, onClose, isDocument = false, caption, onPrevious, onNext }: LightboxProps) {
+export function Lightbox({ src, alt, onClose, isDocument = false, caption, onPrevious, onNext, navPlacement = 'below' }: LightboxProps) {
   const { t } = useTranslation();
   const prefersReducedMotion = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -186,6 +188,7 @@ export function Lightbox({ src, alt, onClose, isDocument = false, caption, onPre
       <div
         className={`${styles.stage} ${isDocument ? styles.documentStage : ''}`}
         onClick={handleBackdropClick}
+        data-nav={hasNavigation ? navPlacement : undefined}
         data-lenis-prevent={isDocument ? true : undefined}
       >
         {caption || hasNavigation ? (

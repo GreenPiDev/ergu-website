@@ -59,6 +59,26 @@
   justify-content: center;
 }
 
+/* Geniş ekranda düğmeler görselin iki yanında, dikeyde ortadadır. Boş alan tıklamayı zemine geçirir. */
+@media (min-width: 64rem) {
+  .stage[data-nav='sides'] {
+    padding-inline: calc(var(--gutter) * 2 + var(--touch-target));
+  }
+
+  .stage[data-nav='sides'] .nav {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: var(--gutter);
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .stage[data-nav='sides'] .navButton {
+    pointer-events: auto;
+  }
+}
+
 /* Şeffaf yuvarlak düğme, turuncu çerçeve ve ok. Fareyle üstüne gelince turuncu dolar, ok siyaha döner. */
 .navButton {
   position: relative;

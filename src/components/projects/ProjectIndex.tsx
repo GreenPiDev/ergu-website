@@ -1,11 +1,11 @@
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight';
-import { type PointerEvent, useCallback, useRef, useState } from 'react';
+import { type PointerEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { gsap, useGSAP } from '../../animations/gsap';
 import { useHasFinePointer, usePrefersReducedMotion } from '../../hooks/useDevice';
 import { Lightbox } from '../ui/Lightbox/Lightbox';
-import { pickText } from './countryList';
+import { groupByCountry, pickText } from './countryList';
 import { CountryIndex } from './CountryIndex';
 import { IndexRowContent } from './IndexRow';
 import indexRowStyles from './IndexRow.module.css';
@@ -32,7 +32,10 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   // Önizleme görselleri fare listeye ilk girdiğinde iner, dokunmatik cihazda hiç inmez.
   const [isPreviewArmed, setIsPreviewArmed] = useState(false);
-  const [viewing, setViewing] = useState<Project | null>(null);
+  const [viewingIndex, setViewingIndex] = useState<number | null>(null);
+  // Lightbox okları listede göründüğü sırayı (ülke gruplarına göre) izler.
+  const ordered = useMemo(() => groupByCountry(projects).flatMap((group) => group.items), [projects]);
+  const viewing = viewingIndex === null ? null : (ordered[viewingIndex] ?? null);
   const previewRef = useRef<HTMLDivElement>(null);
   const followRef = useRef<{ x: QuickTo; y: QuickTo } | null>(null);
   const lastPointerRef = useRef<{ clientX: number; clientY: number } | null>(null);
@@ -77,7 +80,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
 
   const open = (project: Project) => {
     setActiveId(null);
-    setViewing(project);
+    setViewingIndex(ordered.indexOf(project));
   };
 
   return (
@@ -157,7 +160,11 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
         <Lightbox
           src={viewing.url}
           alt={t('projects.photoAlt', { name: pickText(viewing.title, i18n.language) })}
-          onClose={() => setViewing(null)}
+          navPlacement="sides"
+          onClose={() => setViewingIndex(null)}
+          // Son projeden sonra ilkine, ilkinden önce sonuncuya geçer.
+          onPrevious={() => setViewingIndex((index) => ((index ?? 0) - 1 + ordered.length) % ordered.length)}
+          onNext={() => setViewingIndex((index) => ((index ?? 0) + 1) % ordered.length)}
           caption={<ProjectCaption project={viewing} language={i18n.language} />}
         />
       )}
