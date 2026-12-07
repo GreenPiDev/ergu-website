@@ -107,8 +107,7 @@ export function CategoryFilter({ options, selected, onChange }: CategoryFilterPr
         inert={!isOpen}
         style={maxHeight === null ? undefined : { maxBlockSize: `${maxHeight}px` }}
       >
-        <fieldset className={styles.fieldset}>
-          <legend className={styles.srOnly}>{t('home.facilityProducts.categoriesLabel')}</legend>
+        <div className={styles.group} role="group" aria-label={t('home.facilityProducts.categoriesLabel')}>
           <ul className={styles.options} data-lenis-prevent>
             {options.map((option) => (
               <li key={option.id}>
@@ -126,7 +125,7 @@ export function CategoryFilter({ options, selected, onChange }: CategoryFilterPr
               </li>
             ))}
           </ul>
-        </fieldset>
+        </div>
         <div className={styles.footer}>
           <button
             type="button"

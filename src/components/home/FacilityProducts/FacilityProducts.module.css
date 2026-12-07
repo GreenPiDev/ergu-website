@@ -308,6 +308,14 @@
   .head {
     padding-block-start: var(--space-sm);
   }
+
+  /* Arama ve kategori aynı satırda: listeye en az bir ürün satırı daha yer açılır. */
+  .filters {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    align-items: end;
+    padding-block-end: var(--space-xs);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
