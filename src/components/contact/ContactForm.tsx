@@ -10,7 +10,7 @@ import { GenericCheckbox } from '../ui/GenericCheckbox/GenericCheckbox';
 import { RollArrow, RollText } from '../ui/RollText/RollText';
 import styles from './ContactForm.module.css';
 import { PrivacyNotice } from './PrivacyNotice';
-import { ContactNotConfiguredError, submitContact } from './submitContact';
+import { submitContact } from './submitContact';
 
 const TOPICS = ['quote', 'technical', 'project', 'other'] as const;
 const MESSAGE_MAX = 2000;
@@ -37,7 +37,7 @@ type ContactOutput = z.output<typeof contactSchema>;
 // Hata mesajı alan altında gösterilen metin alanları.
 type TextFieldName = 'name' | 'email' | 'phone' | 'message';
 
-type SendStatus = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured';
+type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 // Konu ve onay boş başlar, seçilmeden gönderilemez.
 const DEFAULT_VALUES: DefaultValues<ContactInput> = { name: '', company: '', email: '', phone: '', message: '', website: '' };
@@ -133,8 +133,8 @@ export function ContactForm() {
       // Gönderimden sonra ön doldurma geri gelmesin, form boşalır.
       reset(DEFAULT_VALUES);
       setStatus('sent');
-    } catch (error) {
-      setStatus(error instanceof ContactNotConfiguredError ? 'unconfigured' : 'error');
+    } catch {
+      setStatus('error');
     }
   };
 

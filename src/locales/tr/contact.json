@@ -92,8 +92,7 @@
     "sending": "Gönderiliyor",
     "status": {
       "sent": "Teşekkürler, mesajınız bize ulaştı.",
-      "error": "Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da bizi telefonla arayın.",
-      "unconfigured": "[YER TUTUCU] Form henüz bir gönderim servisine bağlı değil."
+      "error": "Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da bizi telefonla arayın."
     },
     "errors": {
       "topic": "Bir konu seçin.",

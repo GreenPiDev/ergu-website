@@ -92,8 +92,7 @@
     "sending": "Sending",
     "status": {
       "sent": "Thank you, your message has reached us.",
-      "error": "Your message could not be sent. Please try again shortly or give us a call.",
-      "unconfigured": "[PLACEHOLDER] The form is not yet connected to a delivery service."
+      "error": "Your message could not be sent. Please try again shortly or give us a call."
     },
     "errors": {
       "topic": "Choose a topic.",
