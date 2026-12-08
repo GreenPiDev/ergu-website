@@ -27,7 +27,6 @@ export function PrivacyNotice() {
       data-lenis-prevent
     >
       <h3 className={styles.title}>{t('form.consent.notice.title')}</h3>
-      <p className={styles.draft}>{t('form.consent.notice.draftNote')}</p>
 
       {SECTIONS.map((key) => (
         <section key={key} className={styles.section}>

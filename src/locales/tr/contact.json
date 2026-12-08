@@ -40,12 +40,11 @@
       "more": "Aydınlatma metnini oku",
       "notice": {
         "title": "Kişisel Verilerin Korunması Aydınlatma Metni",
-        "draftNote": "[YER TUTUCU] Taslak metindir. Yayından önce firmanın ve hukuk danışmanının onayından geçmelidir.",
         "regionLabel": "Aydınlatma metni",
         "sections": {
           "controller": {
             "heading": "Veri sorumlusu",
-            "body": "6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla {{company}} ([YER TUTUCU: ticari unvan ve MERSİS numarası]) tarafından aşağıda açıklanan kapsamda işlenmektedir. Adres: {{address}}."
+            "body": "6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla {{company}} tarafından aşağıda açıklanan kapsamda işlenmektedir. Adres: {{address}}."
           },
           "data": {
             "heading": "İşlenen kişisel veriler",
@@ -61,11 +60,11 @@
           },
           "transfer": {
             "heading": "Aktarım",
-            "body": "Kişisel verileriniz yukarıdaki amaçlarla sınırlı olarak; formun iletilmesi ve e-posta hizmetinin sağlanması için hizmet aldığımız tedarikçilere ([YER TUTUCU: form ve e-posta hizmet sağlayıcısı, sunucularının bulunduğu ülke]) ve talep hâlinde yetkili kamu kurum ve kuruluşlarına KVKK’nın 8. ve 9. maddelerine uygun olarak aktarılabilir."
+            "body": "Kişisel verileriniz yukarıdaki amaçlarla sınırlı olarak; formun iletilmesi ve e-posta hizmetinin sağlanması için hizmet aldığımız bilişim ve e-posta altyapısı sağlayıcılarına ve talep hâlinde yetkili kamu kurum ve kuruluşlarına KVKK’nın 8. ve 9. maddelerine uygun olarak aktarılabilir."
           },
           "retention": {
             "heading": "Saklama süresi",
-            "body": "Kişisel verileriniz, işlenme amaçlarının gerektirdiği süre ve ilgili mevzuatta öngörülen süreler boyunca saklanır; bu sürelerin sonunda silinir, yok edilir veya anonim hâle getirilir. [YER TUTUCU: saklama süresi]"
+            "body": "Kişisel verileriniz, işlenme amaçlarının gerektirdiği süre ve ilgili mevzuatta öngörülen süreler boyunca saklanır; bu sürelerin sonunda silinir, yok edilir veya anonim hâle getirilir. Talebiniz sonuçlandıktan sonra verileriniz en fazla iki yıl saklanır."
           }
         },
         "rights": {

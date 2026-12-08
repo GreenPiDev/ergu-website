@@ -21,10 +21,6 @@
   letter-spacing: var(--tracking-nav);
 }
 
-.draft {
-  font-weight: var(--weight-medium);
-}
-
 .section {
   display: grid;
   gap: 0.375rem;

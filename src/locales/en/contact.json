@@ -40,12 +40,11 @@
       "more": "Read the privacy notice",
       "notice": {
         "title": "Privacy Notice on the Protection of Personal Data",
-        "draftNote": "[PLACEHOLDER] This is a draft. It must be approved by the company and its legal counsel before publication.",
         "regionLabel": "Privacy notice",
         "sections": {
           "controller": {
             "heading": "Data controller",
-            "body": "Under the Turkish Personal Data Protection Law No. 6698 (“KVKK”), your personal data is processed by {{company}} ([PLACEHOLDER: trade name and MERSIS number]) as the data controller, within the scope described below. Address: {{address}}."
+            "body": "Under the Turkish Personal Data Protection Law No. 6698 (“KVKK”), your personal data is processed by {{company}} as the data controller, within the scope described below. Address: {{address}}."
           },
           "data": {
             "heading": "Personal data processed",
@@ -61,11 +60,11 @@
           },
           "transfer": {
             "heading": "Transfers",
-            "body": "Limited to the purposes above, your personal data may be transferred to the suppliers we use to deliver the form and provide email services ([PLACEHOLDER: form and email service provider, country where its servers are located]) and, upon request, to authorised public authorities, in accordance with Articles 8 and 9 of the KVKK."
+            "body": "Limited to the purposes above, your personal data may be transferred to the IT and email infrastructure providers we use to deliver the form and provide email services and, upon request, to authorised public authorities, in accordance with Articles 8 and 9 of the KVKK."
           },
           "retention": {
             "heading": "Retention period",
-            "body": "Your personal data is kept for as long as the purposes of processing require and for the periods set out in the applicable legislation; at the end of these periods it is deleted, destroyed or anonymised. [PLACEHOLDER: retention period]"
+            "body": "Your personal data is kept for as long as the purposes of processing require and for the periods set out in the applicable legislation; at the end of these periods it is deleted, destroyed or anonymised. After your request has been concluded, your data is kept for a maximum of two years."
           }
         },
         "rights": {
