@@ -89,7 +89,7 @@ export function ContactForm() {
   const { t, i18n } = useTranslation('contact');
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<SendStatus>('idle');
-  // Ürün veya sektör sayfasından gelindiyse (`?topic=quote&product=busbar`, `?topic=quote&industry=oilGas`) konu
+  // Ürün veya sektör sayfasından gelindiyse (`?topic=quote&product=relays`, `?topic=quote&industry=oilGas`) konu
   // seçili, mesaj ürünün ya da sektörün adıyla dolu açılır.
   // Geçersiz parametreler yok sayılır. Değerler yalnızca ilk açılışta okunur.
   const [initialValues] = useState<DefaultValues<ContactInput>>(() => {

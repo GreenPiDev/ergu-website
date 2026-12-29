@@ -1,7 +1,7 @@
 /**
  * Ürün sayfaları. Yollar ve sıralama `navigation.ts › PRODUCTS_NAV` içindedir; menü, `/products` kategori listesi ve
  * ürün sayfaları oradan beslenir. Metinler `src/locales/{tr,en}/products.json › items` altındadır (kaynak: firmanın
- * eski sitesi, İngilizce metinler yayından önce firma onayından geçer).
+ * eski sitesi ve kurumsal kataloğu; köşk çeşitleri firmanın verdiği tanımlardan genişletildi).
  *
  * Yeni ürün eklemek: `PRODUCTS_NAV` içine bağlantıyı, `nav.main` altına adını, `products.json › items` altına
  * metnini, aşağıdaki listeye kimliğini, `PRODUCT_IMAGES` içine görselini ve `shared/stats.ts › STATS_PAGES` listesine yolunu ekle.
@@ -20,23 +20,26 @@ export type ProductId = keyof typeof trProducts.items;
 
 /** Sayfası olan ürünler. Eksik veya fazla kimlik derlemede yakalanır. */
 const PRODUCT_IDS: Readonly<Record<ProductId, true>> = {
-  instrumentTransformers: true,
-  lowVoltagePanels: true,
+  kiosks: true,
+  paintedSheetKiosk: true,
+  mobileSheetKiosk: true,
+  towerSheetKiosk: true,
+  galvanizedSheetKiosk: true,
+  singleCompartmentKiosk: true,
+  sandwichPanelKiosk: true,
+  switchgear: true,
+  transformers: true,
+  panels: true,
   transformerPanel: true,
   factoryPanel: true,
   constructionPanel: true,
-  evCharging: true,
-  lightingPoles: true,
-  steelKiosks: true,
-  concreteKiosks: true,
-  prefabBuildings: true,
-  busbar: true,
-  gasInsulatedSwitchgear: true,
   generators: true,
-  cables: true,
-  relayScada: true,
-  transformers: true,
-  upsRectifiers: true,
+  powerSupplies: true,
+  ups: true,
+  batteryRectifiers: true,
+  lightingPoles: true,
+  relays: true,
+  instrumentTransformers: true,
 };
 
 export function isProductId(id: string): id is ProductId {
@@ -51,8 +54,9 @@ export type ProductImage = {
 
 /**
  * Kategori kartı görseli: 4:3, WebP, `public/img/products/{kimlik}-480.webp` ve `-960.webp`. Kaynak, firmanın eski
- * sitesindeki ürün fotoğraflarıdır. Her ürünün görseli vardır, eksiği derlemede yakalanır. Yeni görsel eklemek: iki
- * boyutu bu adlarla koy, kimliği aşağıya yaz. Büyük dosya 960 px'ten darsa gerçek genişliği ikinci değer olarak verilir.
+ * sitesindeki ürün fotoğraflarıdır; köşk çeşitleri firmanın verdiği şeffaf zeminli görsellerdir ve `--color-paper`
+ * tonunda zemine ortalanmıştır. Her ürünün görseli vardır, eksiği derlemede yakalanır. Yeni görsel eklemek: iki boyutu
+ * bu adlarla koy, kimliği aşağıya yaz. Büyük dosya 960 px'ten darsa gerçek genişliği ikinci değer olarak verilir.
  */
 function productImage(id: ProductId, largeWidth = 960): ProductImage {
   const base = `/img/products/${id}`;
@@ -60,23 +64,26 @@ function productImage(id: ProductId, largeWidth = 960): ProductImage {
 }
 
 const PRODUCT_IMAGES: Record<ProductId, ProductImage> = {
-  instrumentTransformers: productImage('instrumentTransformers'),
-  lowVoltagePanels: productImage('lowVoltagePanels'),
+  kiosks: productImage('kiosks'),
+  paintedSheetKiosk: productImage('paintedSheetKiosk'),
+  mobileSheetKiosk: productImage('mobileSheetKiosk'),
+  towerSheetKiosk: productImage('towerSheetKiosk'),
+  galvanizedSheetKiosk: productImage('galvanizedSheetKiosk'),
+  singleCompartmentKiosk: productImage('singleCompartmentKiosk'),
+  sandwichPanelKiosk: productImage('sandwichPanelKiosk'),
+  switchgear: productImage('switchgear'),
+  transformers: productImage('transformers'),
+  panels: productImage('panels'),
   transformerPanel: productImage('transformerPanel'),
   factoryPanel: productImage('factoryPanel'),
   constructionPanel: productImage('constructionPanel'),
-  evCharging: productImage('evCharging'),
-  lightingPoles: productImage('lightingPoles'),
-  steelKiosks: productImage('steelKiosks'),
-  concreteKiosks: productImage('concreteKiosks'),
-  prefabBuildings: productImage('prefabBuildings'),
-  busbar: productImage('busbar'),
-  gasInsulatedSwitchgear: productImage('gasInsulatedSwitchgear'),
   generators: productImage('generators'),
-  cables: productImage('cables'),
-  relayScada: productImage('relayScada'),
-  transformers: productImage('transformers'),
-  upsRectifiers: productImage('upsRectifiers', 780),
+  powerSupplies: productImage('powerSupplies', 780),
+  ups: productImage('ups', 736),
+  batteryRectifiers: productImage('batteryRectifiers'),
+  lightingPoles: productImage('lightingPoles'),
+  relays: productImage('relays'),
+  instrumentTransformers: productImage('instrumentTransformers'),
 };
 
 export function getProductImage(id: ProductId): ProductImage {
@@ -86,7 +93,7 @@ export function getProductImage(id: ProductId): ProductImage {
 export type ProductLink = { id: ProductId; labelKey: NavLabelKey; path: string };
 
 export type ProductCategory = ProductLink & {
-  /** Alt ürünler (ör. Alçak Gerilim Dağıtım Panoları altındaki panolar). */
+  /** Alt ürünler (ör. Panolar altındaki trafo, fabrika ve şantiye panoları). */
   children: ProductLink[];
 };
 
@@ -112,7 +119,7 @@ export function productRowId(id: ProductId): string {
   return `product-${id}`;
 }
 
-/** Dilden bağımsız yolun ürün sayfası (`/products/busbar` gibi), yoksa null. */
+/** Dilden bağımsız yolun ürün sayfası (`/products/relays` gibi), yoksa null. */
 export function getProductPage(route: string): ProductCategory | null {
   const page = NAV_PAGES.find((node) => node.path === route);
   if (!page || !isProductId(page.id)) return null;
@@ -138,7 +145,7 @@ export function getProductLink(id: string): ProductLink | null {
  * Lokasyona bağlanan ürünler (`shared/productFacilities.ts`) ürün kimlikleriyle derlemede karşılaştırılır: listede
  * olmayan kimlik hata verir, alt ürünü olan ana ürünler dışında listeye eklenmemiş ürün de hata verir.
  */
-type ParentProductId = 'lowVoltagePanels';
+type ParentProductId = 'kiosks' | 'panels' | 'powerSupplies';
 type AssertNever<T extends never> = T;
 export type UsageProductCoverage = AssertNever<
   Exclude<UsageProductId, ProductId> | Exclude<ProductId, UsageProductId | ParentProductId>

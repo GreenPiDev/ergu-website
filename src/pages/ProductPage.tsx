@@ -17,7 +17,7 @@ import styles from './ProductPage.module.css';
 const IMAGE_SIZES = '(max-width: 63.99rem) 100vw, 40vw';
 
 /**
- * Ürün sayfası. Bölümler sırayla: tanıtım ve görsel, varsa çeşitler (Alçak Gerilim Dağıtım Panoları), koyu zeminde
+ * Ürün sayfası. Bölümler sırayla: tanıtım ve görsel, varsa çeşitler (Köşkler, Panolar, Güç Kaynakları), koyu zeminde
  * öne çıkanlar, sık sorulan sorular, koyu zeminde iletişime yönlendirme ve menüdeki bir sonraki ürüne geçiş. Art arda gelen açık bölümler beyaz ve kâğıt
  * tonuyla ayrışır.
  */

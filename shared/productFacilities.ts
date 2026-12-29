@@ -25,34 +25,33 @@ export const FACILITY_IDS = [
 export type FacilityId = (typeof FACILITY_IDS)[number];
 
 /**
- * Lokasyona bağlanabilen ürünler, ürün menüsündeki sırayla. Alt ürünü olan ana ürün (Alçak Gerilim Dağıtım Panoları)
- * listede yoktur: alt ürünlerinden biri bir lokasyonda kullanılıyorsa ana ürün de orada görünür. Liste
+ * Lokasyona bağlanabilen ürünler, ürün menüsündeki sırayla. Alt ürünü olan ana ürünler (Köşkler, Panolar, Güç
+ * Kaynakları) listede yoktur: alt ürünlerinden biri bir lokasyonda kullanılıyorsa ana ürün de orada görünür. Liste
  * `src/content/products.ts` içinde ürün kimlikleriyle derlemede karşılaştırılır.
  */
 export const USAGE_PRODUCT_IDS = [
-  'instrumentTransformers',
+  'paintedSheetKiosk',
+  'mobileSheetKiosk',
+  'towerSheetKiosk',
+  'galvanizedSheetKiosk',
+  'singleCompartmentKiosk',
+  'sandwichPanelKiosk',
+  'switchgear',
+  'transformers',
   'transformerPanel',
   'factoryPanel',
   'constructionPanel',
-  'evCharging',
-  'lightingPoles',
-  'steelKiosks',
-  'concreteKiosks',
-  'prefabBuildings',
-  'busbar',
-  'gasInsulatedSwitchgear',
   'generators',
-  'cables',
-  'relayScada',
-  'transformers',
-  'upsRectifiers',
+  'ups',
+  'batteryRectifiers',
+  'lightingPoles',
+  'relays',
+  'instrumentTransformers',
 ] as const;
 
 export type UsageProductId = (typeof USAGE_PRODUCT_IDS)[number];
 
 export type ProductFacilityMap = Record<UsageProductId, FacilityId[]>;
-
-const ALL_FACILITIES = [...FACILITY_IDS];
 
 /** Kendi OG trafo merkezi olan tesisler. Okul, kreş ve banka şubesi şebekeden AG ile beslenir. */
 const MV_FACILITIES: FacilityId[] = [
@@ -66,34 +65,37 @@ const MV_FACILITIES: FacilityId[] = [
   'airport',
 ];
 
+/** Sac köşklerin taslak lokasyonları (eski "Sac Köşk Binalar" ürününden). */
+const KIOSK_FACILITIES: FacilityId[] = ['cableCar', 'greenhouse', 'militaryCampus', 'airport'];
+
+/** Kesintinin kritik olduğu tesisler: UPS ve akü redresör grupları. */
+const CRITICAL_LOAD_FACILITIES: FacilityId[] = [
+  'hospital',
+  'bank',
+  'cableCar',
+  'militaryCampus',
+  'scienceCenter',
+  'airport',
+];
+
 /**
- * Taslak ilişki: ürün tanımları ve sektör mantığına göre yerleştirildi, firma onayı bekler (PROGRESS.md). Kablo her
- * binada, trafo ve OG ekipmanı yalnızca trafo merkezi olan tesislerde, fabrika panosu üretim ve atölye alanı olan
- * yerlerde, jeneratör ve UPS kesintinin kritik olduğu yerlerde bulunur. Panelden kaydedilince yerini R2'deki kayıt alır; panelde "Taslağa dön"
- * ile yeniden yüklenebilir.
+ * Taslak ilişki: ürün tanımları ve sektör mantığına göre yerleştirildi, firma onayı bekler (PROGRESS.md). Trafo ve
+ * OG ekipmanı yalnızca trafo merkezi olan tesislerde, fabrika panosu üretim ve atölye alanı olan yerlerde, jeneratör,
+ * UPS ve akü redresör grupları kesintinin kritik olduğu yerlerde bulunur. Panelden kaydedilince yerini R2'deki kayıt
+ * alır; panelde "Taslağa dön" ile yeniden yüklenebilir.
  */
 export const DEFAULT_PRODUCT_FACILITIES: ProductFacilityMap = {
-  instrumentTransformers: MV_FACILITIES,
+  paintedSheetKiosk: KIOSK_FACILITIES,
+  mobileSheetKiosk: KIOSK_FACILITIES,
+  towerSheetKiosk: KIOSK_FACILITIES,
+  galvanizedSheetKiosk: KIOSK_FACILITIES,
+  singleCompartmentKiosk: KIOSK_FACILITIES,
+  sandwichPanelKiosk: KIOSK_FACILITIES,
+  switchgear: ['hospital', 'militaryCampus', 'scienceCenter', 'airport'],
+  transformers: MV_FACILITIES,
   transformerPanel: MV_FACILITIES,
   factoryPanel: ['greenhouse', 'militaryCampus', 'airport'],
   constructionPanel: ['housing', 'airport'],
-  evCharging: ['hospital', 'housing', 'culturalCenter', 'scienceCenter', 'airport'],
-  lightingPoles: [
-    'hospital',
-    'school',
-    'kindergarten',
-    'cableCar',
-    'housing',
-    'militaryCampus',
-    'culturalCenter',
-    'scienceCenter',
-    'airport',
-  ],
-  steelKiosks: ['cableCar', 'greenhouse', 'militaryCampus', 'airport'],
-  concreteKiosks: ['hospital', 'housing', 'militaryCampus', 'culturalCenter', 'scienceCenter', 'airport'],
-  prefabBuildings: ['cableCar', 'militaryCampus', 'airport'],
-  busbar: ['hospital', 'housing', 'culturalCenter', 'scienceCenter', 'airport'],
-  gasInsulatedSwitchgear: ['hospital', 'militaryCampus', 'scienceCenter', 'airport'],
   generators: [
     'hospital',
     'bank',
@@ -105,10 +107,21 @@ export const DEFAULT_PRODUCT_FACILITIES: ProductFacilityMap = {
     'scienceCenter',
     'airport',
   ],
-  cables: ALL_FACILITIES,
-  relayScada: ['hospital', 'cableCar', 'militaryCampus', 'scienceCenter', 'airport'],
-  transformers: MV_FACILITIES,
-  upsRectifiers: ['hospital', 'bank', 'cableCar', 'militaryCampus', 'scienceCenter', 'airport'],
+  ups: CRITICAL_LOAD_FACILITIES,
+  batteryRectifiers: CRITICAL_LOAD_FACILITIES,
+  lightingPoles: [
+    'hospital',
+    'school',
+    'kindergarten',
+    'cableCar',
+    'housing',
+    'militaryCampus',
+    'culturalCenter',
+    'scienceCenter',
+    'airport',
+  ],
+  relays: ['hospital', 'cableCar', 'militaryCampus', 'scienceCenter', 'airport'],
+  instrumentTransformers: MV_FACILITIES,
 };
 
 function isFacilityId(value: string): value is FacilityId {

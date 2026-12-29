@@ -73,7 +73,7 @@ function PanelLink({ node }: { node: NavLinkNode }) {
   );
 }
 
-/** Panel içindeki alt menü (ör. Alçak Gerilim Dağıtım Panoları): sağa doğru açılır, sığmazsa sola. */
+/** Panel içindeki alt menü (ör. Panolar): sağa doğru açılır, sığmazsa sola. */
 function PanelGroup({ node }: { node: NavGroupNode }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
