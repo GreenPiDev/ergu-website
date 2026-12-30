@@ -146,6 +146,16 @@
       "results_other": "{{count}} products found",
       "noResults": "No products match your filters.",
       "clearFilters": "Clear filters"
+    },
+    "film": {
+      "label": "Video",
+      "eyebrow": "Video · in Turkish",
+      "title": "Meet Ergü Enerji",
+      "open": "Watch the video: Meet Ergü Enerji",
+      "reopen": "Watch the video",
+      "minimize": "Minimise the video card",
+      "player": "Ergü Enerji video",
+      "frameTitle": "Ergü Enerji video (YouTube)"
     }
   },
   "placeholderPage": {

@@ -5,6 +5,7 @@ import { usePageCurtain, usePageRevealHold } from '../../../animations/pageRevea
 import { useIsMobile, usePrefersReducedMotion } from '../../../hooks/useDevice';
 import { FacilityBar } from '../FacilityBar/FacilityBar';
 import { FacilityProducts } from '../FacilityProducts/FacilityProducts';
+import { HomeFilm } from '../HomeFilm/HomeFilm';
 import { useProductFacilities } from '../FacilityProducts/useProductFacilities';
 import { setCursorLabel } from '../../ui/CustomCursor/cursorEvents';
 import type { FrameInset } from './CityCanvas';
@@ -61,6 +62,10 @@ export function CityHero() {
   const [onScreen, setOnScreen] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
   const [facility, setFacility] = useState<FacilityId | null>(null);
+  // Video oynatıcısı açıkken şehir çizilmez (oynatıcı ekranın tamamını kaplar).
+  const [filmOpen, setFilmOpen] = useState(false);
+  // Video kartının genişliği: lokasyon bandı soldan bu kadar yer bırakır (FacilityBar.module.css).
+  const [filmReserve, setFilmReserve] = useState(0);
   // Fareyle üstünde durulan lokasyon: perdesi seçili perdeyle birlikte açılır, seçimi değiştirmez. Butondan ve şehirden
   // gelen önizleme ayrı tutulur, buton önceliklidir. Tek durumda şehrin tuvali butonun önizlemesini siliyordu: tuvalden
   // butona geçerken React butonun onPointerEnter'ını pointerout sırasında çalıştırır, tuvalin yerel pointerleave'i
@@ -175,11 +180,17 @@ export function CityHero() {
 
   return (
     // Hero'da özel imleç karışımsız çizilir: 3D tuvalin üstündeki karışım kareyi uzatıyordu (CustomCursor).
-    <div ref={wrapRef} className={styles.root} data-cursor-blend="off" onPointerDown={pauseTour}>
+    <div
+      ref={wrapRef}
+      className={styles.root}
+      style={{ '--home-film-reserve': `${filmReserve}px` } as CSSProperties}
+      data-cursor-blend="off"
+      onPointerDown={pauseTour}
+    >
       <Suspense fallback={null}>
         <CityCanvas
           className={styles.canvas}
-          active={onScreen && tabVisible && !isLeaving}
+          active={onScreen && tabVisible && !isLeaving && !filmOpen}
           ready={ready}
           quality={quality}
           maxDpr={getMaxDpr(isMobile, quality)}
@@ -212,6 +223,8 @@ export function CityHero() {
           {t(`home.facilities.items.${tourLabel}`).toLocaleUpperCase(i18n.language)}
         </p>
       )}
+      {/* Şehir göründükten sonra sol altta video kartı; lokasyon paneli açıkken gizlenir. */}
+      <HomeFilm visible={hasRevealed && !isCurtainUp && !facility} open={filmOpen} onOpenChange={setFilmOpen} onReserveChange={setFilmReserve} />
       <FacilityBar
         selected={facility}
         onSelect={setFacility}

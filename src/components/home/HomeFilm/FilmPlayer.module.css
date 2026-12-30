@@ -1,0 +1,55 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  color: var(--color-white);
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--color-carbon);
+  transform-origin: 50% 100%;
+}
+
+/* Kapatma düğmesi (Lightbox'tan) oynatıcı sahnesinin üstünde kalır. */
+.close {
+  z-index: 1;
+}
+
+/* Üstte kapatma düğmesi ve çentik, altta güvenli alan payı bırakılır. */
+.stage {
+  --film-pad-block-start: calc(var(--touch-target) + var(--space-md) + env(safe-area-inset-top));
+  --film-pad-block-end: calc(var(--space-md) + env(safe-area-inset-bottom));
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--film-pad-block-start) var(--film-pad-block-end);
+  padding-inline: calc(var(--gutter) + env(safe-area-inset-left)) calc(var(--gutter) + env(safe-area-inset-right));
+}
+
+/* 16:9 kutu ekrana sığar: genişlik hem yatayda hem de kalan yükseklikten hesaplanan genişlikte sınırlanır. */
+.frame {
+  inline-size: min(100%, calc((100svh - var(--film-pad-block-start) - var(--film-pad-block-end)) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: var(--color-black);
+  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+}
+
+.iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+/* Odak bekçileri görünmezdir, yalnızca Tab'ı karşı uca aktarır. */
+.guard {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

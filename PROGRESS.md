@@ -297,6 +297,11 @@
 - **Hücreler metni:** hava izoleli ve metal clad bölümleri kurumsal kataloğun 10. ve 14. sayfalarından yazıldı (IEC 62271-200, 40,5 kV, beş bölüm).
 - **Köşk çeşitleri metni:** kullanıcının verdiği kısa tanımlar genişletilerek yazıldı (tanıtım, öne çıkanlar, üç soru).
 
+### Ana sayfa: video kartı (2026-12-30, ekranda henüz görülmedi)
+
+- Firmanın istediği YouTube videosu (`cJXCIv2wbF0`, atv "İş Dünyası" programı) ana sayfada sol altta 16:9 kart olarak durur, alt kenarı lokasyon butonlarıyla hizalı (bant soldan kartın ölçülen genişliği kadar yer bırakır, `--home-film-reserve`): çerçevesi şehirle birlikte iskelet olarak gelir (kapak alanında akan parıltı, yazıların yerinde çubuklar), kapak inince ve en erken 0,9 sn sonra içerik solarak dolar. Lokasyon paneli açıkken gizlenir. Küçültülünce yerinde "Videoyu izle" düğmesi kalır (durum saklanmaz). Tıklayınca `FilmPlayer` tam ekran açılır (Lightbox'ın perde hareketi ve kapatma düğmesi), açıkken şehir çizilmez.
+- YouTube yalnızca oynatıcı açılınca yüklenir (`youtube-nocookie.com`); kapak yerel (`public/img/home/film-poster.{avif,webp}`, YouTube kapağından). Veri `src/content/film.ts`, metinler `common.json › home.film.*`. Videonun YouTube başlığındaki "%95 ihracat" ifadesi sitede kullanılmadı, süre de gösterilmiyor. Özel imleç iframe'in üstünde gizlenir.
+
 ## Sıradaki Teknik İşler
 
 - Rota bazlı code splitting.

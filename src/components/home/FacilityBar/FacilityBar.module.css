@@ -12,7 +12,9 @@
   /* Bant ve satırın boş kısmı şehri örtmez: altındaki tesisler fareyle seçilebilir, yalnızca butonlar tıklanır. */
   pointer-events: none;
   padding-block: var(--space-lg) calc(var(--space-md) + env(safe-area-inset-bottom));
-  padding-inline: calc(var(--gutter) + env(safe-area-inset-left)) calc(var(--gutter) + env(safe-area-inset-right));
+  /* Solda video kartının yeri (HomeFilm), kart yoksa sıfır. */
+  padding-inline: calc(var(--gutter) + env(safe-area-inset-left) + var(--home-film-reserve, 0px))
+    calc(var(--gutter) + env(safe-area-inset-right));
   background: linear-gradient(
     to top,
     color-mix(in srgb, var(--color-carbon) 72%, transparent) 0%,

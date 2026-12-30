@@ -146,6 +146,16 @@
       "results_other": "{{count}} ürün bulundu",
       "noResults": "Seçiminizle eşleşen ürün bulunamadı.",
       "clearFilters": "Filtreleri temizle"
+    },
+    "film": {
+      "label": "Video",
+      "eyebrow": "Video",
+      "title": "Ergü Enerji'yi tanıyın",
+      "open": "Videoyu izle: Ergü Enerji'yi tanıyın",
+      "reopen": "Videoyu izle",
+      "minimize": "Video kartını küçült",
+      "player": "Ergü Enerji videosu",
+      "frameTitle": "Ergü Enerji videosu (YouTube)"
     }
   },
   "placeholderPage": {

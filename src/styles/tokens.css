@@ -126,6 +126,9 @@
   --text-facility-panel-title: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
   --text-facility-panel-item: clamp(1rem, 0.94rem + 0.22vw, 1.1875rem);
   --text-facility-panel-small: clamp(0.8125rem, 0.78rem + 0.12vw, 0.9375rem);
+  /* Ana sayfanın sol altındaki video kartı: üst etiket ve başlık (dar kesim Saira). */
+  --text-home-film-eyebrow: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --text-home-film-title: clamp(0.9375rem, 0.85rem + 0.3vw, 1.1875rem);
   /* Yönetim paneli: sade, okunaklı bir çalışma arayüzü. */
   --text-admin-display: clamp(3rem, 1.6rem + 6vw, 8.5rem);
   --text-admin-title: clamp(2.25rem, 1.6rem + 2.6vw, 4.5rem);
@@ -170,6 +173,10 @@
   --facility-panel-width: min(28rem, max(21rem, 30vw));
   --facility-panel-sheet-height: 60svh;
   --facility-panel-thumb: clamp(3.75rem, 3.4rem + 1vw, 4.5rem);
+  /* Ana sayfadaki video kartının genişliği (16:9 kapak), telefonda ve yatay telefonda küçük hali. Oynatıcının oynat işareti. */
+  --home-film-width: clamp(13rem, 9rem + 8vw, 19rem);
+  --home-film-width-compact: 10rem;
+  --home-film-play: clamp(2.75rem, 2.4rem + 1vw, 3.5rem);
   /* Galerinin alt şeridindeki küçük görsellerin yüksekliği. */
   --gallery-thumb-height: min(clamp(3.5rem, 2.9rem + 1.6vw, 5rem), max(var(--touch-target), 9svh));
   --gallery-arrow-size: clamp(3rem, 2.6rem + 1.2vw, 4rem);

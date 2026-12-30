@@ -106,6 +106,7 @@ function CursorElements() {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (event.target instanceof HTMLIFrameElement) return;
       const { clientX: x, clientY: y } = event;
       pointer.x = x;
       pointer.y = y;
@@ -133,6 +134,12 @@ function CursorElements() {
 
     const handlePointerOver = (event: PointerEvent) => {
       const target = event.target instanceof Element ? event.target : null;
+      // iframe'in içine (video oynatıcısı) olaylar gelmez, imleç kenarda donmasın diye gizlenir. Sayfaya dönülünce ilk
+      // hareketle yeniden belirir.
+      if (target instanceof HTMLIFrameElement) {
+        setVisible(false);
+        return;
+      }
       const interactive = target !== null && target.closest(INTERACTIVE_SELECTOR) !== null;
       const plain = !FORCE_BLEND && target !== null && target.closest(PLAIN_SURFACE_SELECTOR) !== null;
       dot.classList.toggle(styles.noBlend, plain);

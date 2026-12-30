@@ -1,0 +1,361 @@
+/* Sol altta, alt kenarı lokasyon butonlarının alt kenarıyla hizalı (FacilityBar'ın alt payı). Bant soldan kartın
+   genişliği kadar yer bırakır (--home-film-reserve, HomeFilm.tsx): ölçülen genişliğe sağdaki boşluk da dahildir.
+   Bandın koyulaşan zemini kartı örtmesin diye bandın üstündedir. Gelişte alttan kayar, giderken iner ve söner.
+   Yalnızca transform ve opacity. */
+.root {
+  position: absolute;
+  inset-inline-start: calc(var(--gutter) + env(safe-area-inset-left));
+  inset-block-end: calc(var(--space-md) + env(safe-area-inset-bottom));
+  z-index: 3;
+  padding-inline-end: var(--space-sm);
+  color: var(--color-white);
+  opacity: 0;
+  transform: translate3d(0, var(--space-md), 0);
+  visibility: hidden;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    opacity var(--duration-base) var(--ease-standard),
+    visibility 0s linear var(--duration-slow);
+}
+
+.root[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    opacity var(--duration-base) var(--ease-standard),
+    visibility 0s;
+}
+
+/* Köşesiz ince çerçeve, lokasyon butonları ve ürün paneliyle aynı dil. */
+.card {
+  position: relative;
+  inline-size: var(--home-film-width);
+  animation: arrive var(--duration-base) var(--ease-out);
+}
+
+.open {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  text-align: start;
+  color: inherit;
+  background: color-mix(in srgb, var(--color-carbon) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.poster {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    opacity var(--duration-slow) var(--ease-standard);
+}
+
+/* İskelet: kart şehirle birlikte boş gelir, kapak alanında soluk bir parıltı soldan sağa akar, yazıların yerinde ince
+   çubuklar durur. Kart dolunca (data-filled) içerik solarak gelir, iskelet söner. Yalnızca transform ve opacity. */
+.card[data-filled='false'] .poster,
+.card[data-filled='false'] .play,
+.card[data-filled='false'] .dismissMark,
+.card[data-filled='false'] .eyebrow,
+.card[data-filled='false'] .title {
+  opacity: 0;
+}
+
+.play,
+.dismissMark,
+.eyebrow,
+.title {
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--color-white) 9%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: shimmer 1.4s var(--ease-standard) infinite;
+}
+
+.card[data-filled='true'] .shimmer {
+  opacity: 0;
+}
+
+.card[data-filled='true'] .shimmer::before {
+  animation: none;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* Yazıların yerindeki çubuklar: yazının kutusunu kaplar, böylece dolunca kartın boyu değişmez. */
+.eyebrow::after,
+.title::after {
+  content: '';
+  position: absolute;
+  inset-block: 22%;
+  inset-inline-start: 0;
+  background: color-mix(in srgb, var(--color-white) 12%, transparent);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.eyebrow::after {
+  inline-size: 40%;
+}
+
+.title::after {
+  inline-size: 75%;
+}
+
+.card[data-filled='false'] .eyebrow::after,
+.card[data-filled='false'] .title::after {
+  opacity: 1;
+}
+
+/* Kapağın üstünde hafif karartma: oynat işareti her kapakta seçilir. */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-carbon) 28%, transparent);
+  pointer-events: none;
+}
+
+/* Turuncu çerçeveli yuvarlak oynat işareti (Lightbox'taki gezinme düğmeleriyle aynı dil); fareyle üstüne gelince dolar. */
+.play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--home-film-play);
+  aspect-ratio: 1;
+  color: var(--color-white);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-carbon) 40%, transparent);
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+}
+
+.play::before {
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  content: '';
+  background: var(--color-accent);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Sağa bakan üçgen; optik ortalama için biraz sağa kayık. */
+.playMark {
+  inline-size: 0;
+  block-size: 0;
+  margin-inline-start: 0.2em;
+  border-block: 0.4375rem solid transparent;
+  border-inline-start: 0.6875rem solid currentColor;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: var(--space-sm);
+  border-block-start: 2px solid var(--color-accent);
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  position: relative;
+  font-size: var(--text-home-film-eyebrow);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  color: color-mix(in srgb, var(--color-white) 62%, transparent);
+}
+
+.title {
+  position: relative;
+  font-size: var(--text-home-film-title);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-facility-bar);
+}
+
+/* Küçültme düğmesi: kapağın sağ üst köşesinde, dokunma alanı tam boy, görünen kare küçük. */
+.dismiss {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 1px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  color: var(--color-white);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dismissMark {
+  position: relative;
+  display: block;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  background: color-mix(in srgb, var(--color-carbon) 78%, transparent);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    opacity var(--duration-slow) var(--ease-standard);
+}
+
+/* Yatay çizgi: kart aşağı küçülür. */
+.dismissMark::before {
+  position: absolute;
+  inset-block-start: calc(50% - 1px);
+  inset-inline: 0.5rem;
+  block-size: 2px;
+  content: '';
+  background: currentColor;
+}
+
+/* Küçültülmüş hal: kartın yerinde tek satır "Video" düğmesi. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-sm) clamp(0.625rem, 0.9vw, 1rem);
+  color: var(--color-white);
+  background: color-mix(in srgb, var(--color-carbon) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 26%, transparent);
+  border-radius: 0;
+  font-family: var(--font-transition);
+  font-stretch: var(--stretch-transition);
+  font-size: var(--text-facility-bar);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: var(--tracking-facility-bar);
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: arrive var(--duration-base) var(--ease-out);
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+
+.chipMark {
+  inline-size: 0;
+  block-size: 0;
+  border-block: 0.3125rem solid transparent;
+  border-inline-start: 0.5rem solid var(--color-accent);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--space-sm), 0);
+  }
+}
+
+/* Telefonda ve yatay telefonda kart küçülür, yalnızca kapak ve üst etiket kalır. */
+@media (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .card {
+    inline-size: var(--home-film-width-compact);
+  }
+
+  .meta {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .title {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .open:hover,
+  .chip:hover {
+    border-color: var(--color-accent);
+  }
+
+  .open:hover .poster {
+    transform: scale(1.04);
+  }
+
+  .open:hover .play::before {
+    transform: scale(1);
+  }
+
+  .open:hover .play {
+    color: var(--color-black);
+  }
+
+  .dismiss:hover .dismissMark {
+    background: var(--color-accent);
+  }
+
+  .dismiss:hover {
+    color: var(--color-black);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .root[data-shown='true'] {
+    transform: none;
+  }
+
+  .card,
+  .chip {
+    animation: none;
+  }
+
+  .poster,
+  .play::before {
+    transition: none;
+  }
+
+  /* İskelet akmaz, yalnızca soluk zemin kalır. */
+  .shimmer::before {
+    animation: none;
+    opacity: 0;
+  }
+}
