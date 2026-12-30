@@ -2,6 +2,8 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* Video kartının genişliği hero genişliğinden (100cqi) hesaplanır (HomeFilm.module.css). */
+  container-type: inline-size;
   background: var(--color-carbon);
 }
 

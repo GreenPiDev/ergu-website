@@ -66,6 +66,9 @@ export function CityHero() {
   const [filmOpen, setFilmOpen] = useState(false);
   // Video kartının genişliği: lokasyon bandı soldan bu kadar yer bırakır (FacilityBar.module.css).
   const [filmReserve, setFilmReserve] = useState(0);
+  // Lokasyon butonlarının satır genişliği: video kartı ilk butona kadar bu değerle uzar (HomeFilm.module.css). Satır
+  // ölçülmeyen ekranda (telefon bandı) null kalır.
+  const [facilityRowWidth, setFacilityRowWidth] = useState<number | null>(null);
   // Fareyle üstünde durulan lokasyon: perdesi seçili perdeyle birlikte açılır, seçimi değiştirmez. Butondan ve şehirden
   // gelen önizleme ayrı tutulur, buton önceliklidir. Tek durumda şehrin tuvali butonun önizlemesini siliyordu: tuvalden
   // butona geçerken React butonun onPointerEnter'ını pointerout sırasında çalıştırır, tuvalin yerel pointerleave'i
@@ -183,7 +186,12 @@ export function CityHero() {
     <div
       ref={wrapRef}
       className={styles.root}
-      style={{ '--home-film-reserve': `${filmReserve}px` } as CSSProperties}
+      style={
+        {
+          '--home-film-reserve': `${filmReserve}px`,
+          ...(facilityRowWidth !== null && { '--facility-row-width': `${facilityRowWidth}px` }),
+        } as CSSProperties
+      }
       data-cursor-blend="off"
       onPointerDown={pauseTour}
     >
@@ -231,6 +239,7 @@ export function CityHero() {
         onPreview={setBarPreview}
         tourFacility={tourPreview}
         rankRef={rankRef}
+        onRowWidthChange={setFacilityRowWidth}
       />
     </div>
   );

@@ -19,14 +19,18 @@ interface FacilityBarProps {
   tourFacility: FacilityId | null;
   /** Bant açıkken lokasyonları, bantta görünür ve sağdan girmekte olandan başlayarak sıralayan işlev (tur sırayı buradan alır). */
   rankRef: MutableRefObject<(() => FacilityId[]) | null>;
+  /** Butonların kapladığı satır genişliği (px, satırın iç payı dahil): video kartı ilk butona kadar uzanır. Telefon
+      bandında ölçülmez, null. */
+  onRowWidthChange: (width: number | null) => void;
 }
 
 /** Şehir hero'sunun altında, sağa yaslı tek satır lokasyon butonları (Barlow). Dar ekranda satır yatay kayar. */
-export function FacilityBar({ selected, onSelect, onPreview, tourFacility, rankRef }: FacilityBarProps) {
+export function FacilityBar({ selected, onSelect, onPreview, tourFacility, rankRef, onRowWidthChange }: FacilityBarProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const reducedMotion = usePrefersReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   // Telefonda butonlar bant gibi sürekli sola akar; hareketi azaltma tercihinde eski kayan satır kalır.
   const isMarquee = isMobile && !reducedMotion;
 
@@ -81,6 +85,36 @@ export function FacilityBar({ selected, onSelect, onPreview, tourFacility, rankR
     };
   }, [isMarquee, rankRef]);
 
+  // Satır genişliği butonların kendisinden ölçülür, listenin kutusundan değil: liste kartın bıraktığı yere göre daralıp
+  // genişler, butonlar ise yalnızca ekran boyuna, dile ve font yüklenmesine göre değişir. Böylece kart büyüdükçe ölçüm
+  // kendini yeniden tetiklemez.
+  useEffect(() => {
+    const list = listRef.current;
+    if (isMarquee || !list) {
+      onRowWidthChange(null);
+      return;
+    }
+    const measure = () => {
+      const items = list.children;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      const style = getComputedStyle(list);
+      const span = last.getBoundingClientRect().right - first.getBoundingClientRect().left;
+      onRowWidthChange(Math.ceil(span + parseFloat(style.paddingInlineStart) + parseFloat(style.paddingInlineEnd)));
+    };
+    const observer = new ResizeObserver(measure);
+    Array.from(list.children).forEach((item) => observer.observe(item));
+    // İç pay ekran genişliğine göre değişir (dar ekranda kayan satır).
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+      onRowWidthChange(null);
+    };
+  }, [isMarquee, onRowWidthChange]);
+
   const renderItems = (hidden: boolean) =>
     FACILITY_IDS.map((id) => (
       <li key={id}>
@@ -117,7 +151,7 @@ export function FacilityBar({ selected, onSelect, onPreview, tourFacility, rankR
           </div>
         </div>
       ) : (
-        <ul className={styles.list} role="group" aria-label={t('home.facilities.label')}>
+        <ul ref={listRef} className={styles.list} role="group" aria-label={t('home.facilities.label')}>
           {renderItems(false)}
         </ul>
       )}

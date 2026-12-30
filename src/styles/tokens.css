@@ -173,8 +173,10 @@
   --facility-panel-width: min(28rem, max(21rem, 30vw));
   --facility-panel-sheet-height: 60svh;
   --facility-panel-thumb: clamp(3.75rem, 3.4rem + 1vw, 4.5rem);
-  /* Ana sayfadaki video kartının genişliği (16:9 kapak), telefonda ve yatay telefonda küçük hali. Oynatıcının oynat işareti. */
-  --home-film-width: clamp(13rem, 9rem + 8vw, 19rem);
+  /* Ana sayfadaki video kartı (16:9 kapak): genişliği ilk lokasyon butonuna kadar uzar (HomeFilm.module.css), en az bu
+     kadardır, kapağın yüksekliği ekranın bu oranını geçmez. Telefonda ve yatay telefonda küçük hali. Oynatıcının oynat işareti. */
+  --home-film-width-min: 13rem;
+  --home-film-poster-max: 38svh;
   --home-film-width-compact: 10rem;
   --home-film-play: clamp(2.75rem, 2.4rem + 1vw, 3.5rem);
   /* Galerinin alt şeridindeki küçük görsellerin yüksekliği. */

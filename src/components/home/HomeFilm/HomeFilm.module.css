@@ -28,10 +28,21 @@
     visibility 0s;
 }
 
-/* Köşesiz ince çerçeve, lokasyon butonları ve ürün paneliyle aynı dil. */
+/* Köşesiz ince çerçeve, lokasyon butonları ve ürün paneliyle aynı dil. Genişlik ilk lokasyon butonuna kadar uzanır:
+   hero genişliğinden (100cqi, CityHero) iki kenar payı, kartın sağındaki boşluk ve buton satırının genişliği
+   (--facility-row-width, FacilityBar.tsx) düşülür. Yükseklik 16:9 kapakla birlikte değişir; kapak ekranın
+   --home-film-poster-max oranını geçmesin diye genişlik ayrıca sınırlanır. Yer kalmazsa en küçük genişlikte durur, butonlar
+   kayar. Satır ölçülmeden önce de en küçük genişliktedir. */
 .card {
+  --home-film-fluid: calc(
+    100cqi - 2 * var(--gutter) - env(safe-area-inset-left) - env(safe-area-inset-right) - var(--space-sm) -
+      var(--facility-row-width, 100cqi)
+  );
   position: relative;
-  inline-size: var(--home-film-width);
+  inline-size: max(
+    var(--home-film-width-min),
+    min(var(--home-film-fluid), var(--home-film-poster-max) * 16 / 9)
+  );
   animation: arrive var(--duration-base) var(--ease-out);
 }
 
